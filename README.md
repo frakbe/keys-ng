@@ -13,7 +13,7 @@ Keys NG is a next-generation rewrite of the original **Keys** Bash password mana
 
 ## Current milestone
 
-The repository is now in **0.2.2 development**. It is not yet an independently audited production security release.
+The repository is now in **0.2.3 development**. It is not yet an independently audited production security release.
 
 Implemented so far:
 
@@ -297,7 +297,7 @@ Keys NG currently resolves the `U` (username) and `P` (password) fields by UUID 
 
 ### Recent vaults and public-key-only inbox deposits
 
-The GUI keeps the five most recently opened vaults in **Vault > Recent**.
+The GUI keeps the three most recently opened vaults in **Vault > Recent**.
 
 A contributor who only has the vault owner's public key can create a standalone
 encrypted entry without opening or possessing the vault:
@@ -367,7 +367,7 @@ M1.20 aligns the ordinary user-facing GUI and TUI workflows: KeePassXC KDBX/XML 
 
 ### M1.20.3 TUI terminal-portable shortcuts
 
-The TUI no longer uses `Ctrl+Shift+<letter>` for main commands. Use `F2` Preferences, `F3` Trusted signers, `F5` Open vault, `F6` Recent vault, `F7` KeePassXC import, `F8` complete-vault XML export and `F9` hard lock. `Ctrl+N` copies Notes, `Ctrl+D` creates a folder, and `?` opens the inline command guide. GUI shortcuts are unchanged.
+The TUI no longer uses `Ctrl+Shift+<letter>` for main commands. Use `F2` Preferences, `F3` Trusted signers, `F5` Open vault, `F6` Recent vault, `F7` KeePassXC import, `F8` complete-vault XML export and `F9` hard lock. `Ctrl+N` copies Notes, `Ctrl+D` creates a folder, `D` duplicates the selected entry, and `?` opens the inline command guide. GUI shortcuts are unchanged.
 
 ### M1.20.4 TUI multi-vault switching
 
@@ -420,6 +420,14 @@ clipboard clearing remains subject to the existing clipboard ownership checks.
 Lock vault applies to the active vault; Global hard lock (Vault menu,
 Ctrl+Shift+L) clears all open vaults and terminates the shared GnuPG agent.
 Open editors are cleared and dismissed when their vault locks.
+
+## Release 0.2.3 — Recent vaults and entry duplication
+
+The GUI recent-vault menu now shows the same three most recently opened vaults
+as the start page. Duplicate an entry from the Entry menu or its context menu
+with `Ctrl+D`, or press `D` in the TUI. A duplicate gets a new UUID and a
+`_clone` suffix while preserving the original entry data. See
+`RELEASE_NOTES_0.2.3.md`.
 
 ## Release 0.2.2 — Tags and Trash
 

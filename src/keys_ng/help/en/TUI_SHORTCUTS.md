@@ -19,6 +19,7 @@ This screen lists the stable keyboard shortcuts for the terminal interface.
 - `Ctrl+F` — focus search.
 - `N` — create a new entry.
 - `Ctrl+D` — create a new folder.
+- `D` — duplicate the selected entry (`_clone` suffix).
 - `E` — edit the selected entry or rename the selected folder.
 - `M` — move the selected entry or folder.
 - `Delete` — delete the selected entry or folder.

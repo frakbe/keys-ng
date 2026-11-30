@@ -12,7 +12,7 @@ from keys_ng.migration.keepassxc_export import export_entry_xml, export_vault_xm
 from keys_ng.platform.app_identity import set_textual_terminal_title
 from keys_ng.services.actions import launch_action
 from keys_ng.services.clipboard import copy_secret_cli
-from keys_ng.services.entry_editor import EntryDraft, build_entry_from_draft
+from keys_ng.services.entry_editor import EntryDraft, build_entry_from_draft, duplicate_entry
 from keys_ng.services.diagnostics import configure_diagnostics, get_logger
 from keys_ng.services.qr import parse_totp_qr_file
 from keys_ng.services.passwords import generate_password
@@ -1051,6 +1051,7 @@ def main() -> None:
             Binding("ctrl+f", "focus_search", _("Search")),
             Binding("n", "new_entry", _("New entry"), priority=True),
             Binding("ctrl+d", "new_folder", _("New folder"), priority=True),
+            Binding("d", "duplicate_selected", _("Duplicate"), priority=True),
             Binding("e", "edit_selected", _("Edit"), priority=True),
             Binding("m", "move_selected", _("Move"), priority=True),
             Binding("delete", "delete_selected", _("Delete"), priority=True),
@@ -1536,6 +1537,20 @@ def main() -> None:
                 entry = build_entry_from_draft(draft, existing)
                 vault.save_entry(entry)
                 self._refresh_after_mutation(_("Entry updated."))
+            except Exception as exc:
+                self._status(f"{_('Error')}: {exc}")
+
+        def action_duplicate_selected(self) -> None:
+            if vault.locked:
+                self._status(_("Unlock the vault before modifying it."))
+                return
+            if self.current_kind != "entry" or not self.current_entry:
+                self._status(_("Select an entry to duplicate."))
+                return
+            try:
+                duplicate = duplicate_entry(vault.get_entry(self.current_entry.id))
+                vault.save_entry(duplicate)
+                self._refresh_after_mutation(_("Entry duplicated."))
             except Exception as exc:
                 self._status(f"{_('Error')}: {exc}")
 

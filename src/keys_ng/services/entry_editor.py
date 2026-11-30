@@ -1,9 +1,11 @@
 from __future__ import annotations
 
+from copy import deepcopy
 from dataclasses import dataclass
+import uuid
 
 from keys_ng.i18n import _
-from keys_ng.models import Action, Entry
+from keys_ng.models import Action, Entry, utc_now
 from keys_ng.services.ssh_options import parse_ssh_options
 from keys_ng.services.totp import parse_otpauth_uri, totp_from_secret
 
@@ -167,3 +169,15 @@ def build_entry_from_draft(draft: EntryDraft, existing: Entry | None = None) -> 
     )
     entry.validate()
     return entry
+
+
+def duplicate_entry(entry: Entry) -> Entry:
+    """Return a standalone copy with a fresh identity and ``_clone`` title."""
+    duplicate = deepcopy(entry)
+    duplicate.id = str(uuid.uuid4())
+    duplicate.title = f"{entry.title}_clone"
+    duplicate.revision = 1
+    duplicate.created_at = utc_now()
+    duplicate.updated_at = duplicate.created_at
+    duplicate.validate()
+    return duplicate

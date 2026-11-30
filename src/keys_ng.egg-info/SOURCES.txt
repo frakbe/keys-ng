@@ -4,6 +4,7 @@ README.it.md
 README.md
 RELEASE_NOTES_0.2.01.md
 RELEASE_NOTES_0.2.2.md
+RELEASE_NOTES_0.2.3.md
 ROADMAP.md
 SECURITY.it.md
 SECURITY.md
@@ -124,6 +125,7 @@ src/keys_ng_tui/__init__.py
 src/keys_ng_tui/__main__.py
 tests/test_cli_i18n.py
 tests/test_code_review_manual_coverage.py
+tests/test_entry_duplication.py
 tests/test_gui_copy_username_source.py
 tests/test_gui_icons_source.py
 tests/test_gui_shortcuts_source.py

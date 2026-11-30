@@ -85,6 +85,7 @@ Con M1.18 la TUI raggiunge la parità operativa quotidiana con la GUI. Nella vis
 
 - `N` crea una nuova voce nella cartella selezionata/corrente;
 - `Ctrl+D` crea una nuova cartella;
+- `D` duplica la voce selezionata con un nuovo UUID e il suffisso `_clone`;
 - `E` modifica una voce oppure rinomina una cartella;
 - `M` sposta una voce o una cartella;
 - `Delete` elimina la voce selezionata o una cartella vuota dopo conferma;
@@ -257,7 +258,7 @@ Il lock normale elimina le cache di metadati decifrati del vault. L'hard-lock el
 
 ## 14. Vault recenti
 
-La GUI conserva gli ultimi cinque vault aperti. Sono disponibili in `Vault → Recenti` e memorizzati nel file TOML di configurazione.
+La GUI mostra gli ultimi tre vault in `Vault → Recenti`, come nella pagina iniziale.
 
 ## 15. Workflow Inbox con sola chiave pubblica
 
@@ -524,8 +525,8 @@ le voci attive del vault, escludendo Trash. Durante una ricerca, Nel vault cerca
 cartella limita la ricerca a quella selezionata. Le colonne usano soltanto i
 metadati del catalogo, rispettandone la privacy configurata. La selezione decifra
 i dettagli. Freccia giù dalla ricerca passa ai risultati. Ctrl+N crea una voce,
-Ctrl+E o doppio clic modifica, Ctrl+O apre/connetti. Restano valide le scorciatoie
-di copia e blocco. Il menu contestuale permette copia, modifica, apertura,
+Ctrl+E o doppio clic modifica, Ctrl+D duplica e Ctrl+O apre/connetti. Restano valide le scorciatoie
+di copia e blocco. Il menu contestuale permette copia, modifica, duplicazione, apertura,
 spostamento ed eliminazione. Si possono trascinare voci sulle cartelle e spostare
 le cartelle tramite trascinamento.
 

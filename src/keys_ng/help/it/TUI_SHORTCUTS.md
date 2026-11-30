@@ -19,6 +19,7 @@ Questa schermata elenca le scorciatoie stabili dell'interfaccia terminale.
 - `Ctrl+F` — porta il focus sulla ricerca.
 - `N` — crea una nuova voce.
 - `Ctrl+D` — crea una nuova cartella.
+- `D` — duplica la voce selezionata (suffisso `_clone`).
 - `E` — modifica la voce selezionata o rinomina la cartella selezionata.
 - `M` — sposta la voce o cartella selezionata.
 - `Delete` — elimina la voce o cartella selezionata.

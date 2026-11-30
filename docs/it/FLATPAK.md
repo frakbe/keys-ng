@@ -83,17 +83,17 @@ Genera prima un repository OSTree locale:
 
 Crea quindi il file singolo `.flatpak`:
 
-    flatpak build-bundle repo-flatpak Keys-NG-0.2.2.flatpak org.keysng.KeysNG --runtime-repo=https://dl.flathub.org/repo/flathub.flatpakrepo
+    flatpak build-bundle repo-flatpak Keys-NG-0.2.3.flatpak org.keysng.KeysNG --runtime-repo=https://dl.flathub.org/repo/flathub.flatpakrepo
 
 Il file può essere installato su un altro sistema con:
 
-    flatpak install --user Keys-NG-0.2.2.flatpak
+    flatpak install --user Keys-NG-0.2.3.flatpak
 
 L'opzione `--runtime-repo` indica a Flatpak dove recuperare il runtime KDE e il BaseApp, che non vengono incorporati integralmente nel bundle.
 
 Per pubblicare anche un checksum:
 
-    sha256sum Keys-NG-0.2.2.flatpak > SHA256SUMS
+    sha256sum Keys-NG-0.2.3.flatpak > SHA256SUMS
 
 Per Flathub o un altro repository pubblico è preferibile pubblicare un repository OSTree aggiornabile invece di soltanto un bundle locale.
 
@@ -135,6 +135,6 @@ Se l'app mostra 0.2.2 ma Flatpak mostra 0.1.26, aggiornare i sorgenti da `main`,
 ricostruire con `--force-clean`, rigenerare il bundle e reinstallarlo. Il tag
 originale `v0.2.2` precede questa correzione dei metadati.
 Per sostituire un'installazione di sistema, usare
-`flatpak install --system --reinstall ./Keys-NG-0.2.2.flatpak`.
+`flatpak install --system --reinstall ./Keys-NG-0.2.3.flatpak`.
 Usare `--user` soltanto se anche l'installazione precedente è per utente.
 La correzione non cambia il codice applicativo o il formato del vault.

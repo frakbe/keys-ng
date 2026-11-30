@@ -80,6 +80,7 @@ M1.18 gives the TUI full day-to-day editing parity with the GUI. In the tree vie
 
 - `N` creates a new entry in the selected/current folder;
 - `Ctrl+D` creates a new folder;
+- `D` duplicates the selected entry, adding the `_clone` suffix;
 - `E` edits an entry or renames a folder;
 - `M` moves an entry or folder;
 - `Delete` deletes the selected entry or an empty folder after confirmation;
@@ -254,7 +255,7 @@ A normal lock clears Keys NG's decrypted metadata caches for the vault. A hard l
 
 ## 14. Recent vaults
 
-The GUI keeps the five most recently opened vault paths. They are available under `Vault → Recent` and stored in the user configuration file.
+The GUI keeps the three most recently opened vault paths in `Vault → Recent`. The start page also shows the three latest vaults.
 
 ## 15. Public-key-only inbox workflow
 

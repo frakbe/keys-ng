@@ -1113,6 +1113,10 @@ def main() -> None:
             item = self.results.itemAt(position)
             self.results.setCurrentItem(item)
             menu = QMenu(self)
+            duplicate = menu.addAction(_("Duplicate") + "\tCtrl+D")
+            duplicate.setEnabled(self.current_entry is not None and not self.vault.locked)
+            duplicate.triggered.connect(self.duplicate_entry)
+            menu.addSeparator()
             for button, shortcut in ((self.copy_username, "Ctrl+B"), (self.copy_password, "Ctrl+C"),
                                      (self.copy_url, "Ctrl+U"), (self.copy_otp, "Ctrl+T"),
                                      (self.open_action, "Ctrl+O"), (self.edit_button, "Ctrl+E"),
@@ -1555,6 +1559,19 @@ def main() -> None:
                 except Exception as exc:
                     QMessageBox.critical(self, _("Error"), str(exc))
 
+        def duplicate_entry(self) -> None:
+            self.activity()
+            if not self.current_entry or self.vault.locked:
+                return
+            try:
+                from keys_ng.services.entry_editor import duplicate_entry as clone_entry
+                duplicate = clone_entry(self.vault.get_entry(self.current_entry.id))
+                self.vault.save_entry(duplicate)
+                self.current_id = duplicate.id
+                self.reload()
+            except Exception as exc:
+                QMessageBox.critical(self, _("Error"), str(exc))
+
         def delete_entry(self) -> None:
             self.activity()
             if not self.current_id or self.vault.locked:
@@ -1929,6 +1946,7 @@ def main() -> None:
                 ("Ctrl+F", lambda: self.call_active("focus_search")),
                 ("Ctrl+N", lambda: self.call_active("new_entry")),
                 ("Ctrl+E", lambda: self.call_active("edit_entry")),
+                ("Ctrl+D", lambda: self.call_active("duplicate_entry")),
                 ("Ctrl+U", lambda: self.call_active("copy_url_clicked")),
                 ("Ctrl+Shift+I", lambda: self.call_active("copy_uuid_clicked")),
                 ("Ctrl+B", lambda: self.call_active("copy_username_clicked")),
@@ -1978,6 +1996,7 @@ def main() -> None:
             entry_menu = self.menuBar().addMenu(_("Entry"))
             self._menu_action(entry_menu, _("New entry"), lambda: self.call_active("new_entry"))
             self._menu_action(entry_menu, _("Edit"), lambda: self.call_active("edit_entry"))
+            self._menu_action(entry_menu, _("Duplicate"), lambda: self.call_active("duplicate_entry"), "Ctrl+D")
             self._menu_action(entry_menu, _("Delete"), lambda: self.call_active("delete_entry"))
             entry_menu.addSeparator()
             self._menu_action(entry_menu, _("Copy URL"), lambda: self.call_active("copy_url_clicked"), "Ctrl+U")
@@ -2062,7 +2081,7 @@ def main() -> None:
 
         def refresh_recent_menu(self) -> None:
             self.recent_menu.clear()
-            recent = list(settings.recent_vaults[:5])
+            recent = list(settings.recent_vaults[:3])
             if not recent:
                 action = self.recent_menu.addAction(_("No recent vaults"))
                 action.setEnabled(False)

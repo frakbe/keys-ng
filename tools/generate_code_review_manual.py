@@ -202,8 +202,8 @@ def collect_symbols(path: Path):
 
 def render(lang: str) -> str:
     en=lang=="en"
-    title = "Keys NG 0.2.2 — Complete Code Review Manual" if en else "Keys NG 0.2.2 — Manuale completo per la revisione del codice"
-    lines=[f"# {title}", "", ("Version: `0.2.2`. This document is generated from the exact Python source tree shipped with 0.2.2." if en else "Versione: `0.2.2`. Questo documento è generato dall'esatto albero sorgente Python distribuito con 0.2.2."), ""]
+    title = "Keys NG 0.2.3 — Complete Code Review Manual" if en else "Keys NG 0.2.3 — Manuale completo per la revisione del codice"
+    lines=[f"# {title}", "", ("Version: `0.2.3`. This document is generated from the exact Python source tree shipped with 0.2.3." if en else "Versione: `0.2.3`. Questo documento è generato dall'esatto albero sorgente Python distribuito con 0.2.3."), ""]
     lines += ["## " + ("Purpose and reading method" if en else "Scopo e metodo di lettura"), "",
         ("This manual is a reviewer-oriented map, not a substitute for reading the source. It documents every Python class and function (including nested helpers) with its signature, source range, direct calls, explicit exceptions, state writes, control-flow shape and security-relevant effects. Stable `symbol:` markers are machine-checked by the test suite so undocumented executable symbols cannot silently enter the release." if en else "Questo manuale è una mappa orientata al revisore, non sostituisce la lettura del sorgente. Documenta ogni classe e funzione Python (inclusi gli helper annidati) con firma, intervallo di righe, chiamate dirette, eccezioni esplicite, scritture di stato, forma del flusso di controllo ed effetti rilevanti per la sicurezza. I marker stabili `symbol:` sono verificati automaticamente dai test, così nessun simbolo eseguibile non documentato può entrare silenziosamente nella release."), ""]
     lines += ["## " + ("Architecture and trust boundaries" if en else "Architettura e confini di fiducia"), ""]
@@ -273,7 +273,7 @@ def render(lang: str) -> str:
                 lines += [f"**{'Reviewer note' if en else 'Nota per il revisore'}:** {review}", ""]
     lines += ["## " + ("Coverage guarantee" if en else "Garanzia di copertura"), "", (f"This edition documents **{total}** class/function symbols discovered by AST traversal. `tests/test_code_review_manual_coverage.py` independently traverses the release source and requires one marker for every symbol in both language editions." if en else f"Questa edizione documenta **{total}** simboli classe/funzione rilevati tramite attraversamento AST. `tests/test_code_review_manual_coverage.py` attraversa indipendentemente il sorgente della release e richiede un marker per ogni simbolo in entrambe le edizioni linguistiche."), "",
         ("Generated fields such as direct calls and control-flow counts are descriptive static-analysis aids; they do not prove security. The reviewer must inspect the referenced source and the separate threat model/security review." if en else "I campi generati, come chiamate dirette e conteggi del flusso di controllo, sono ausili descrittivi di analisi statica; non dimostrano la sicurezza. Il revisore deve ispezionare il sorgente referenziato e il threat model/security review separati."), ""]
-    return "\n".join(lines)
+    return "\n".join(line.rstrip() for line in lines)
 
 
 def main():

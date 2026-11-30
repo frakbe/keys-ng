@@ -80,6 +80,7 @@ M1.18 gives the TUI full day-to-day editing parity with the GUI. In the tree vie
 
 - `N` creates a new entry in the selected/current folder;
 - `Ctrl+D` creates a new folder;
+- `D` duplicates the selected entry with a new UUID and `_clone` suffix;
 - `E` edits an entry or renames a folder;
 - `M` moves an entry or folder;
 - `Delete` deletes the selected entry or an empty folder after confirmation;
@@ -254,7 +255,7 @@ A normal lock clears Keys NG's decrypted metadata caches for the vault. A hard l
 
 ## 14. Recent vaults
 
-The GUI keeps the five most recently opened vault paths. They are available under `Vault → Recent` and stored in the user configuration file.
+The GUI keeps the three most recently opened vault paths in `Vault → Recent`, matching the three entries on the start page.
 
 ## 15. Public-key-only inbox workflow
 
@@ -520,8 +521,8 @@ vault. With a search query, In vault searches all folders; In folder restricts
 the query to the selected folder. The list uses catalog metadata only, respecting
 the configured catalog privacy. Select an entry to decrypt its details. Down from
 the search field focuses the results. Ctrl+N creates, Ctrl+E or double-click edits;
-Ctrl+O opens the entry action. Existing copy and lock shortcuts are unchanged.
-Right-click an entry for copying, editing, opening, moving or deleting. Drag an
+Ctrl+D duplicates and Ctrl+O opens the entry action. Existing copy and lock shortcuts are unchanged.
+Right-click an entry for copying, editing, duplicating, opening, moving or deleting. Drag an
 entry onto a folder to move it; folder drag-and-drop remains supported.
 
 Username/password references show the source title, folder and target field,

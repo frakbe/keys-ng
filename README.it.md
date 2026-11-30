@@ -15,7 +15,7 @@ Keys NG è una riscrittura di nuova generazione del password manager Bash origin
 
 ## Stato attuale
 
-Il repository è attualmente nello sviluppo **0.2.2**. Non è ancora una release di sicurezza pronta per uso di produzione.
+Il repository è attualmente nello sviluppo **0.2.3**. Non è ancora una release di sicurezza pronta per uso di produzione.
 
 Funzionalità principali già implementate:
 
@@ -292,7 +292,7 @@ Al momento Keys NG risolve i campi `U` (username) e `P` (password) tramite UUID 
 
 ### Vault recenti e deposito inbox con sola chiave pubblica
 
-La GUI mantiene gli ultimi cinque vault aperti nel menu **Vault > Recenti**.
+La GUI mantiene gli ultimi tre vault aperti nel menu **Vault > Recenti**.
 
 Un collaboratore che possiede soltanto la chiave pubblica del proprietario può
 creare una voce cifrata autonoma senza possedere né aprire il vault:
@@ -363,7 +363,7 @@ M1.20 allinea i normali flussi utente di GUI e TUI: import KeePassXC KDBX/XML, e
 
 ### M1.20.3 scorciatoie TUI portabili tra terminali
 
-La TUI non usa più `Ctrl+Shift+<lettera>` per i comandi principali. Usare `F2` Preferenze, `F3` Firmatari attendibili, `F5` Apri vault, `F6` Vault recenti, `F7` Import KeePassXC, `F8` export XML dell'intero vault e `F9` hard lock. `Ctrl+N` copia le Note, `Ctrl+D` crea una cartella e `?` apre la guida comandi in linea. Le scorciatoie GUI restano invariate.
+La TUI non usa più `Ctrl+Shift+<lettera>` per i comandi principali. Usare `F2` Preferenze, `F3` Firmatari attendibili, `F5` Apri vault, `F6` Vault recenti, `F7` Import KeePassXC, `F8` export XML dell'intero vault e `F9` hard lock. `Ctrl+N` copia le Note, `Ctrl+D` crea una cartella, `D` duplica la voce selezionata e `?` apre la guida comandi in linea. Le scorciatoie GUI restano invariate.
 
 ### M1.20.4 cambio vault nella TUI
 
@@ -420,6 +420,13 @@ resta soggetta ai controlli esistenti sulla proprietà degli appunti.
 Blocca vault agisce sul vault attivo. Blocco globale (menu Vault, Ctrl+Shift+L)
 cancella lo stato di tutti i vault e termina il gpg-agent condiviso. Gli editor
 aperti vengono svuotati e chiusi quando il rispettivo vault viene bloccato.
+
+## Release 0.2.3 — Vault recenti e duplicazione voci
+
+Il menu dei vault recenti della GUI mostra gli stessi tre vault della pagina
+iniziale. Duplica una voce dal menu Voce o dal menu contestuale con `Ctrl+D`,
+oppure premi `D` nella TUI. La copia riceve un nuovo UUID e il suffisso `_clone`,
+mantenendo i dati della voce. Vedere `RELEASE_NOTES_0.2.3.md`.
 
 ## Release 0.2.2 — Tag e cestino
 

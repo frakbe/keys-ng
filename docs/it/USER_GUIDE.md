@@ -85,6 +85,7 @@ Con M1.18 la TUI raggiunge la parità operativa quotidiana con la GUI. Nella vis
 
 - `N` crea una nuova voce nella cartella selezionata/corrente;
 - `Ctrl+D` crea una nuova cartella;
+- `D` duplica la voce selezionata aggiungendo il suffisso `_clone`;
 - `E` modifica una voce oppure rinomina una cartella;
 - `M` sposta una voce o una cartella;
 - `Delete` elimina la voce selezionata o una cartella vuota dopo conferma;
@@ -257,7 +258,7 @@ Il lock normale elimina le cache di metadati decifrati del vault. L'hard-lock el
 
 ## 14. Vault recenti
 
-La GUI conserva gli ultimi cinque vault aperti. Sono disponibili in `Vault → Recenti` e memorizzati nel file TOML di configurazione.
+La GUI mostra gli ultimi tre vault aperti in `Vault → Recenti`. Anche la pagina iniziale elenca i tre vault più recenti.
 
 ## 15. Workflow Inbox con sola chiave pubblica
 
