@@ -73,8 +73,26 @@ def main() -> None:
             QWizardPage,
             QWidget,
         )
-    except ImportError:
-        print("keys-ng-gui requires PySide6. Install with: pip install 'keys-ng[gui]'", file=sys.stderr)
+    except ImportError as exc:
+        detail = str(exc)
+        if "undefined symbol" in detail and "Qt_6_PRIVATE_API" in detail:
+            print(
+                "keys-ng-gui found PySide6 but could not load its Qt bindings. "
+                "PySide6 and the Qt runtime likely have incompatible versions.",
+                file=sys.stderr,
+            )
+            print(f"Import error: {detail}", file=sys.stderr)
+            if Path("/.flatpak-info").exists():
+                print(
+                    "For Flatpak, check the installation containing the runtime and update it:",
+                    file=sys.stderr,
+                )
+                print("  flatpak info org.kde.Platform//6.11", file=sys.stderr)
+                print("  flatpak update --user org.kde.Platform//6.11", file=sys.stderr)
+                print("  sudo flatpak update --system org.kde.Platform//6.11", file=sys.stderr)
+        else:
+            print("keys-ng-gui requires PySide6. Install with: pip install 'keys-ng[gui]'", file=sys.stderr)
+            print(f"Import error: {detail}", file=sys.stderr)
         raise SystemExit(2)
 
     from keys_ng.gui.reference_widget import ReferenceWidget
