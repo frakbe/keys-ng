@@ -91,3 +91,17 @@ def test_tui_renders_markup_in_titles_and_notes_as_text(tmp_path, monkeypatch):
     assert outcome["label"] == "[b]broken[/i] [link=file:///etc]x"
     assert "[b]broken[/i] [link=file:///etc]x" in outcome["detail"]
     assert "[/] [red]notes" in outcome["detail"]
+
+
+def test_tui_preferences_expose_lock_passphrase_option(tmp_path, monkeypatch):
+    Vault.init(tmp_path / "v", Fake(), [OWNER], OWNER)
+
+    async def script(app, pilot, outcome):
+        from textual.widgets import Checkbox
+
+        await pilot.press("f2")
+        await pilot.pause()
+        outcome["value"] = app.screen.query_one("#pref-lock-forget", Checkbox).value
+
+    outcome = _run_tui(monkeypatch, tmp_path / "v", script, lock_clears_passphrase_cache=False)
+    assert outcome["value"] is False

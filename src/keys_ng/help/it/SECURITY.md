@@ -1,4 +1,3 @@
-<!-- Generato da tools/sync_help.py dalla documentazione. Non modificare. -->
 # Sicurezza
 
 Keys NG 0.3.0 è una alpha utilizzabile. Ha avuto revisioni interne (security-review.md) ma **nessun audit indipendente**. Non usarla come unico archivio delle tue password.

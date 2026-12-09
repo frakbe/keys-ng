@@ -1,4 +1,3 @@
-<!-- Generato da tools/sync_help.py dalla documentazione. Non modificare. -->
 # Guida utente di Keys NG
 
 Keys NG è un password manager basato su OpenPGP: ogni credenziale è un file separato cifrato con GnuPG, e lo stesso vault si usa da interfaccia grafica (GUI), da interfaccia testuale nel terminale (TUI) e da riga di comando (CLI). Questa guida si riferisce alla versione 0.3.0.
