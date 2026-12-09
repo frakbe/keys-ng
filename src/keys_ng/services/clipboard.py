@@ -12,6 +12,29 @@ class ClipboardUnavailable(RuntimeError):
     pass
 
 
+_TOKEN_MIME = "application/x-keys-ng-token"
+_OWNED_TOKENS: set[bytes] = set()
+# DWORD 0 = "do not include"; the mere presence of the Exclude... format is
+# what matters for that one.
+_WINDOWS_PRIVACY_FORMATS = (
+    ("ExcludeClipboardContentFromMonitorProcessing", b"\x00\x00\x00\x00"),
+    ("CanIncludeInClipboardHistory", b"\x00\x00\x00\x00"),
+    ("CanUploadToCloudClipboard", b"\x00\x00\x00\x00"),
+)
+
+# PowerShell: Set-Clipboard cannot add the privacy formats, so build a
+# DataObject.  The secret arrives on stdin, never in argv.
+_POWERSHELL_PRIVATE_COPY = (
+    "Add-Type -AssemblyName System.Windows.Forms;"
+    "$t=[Console]::In.ReadToEnd();"
+    "$d=New-Object System.Windows.Forms.DataObject;"
+    "$d.SetData([System.Windows.Forms.DataFormats]::UnicodeText,$t);"
+    "foreach($n in 'ExcludeClipboardContentFromMonitorProcessing','CanIncludeInClipboardHistory','CanUploadToCloudClipboard')"
+    "{$d.SetData($n,(New-Object System.IO.MemoryStream(,[byte[]](0,0,0,0))))};"
+    "[System.Windows.Forms.Clipboard]::SetDataObject($d,$true)"
+)
+
+
 def copy_secret_qt(secret: str, timeout_ms: int = 15000) -> None:
     """Copy a secret using Qt and clear it only if Keys NG still owns the token."""
     try:
@@ -27,17 +50,42 @@ def copy_secret_qt(secret: str, timeout_ms: int = 15000) -> None:
     token = secrets.token_bytes(24)
     mime = QMimeData()
     mime.setText(secret)
-    mime.setData("application/x-keys-ng-token", QByteArray(token))
+    mime.setData(_TOKEN_MIME, QByteArray(token))
     # Common desktop hint used by some clipboard managers to avoid history.
     mime.setData("x-kde-passwordManagerHint", QByteArray(b"secret"))
+    if sys.platform == "win32":
+        # Keep secrets out of Windows clipboard history (Win+V), cloud
+        # clipboard sync and clipboard monitors.  Qt maps this MIME form to
+        # the registered Windows clipboard format of the same name.
+        for name, value in _WINDOWS_PRIVACY_FORMATS:
+            mime.setData(f'application/x-qt-windows-mime;value="{name}"', QByteArray(value))
     clipboard.setMimeData(mime)
+    _OWNED_TOKENS.add(token)
 
     def clear_if_owned() -> None:
         current = clipboard.mimeData()
-        if current and bytes(current.data("application/x-keys-ng-token")) == token:
+        if current and bytes(current.data(_TOKEN_MIME)) == token:
             clipboard.clear()
+        _OWNED_TOKENS.discard(token)
 
     QTimer.singleShot(timeout_ms, clear_if_owned)
+
+
+def clear_owned_qt_clipboard() -> bool:
+    """Clear the Qt clipboard only if it still holds a secret copied by Keys NG."""
+    try:
+        from PySide6.QtGui import QGuiApplication
+    except ImportError:
+        return False
+    app = QGuiApplication.instance()
+    if app is None:
+        return False
+    clipboard = app.clipboard()
+    current = clipboard.mimeData()
+    if current and bytes(current.data(_TOKEN_MIME)) in _OWNED_TOKENS:
+        clipboard.clear()
+        return True
+    return False
 
 
 def _run_clipboard_command(
@@ -103,10 +151,18 @@ def set_native_clipboard(secret: str, backend: str | None = None) -> str:
     elif backend == "pbcopy":
         _run_clipboard_command(["pbcopy"], input_bytes=data)
     elif backend in {"pwsh", "powershell"}:
-        _run_clipboard_command(
-            [backend, "-NoProfile", "-NonInteractive", "-Command", "Set-Clipboard -Value ([Console]::In.ReadToEnd())"],
-            input_bytes=data,
-        )
+        try:
+            _run_clipboard_command(
+                [backend, "-STA", "-NoProfile", "-NonInteractive", "-Command", _POWERSHELL_PRIVATE_COPY],
+                input_bytes=data,
+                timeout=6.0,
+            )
+        except ClipboardUnavailable:
+            # Older/locked-down hosts without Windows Forms: plain copy.
+            _run_clipboard_command(
+                [backend, "-NoProfile", "-NonInteractive", "-Command", "Set-Clipboard -Value ([Console]::In.ReadToEnd())"],
+                input_bytes=data,
+            )
     else:  # pragma: no cover - defensive programmer error
         raise ClipboardUnavailable(f"Unsupported clipboard backend: {backend}")
     return backend

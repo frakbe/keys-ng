@@ -32,8 +32,8 @@ def _symbols(path: Path):
 
 def test_bilingual_code_review_manual_covers_every_python_symbol():
     manuals = [
-        (ROOT / "docs/en/CODE_REVIEW_MANUAL.md").read_text(encoding="utf-8"),
-        (ROOT / "docs/it/CODE_REVIEW_MANUAL.md").read_text(encoding="utf-8"),
+        (ROOT / "docs/en/reference/code-review-manual.md").read_text(encoding="utf-8"),
+        (ROOT / "docs/it/reference/code-review-manual.md").read_text(encoding="utf-8"),
     ]
     expected = []
     for path in sorted(SRC.rglob("*.py")):

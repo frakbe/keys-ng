@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 import sys
+import time
 
 from keys_ng import __version__
 from keys_ng.crypto.factory import create_crypto_backend
@@ -12,7 +13,7 @@ from keys_ng.migration.keepassxc_export import export_entry_xml, export_vault_xm
 from keys_ng.platform.app_identity import set_textual_terminal_title
 from keys_ng.services.actions import launch_action
 from keys_ng.services.clipboard import copy_secret_cli
-from keys_ng.services.entry_editor import EntryDraft, build_entry_from_draft
+from keys_ng.services.entry_editor import EntryDraft, build_entry_from_draft, duplicate_entry
 from keys_ng.services.diagnostics import configure_diagnostics, get_logger
 from keys_ng.services.qr import parse_totp_qr_file
 from keys_ng.services.passwords import generate_password
@@ -30,6 +31,8 @@ from keys_ng.services.trusted_signers import add_trusted_signer, eligible_signin
 from keys_ng.storage.inbox import delete_inbox_item, import_inbox_item, inspect_inbox, pending_inbox_paths
 from keys_ng.storage.settings import AppSettings
 from keys_ng.storage.vault import Vault
+from keys_ng.storage.policy import VaultPolicyChanged
+from keys_ng.services.policy_text import describe_inbox_item, describe_policy_change
 
 
 ROOT_VALUE = "__keys_ng_root__"
@@ -48,6 +51,8 @@ def main() -> None:
         from textual.containers import Horizontal, Vertical, VerticalScroll
         from textual.screen import ModalScreen
         from textual.widgets import Button, Checkbox, Footer, Header, Input, Label, Select, Static, TextArea, Tree
+        from rich.markup import escape as escape_markup
+        from textual import events as textual_events
 
         def _select_value_is_blank(value) -> bool:
             """Return True for all Textual empty-selection sentinels."""
@@ -104,7 +109,7 @@ def main() -> None:
                 yield Label(_("Catalog privacy"), classes="wizard-label")
                 yield Select([(_("Minimal"), "minimal"), (_("Standard"), "standard"), (_("Full"), "full")], value="standard", id="privacy", allow_blank=False)
                 yield Static(_("A GnuPG encrypt/decrypt self-test runs before any vault files are written."))
-                yield Static("", id="wizard-error")
+                yield Static("", id="wizard-error", markup=False)
                 with Horizontal(id="wizard-buttons"):
                     yield Button(_("Cancel"), id="cancel")
                     yield Button(_("Create vault"), id="create", variant="primary")
@@ -184,10 +189,27 @@ def main() -> None:
         except OSError: pass
         return resolved
 
+    def open_vault_in_terminal(path: str) -> Vault | None:
+        """Open a vault before the Textual app runs; confirm policy changes on stdin."""
+        try:
+            opened = Vault(path, crypto)
+        except VaultPolicyChanged as changed:
+            print(_("WARNING: the security policy of this vault (vault.json) was changed by another program, an older Keys NG release or an unverified computer:"), file=sys.stderr)
+            for change in changed.changes:
+                print(f"  - {describe_policy_change(change)}", file=sys.stderr)
+            print(_("Accept only if you or a trusted administrator made this change."), file=sys.stderr)
+            if input(_("Type YES to accept the change on this computer: ")).strip() != "YES":
+                return None
+            opened = Vault(path, crypto, accept_policy_change=True)
+        opened.forget_passphrases_on_lock = settings.lock_clears_passphrase_cache
+        return opened
+
     vault_path = choose_vault(args.vault)
     if not vault_path:
         return
-    vault = Vault(vault_path, crypto)
+    vault = open_vault_in_terminal(vault_path)
+    if vault is None:
+        return
     sessions = VaultSessionManager(vault)
 
     def folder_options(exclude_id: str | None = None) -> list[tuple[str, str]]:
@@ -332,6 +354,7 @@ def main() -> None:
                     yield Select([(_("Expanded"), "expanded"), (_("Compact"), "compact")], value=settings.tree_startup_view, id="pref-tree", allow_blank=False)
                     yield Label(_("Auto-lock seconds"))
                     yield Input(str(settings.auto_lock_timeout), id="pref-lock", type="integer")
+                    yield Checkbox(_("Ask for the key passphrase again after locking"), settings.lock_clears_passphrase_cache, id="pref-lock-forget")
                     yield Label(_("Crypto backend"))
                     yield Select([("auto", "auto"), ("gpg", "gpg"), ("gpgme", "gpgme")], value=crypto_backend, id="pref-crypto", allow_blank=False)
                     yield Label(_("GnuPG executable"))
@@ -405,6 +428,9 @@ def main() -> None:
                 settings.clipboard_password_timeout = int(self.query_one("#pref-clip", Input).value)
                 settings.clipboard_totp_timeout = int(self.query_one("#pref-totp", Input).value)
                 settings.auto_lock_timeout = int(self.query_one("#pref-lock", Input).value)
+                settings.lock_clears_passphrase_cache = bool(self.query_one("#pref-lock-forget", Checkbox).value)
+                for opened in sessions:
+                    opened.forget_passphrases_on_lock = settings.lock_clears_passphrase_cache
                 settings.crypto_backend = str(self.query_one("#pref-crypto", Select).value)
                 settings.gpg_executable = self.query_one("#pref-gpg", Input).value.strip()
                 settings.gpgconf_executable = self.query_one("#pref-gpgconf", Input).value.strip()
@@ -542,7 +568,7 @@ def main() -> None:
                     yield Label(_("Notes"))
                     yield TextArea(self.draft.notes, id="notes")
                     yield Static(_("Fields not used by the selected entry type are ignored when saving."))
-                    yield Static("", id="editor-error")
+                    yield Static("", id="editor-error", markup=False)
                 with Horizontal(id="editor-buttons"):
                     yield Button(_("Save"), id="save", variant="primary")
                     yield Button(_("Cancel"), id="cancel")
@@ -738,7 +764,7 @@ def main() -> None:
                 yield Select([], id="standalone-signer", allow_blank=True)
                 yield Label(_("Standalone .gpg path"))
                 yield Input(str(default_path), id="standalone-output")
-                yield Static("", id="standalone-status")
+                yield Static("", id="standalone-status", markup=False)
                 with Horizontal(id="standalone-buttons"):
                     yield Button(_("Export"), id="standalone-export", variant="primary")
                     yield Button(_("Cancel"), id="standalone-cancel")
@@ -827,7 +853,7 @@ def main() -> None:
                 yield Static(_("Trusted Inbox signers"))
                 yield Static(_("GnuPG ownertrust is separate from this vault authorization."))
                 yield Select([], id="trusted-select", allow_blank=True)
-                yield Static("", id="trust-detail")
+                yield Static("", id="trust-detail", markup=False)
                 with Horizontal(id="trust-buttons"):
                     yield Button(_("Add…"), id="trust-add")
                     yield Button(_("Remove"), id="trust-remove")
@@ -918,7 +944,7 @@ def main() -> None:
             with Vertical(id="inbox-panel"):
                 yield Static(_("Inbox — inspect, authorize and import pending encrypted records"))
                 yield Select([], id="inbox-select", allow_blank=True)
-                yield Static("", id="inbox-detail")
+                yield Static("", id="inbox-detail", markup=False)
                 with Horizontal(id="inbox-buttons"):
                     yield Button(_("Import"), id="inbox-import", variant="primary")
                     yield Button(_("Import all trusted"), id="inbox-import-all")
@@ -943,11 +969,8 @@ def main() -> None:
             else:
                 self.query_one("#inbox-detail", Static).update(_("Inbox is empty."))
         def show_item(self, idx: int) -> None:
-            item = self.items[idx]; entry = item.entry
-            title = entry.title if entry else item.path.name
-            username = entry.usernames[0] if entry and entry.usernames else "—"
-            signer = item.signer_fingerprint or _("none")
-            self.query_one("#inbox-detail", Static).update(f"{_('Title')}: {title}\n{_('Username')}: {username}\n{_('Status')}: {self._status(item)}\n{_('Signer')}: {signer}")
+            item = self.items[idx]
+            self.query_one("#inbox-detail", Static).update(describe_inbox_item(item, self._status(item)))
         def selected(self):
             value = self.query_one("#inbox-select", Select).value
             if _select_value_is_blank(value): return None
@@ -1051,6 +1074,7 @@ def main() -> None:
             Binding("ctrl+f", "focus_search", _("Search")),
             Binding("n", "new_entry", _("New entry"), priority=True),
             Binding("ctrl+d", "new_folder", _("New folder"), priority=True),
+            Binding("d", "duplicate_selected", _("Duplicate"), priority=True),
             Binding("e", "edit_selected", _("Edit"), priority=True),
             Binding("m", "move_selected", _("Move"), priority=True),
             Binding("delete", "delete_selected", _("Delete"), priority=True),
@@ -1103,8 +1127,33 @@ def main() -> None:
             yield Static("", id="command-hints", markup=False)
             yield Footer()
 
+        async def on_event(self, event) -> None:
+            # The App receives every input event from the driver before it is
+            # forwarded to widgets, so this sees typing inside inputs too.
+            if isinstance(event, (textual_events.Key, textual_events.MouseDown, textual_events.MouseScrollDown, textual_events.MouseScrollUp)):
+                self._last_activity = time.monotonic()
+            await super().on_event(event)
+
+        def _check_auto_lock(self) -> None:
+            timeout = settings.auto_lock_timeout
+            if timeout <= 0 or not any(not opened.locked for opened in sessions):
+                return
+            if time.monotonic() - self._last_activity < timeout:
+                return
+            # Close editors and dialogs first: they may hold secrets.
+            while len(self.screen_stack) > 1:
+                self.pop_screen()
+            if not self.query_one("#search", Input).value.strip():
+                self._capture_expanded_folders()
+            sessions.lock_all()
+            self._reset_selection()
+            self.query_one("#entry-detail", Static).update(_("Vault locked."))
+            self._status(_("Vault locked automatically after {seconds} s of inactivity. Press Ctrl+P to unlock.").format(seconds=timeout))
+
         def on_mount(self) -> None:
             set_textual_terminal_title(self)
+            self._last_activity = time.monotonic()
+            self.set_interval(5, self._check_auto_lock)
             self.rebuild_tree()
             self.query_one("#tree", Tree).focus()
             self._update_command_hints()
@@ -1129,7 +1178,7 @@ def main() -> None:
                 paths = vault.folder_paths(catalog_snapshot=True)
                 for item in vault.search(query):
                     path = paths.get(item.folder_id, _("Root")) if item.folder_id else _("Root")
-                    tree.root.add_leaf(f"{item.title}  —  {path}", data=("entry", item.id))
+                    tree.root.add_leaf(escape_markup(f"{item.title}  —  {path}"), data=("entry", item.id))
                 tree.root.expand()
                 self._last_tree_query = query
                 return
@@ -1142,7 +1191,7 @@ def main() -> None:
                         parent = folder_nodes.get(folder.parent_id, tree.root)
                         expanded = tree_startup_view == "expanded" if self._expanded_folder_ids is None else folder.id in self._expanded_folder_ids
                         folder_nodes[folder.id] = parent.add(
-                            folder.name, data=("folder", folder.id), expand=expanded
+                            escape_markup(folder.name), data=("folder", folder.id), expand=expanded
                         )
                         remaining.remove(folder)
                         progress = True
@@ -1150,7 +1199,7 @@ def main() -> None:
                     break
             for item in vault.list_items():
                 parent = folder_nodes.get(item.folder_id, tree.root)
-                parent.add_leaf(item.title, data=("entry", item.id))
+                parent.add_leaf(escape_markup(item.title), data=("entry", item.id))
             tree.root.expand()
             self._last_tree_query = query
 
@@ -1216,7 +1265,7 @@ def main() -> None:
                 folder = vault.get_folder(self.current_id)
                 path = vault.folder_path(folder.id)
                 self.query_one("#entry-detail", Static).update(
-                    f"[b]{folder.name}[/b]\n\n{_('Folder')}: {path}\n{_('UUID')}: {folder.id}"
+                    f"[b]{escape_markup(folder.name)}[/b]\n\n{_('Folder')}: {escape_markup(path)}\n{_('UUID')}: {folder.id}"
                 )
             elif self.current_kind == "entry" and self.current_id:
                 self.current_entry = vault.get_entry(self.current_id)
@@ -1233,9 +1282,9 @@ def main() -> None:
                 otp_text = _("yes") if entry.totp else _("no")
                 actions = ", ".join(action.type for action in entry.actions) or "—"
                 self.query_one("#entry-detail", Static).update(
-                    f"[b]{entry.title}[/b]\n\n{_('UUID')}: {entry.id}\n{_('Folder')}: {folder}\n{_('Username')}: {username}\n"
+                    f"[b]{escape_markup(entry.title)}[/b]\n\n{_('UUID')}: {entry.id}\n{_('Folder')}: {escape_markup(folder)}\n{_('Username')}: {escape_markup(username)}\n"
                     f"{_('Password')}: {'••••••••' if entry.password is not None else '—'}\nTOTP: {otp_text}\n"
-                    f"{_('Actions')}: {actions}\n\n{entry.notes}"
+                    f"{_('Actions')}: {actions}\n\n{escape_markup(entry.notes)}"
                 )
             else:
                 self.current_folder_id = None
@@ -1336,16 +1385,29 @@ def main() -> None:
         def action_open_vault(self) -> None:
             self.push_screen(NameScreen(_("Open vault directory"), str(Path.home())), self._finish_open_vault)
 
-        def _finish_open_vault(self, path: str | None) -> None:
+        def _finish_open_vault(self, path: str | None, accept_policy: bool = False) -> None:
             nonlocal vault
             if not path:
                 return
             try:
                 candidate = str(Path(path).expanduser().resolve())
+                if accept_policy and not sessions.contains(candidate):
+                    Vault(candidate, crypto, accept_policy_change=True)
                 if sessions.contains(candidate):
                     vault = sessions.activate(candidate)
                 else:
-                    vault = sessions.add(Vault(candidate, crypto), activate=True)
+                    try:
+                        opened = Vault(candidate, crypto)
+                    except VaultPolicyChanged as changed:
+                        lines = "\n".join(f"- {describe_policy_change(change)}" for change in changed.changes)
+                        message = _("The security policy of this vault (vault.json) was changed by another program, an older Keys NG release or an unverified computer:") + "\n\n" + lines + "\n\n" + _("Accept only if you or a trusted administrator made this change.")
+                        self.push_screen(
+                            ConfirmScreen(message, _("Accept change"), destructive=True),
+                            lambda accepted: self._finish_open_vault(path, accept_policy=True) if accepted else None,
+                        )
+                        return
+                    opened.forget_passphrases_on_lock = settings.lock_clears_passphrase_cache
+                    vault = sessions.add(opened, activate=True)
                 settings.remember_vault(candidate)
                 try:
                     settings.save()
@@ -1539,6 +1601,20 @@ def main() -> None:
             except Exception as exc:
                 self._status(f"{_('Error')}: {exc}")
 
+        def action_duplicate_selected(self) -> None:
+            if vault.locked:
+                self._status(_("Unlock the vault before modifying it."))
+                return
+            if self.current_kind != "entry" or not self.current_entry:
+                self._status(_("Select an entry to duplicate."))
+                return
+            try:
+                duplicate = duplicate_entry(vault.get_entry(self.current_entry.id))
+                vault.save_entry(duplicate)
+                self._refresh_after_mutation(_("Entry duplicated."))
+            except Exception as exc:
+                self._status(f"{_('Error')}: {exc}")
+
         def action_new_folder(self) -> None:
             if vault.locked:
                 self._status(_("Unlock the vault before modifying it."))
@@ -1652,7 +1728,10 @@ def main() -> None:
             vault.lock(False)
             self._reset_selection()
             self.query_one("#entry-detail", Static).update(_("Vault locked."))
-            self._status(_("Vault locked. Press Ctrl+P to unlock."))
+            if vault.last_lock_warning:
+                self._status(_("Vault locked, but GnuPG kept the passphrase cached: {error}").format(error=vault.last_lock_warning))
+            else:
+                self._status(_("Vault locked. Press Ctrl+P to unlock."))
 
         def action_hard_lock_vault(self) -> None:
             if not self.query_one("#search", Input).value.strip():
@@ -1689,7 +1768,10 @@ def main() -> None:
             break
         if not next_path:
             break
-        vault = Vault(next_path, crypto)
+        opened = open_vault_in_terminal(next_path)
+        if opened is None:
+            break
+        vault = opened
         sessions = VaultSessionManager(vault)
 
 

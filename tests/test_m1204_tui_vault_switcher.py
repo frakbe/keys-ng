@@ -58,7 +58,8 @@ def test_tui_binds_ctrl_j_to_open_vault_switcher():
     assert 'Binding("ctrl+j", "switch_vault"' in text
     assert "def action_switch_vault(self) -> None:" in text
     assert "VaultSwitcherScreen()" in text
-    assert "sessions.add(Vault(candidate, crypto), activate=True)" in text
+    assert "sessions.add(opened, activate=True)" in text
+    assert "except VaultPolicyChanged" in text
 
 
 def test_switch_vault_message_is_temporary_banner():

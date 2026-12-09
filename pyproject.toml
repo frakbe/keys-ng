@@ -44,7 +44,7 @@ testpaths = ["tests"]
 [tool.briefcase]
 project_name = "Keys NG"
 bundle = "org.keysng"
-version = "0.2.2"
+version = "0.3.0"
 
 [tool.briefcase.app.keys_ng]
 formal_name = "Keys NG"

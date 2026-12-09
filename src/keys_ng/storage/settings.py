@@ -30,6 +30,11 @@ class AppSettings:
     clipboard_password_timeout: int = 20
     clipboard_totp_timeout: int = 10
     auto_lock_timeout: int = 300
+    # Normal lock (manual or automatic) also clears gpg-agent's cached
+    # passphrases for the vault's keys, so unlocking asks for them again.
+    lock_clears_passphrase_cache: bool = True
+    # Seconds a password revealed with "Show" stays visible (0 = until hidden).
+    password_reveal_timeout: int = 30
     crypto_backend: str = "auto"
     gpg_executable: str = ""
     gpgconf_executable: str = ""
@@ -55,6 +60,8 @@ class AppSettings:
     rdp_windows_options: list[str] = field(default_factory=list)
     rdp_macos_client: str = "auto"
     rdp_macos_options: list[str] = field(default_factory=list)
+    # URL actions may only open these schemes, always through the web browser.
+    url_allowed_schemes: list[str] = field(default_factory=lambda: ["http", "https"])
 
     @classmethod
     def default_path(cls) -> Path:
@@ -78,6 +85,7 @@ class AppSettings:
         rdp_linux = rdp.get("linux", {})
         rdp_windows = rdp.get("windows", {})
         rdp_macos = rdp.get("macos", {})
+        url = launchers.get("url", {})
 
         tree_startup_view = str(ui.get("tree_startup_view", "expanded")).strip().lower()
         tui = ui.get("tui", {})
@@ -89,6 +97,8 @@ class AppSettings:
             clipboard_password_timeout=int(clipboard.get("password_timeout", 20)),
             clipboard_totp_timeout=int(clipboard.get("totp_timeout", 10)),
             auto_lock_timeout=int(security.get("auto_lock_timeout", 300)),
+            lock_clears_passphrase_cache=bool(security.get("lock_clears_passphrase_cache", True)),
+            password_reveal_timeout=max(0, int(security.get("password_reveal_timeout", 30))),
             crypto_backend=str(security.get("crypto_backend", "auto")),
             gpg_executable=str(gnupg.get("gpg", "")).strip(),
             gpgconf_executable=str(gnupg.get("gpgconf", "")).strip(),
@@ -110,6 +120,11 @@ class AppSettings:
             rdp_windows_options=_string_list(rdp_windows.get("options", []), "launchers.rdp.windows.options"),
             rdp_macos_client=str(rdp_macos.get("client", "auto")).strip() or "auto",
             rdp_macos_options=_string_list(rdp_macos.get("options", []), "launchers.rdp.macos.options"),
+            url_allowed_schemes=[
+                item.strip().lower()
+                for item in _string_list(url.get("allowed_schemes", ["http", "https"]), "launchers.url.allowed_schemes")
+                if item.strip()
+            ],
         )
 
 
@@ -128,6 +143,8 @@ class AppSettings:
             f"totp_timeout = {self.clipboard_totp_timeout}\n\n"
             "[security]\n"
             f"auto_lock_timeout = {self.auto_lock_timeout}\n"
+            f"lock_clears_passphrase_cache = {str(self.lock_clears_passphrase_cache).lower()}\n"
+            f"password_reveal_timeout = {self.password_reveal_timeout}\n"
             f"crypto_backend = {_toml_string(self.crypto_backend)}\n\n"
             "[gnupg]\n"
             f"gpg = {_toml_string(self.gpg_executable)}\n"
@@ -156,7 +173,9 @@ class AppSettings:
             f"options = {_toml_array(self.rdp_windows_options)}\n\n"
             "[launchers.rdp.macos]\n"
             f"client = {_toml_string(self.rdp_macos_client)}\n"
-            f"options = {_toml_array(self.rdp_macos_options)}\n"
+            f"options = {_toml_array(self.rdp_macos_options)}\n\n"
+            "[launchers.url]\n"
+            f"allowed_schemes = {_toml_array(self.url_allowed_schemes)}\n"
         )
         path.write_text(text, encoding="utf-8")
         if os.name != "nt":

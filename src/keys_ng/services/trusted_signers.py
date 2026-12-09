@@ -2,11 +2,9 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from pathlib import Path
-import os
 
 from keys_ng.crypto.backend import KeyInfo
 from keys_ng.errors import VaultError
-from keys_ng.storage.config import CONFIG_FILE
 from keys_ng.storage.vault import Vault
 
 
@@ -22,10 +20,7 @@ class TrustedSignerInfo:
 
 
 def _save_config(vault: Vault) -> None:
-    path = vault.path / CONFIG_FILE
-    path.write_text(vault.config.to_json(), encoding="utf-8")
-    if os.name != "nt":
-        os.chmod(path, 0o600)
+    vault.save_config()
 
 
 def _key_by_fingerprint(vault: Vault, fingerprint: str) -> KeyInfo | None:

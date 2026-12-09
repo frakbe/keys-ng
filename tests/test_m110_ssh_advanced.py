@@ -57,6 +57,7 @@ def test_linux_ssh_places_x11_and_advanced_options_before_destination(monkeypatc
         "ServerAliveInterval=30",
         "-p",
         "2222",
+        "--",
         "mario@server.example.org",
     ], False)]
 

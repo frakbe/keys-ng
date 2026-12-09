@@ -166,11 +166,8 @@ def export_vault_xml(vault: Vault) -> bytes:
 
 def write_export(path: str | Path, raw: bytes) -> Path:
     """Write a plaintext XML export with restrictive permissions where possible."""
-    import os
+    from keys_ng.storage.atomic import write_private_file
 
     destination = Path(path).expanduser()
-    destination.parent.mkdir(parents=True, exist_ok=True)
-    destination.write_bytes(raw)
-    if os.name != "nt":
-        os.chmod(destination, 0o600)
+    write_private_file(destination, raw)
     return destination

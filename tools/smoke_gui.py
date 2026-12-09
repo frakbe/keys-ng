@@ -73,6 +73,20 @@ def run():
             assert 'Shared admin' in pane.password_reference.label.text()
             assert 'never-display-this' not in pane.password_reference.label.text()
             assert pane.password_label.text() == '••••••••••••'
+            assert pane.show_password_button.isEnabled()
+            pane.show_password_button.setChecked(True)
+            assert pane.password_label.text() == 'never-display-this'  # reference resolved
+            assert pane.show_password_button.text() == 'Hide'
+            pane.toggle_password_shortcut()
+            assert pane.password_label.text() == '••••••••••••'
+            pane.toggle_password_shortcut()
+            assert pane.password_label.text() == 'never-display-this'
+            pane.lock(False)
+            assert pane.password_label.text() != 'never-display-this'
+            assert not pane.show_password_button.isChecked()
+            pane.unlock()
+            pane.open_origin(target.id)
+            assert pane.password_label.text() == '••••••••••••'
             pane.copy_password_clicked()
             assert QApplication.clipboard().text() == 'never-display-this'
             assert 'Password copied' in window.statusBar().currentMessage()
@@ -162,6 +176,19 @@ def run():
             assert not pane.vault.list_items(pane.vault.trash_folder_id)
             assert len(pane.vault.list_items()) == 2
             pane.open_origin(target.id)
+            source_entry = pane.vault.get_entry(target.id)
+            pane.duplicate_entry()
+            duplicate = pane.vault.get_entry(pane.current_id)
+            assert duplicate.id != target.id
+            assert duplicate.title == "Accounting_clone"
+            assert duplicate.usernames == source_entry.usernames
+            assert duplicate.password == source_entry.password
+            assert duplicate.notes == source_entry.notes
+            assert duplicate.tags == source_entry.tags
+            pane.vault.delete_entry(duplicate.id)
+            pane.vault.empty_trash()
+            pane.reload()
+            pane.open_origin(target.id)
             # A username pointing at a password must not display that password.
             changed = pane.vault.get_entry(target.id)
             changed.usernames = [make_entry_reference('P', origin.id)]
@@ -236,7 +263,7 @@ def run():
                 main()
             except SystemExit as exc:
                 assert exc.code == 0
-        print('GUI smoke passed: selection, search, references, draft preview, clipboard, lock, move, layout, hard lock, multiple tags, trash, restore, permanent deletion, empty trash, preferences save/cancel, auto-lock enable/disable/expiry')
+        print('GUI smoke passed: selection, search, references, duplication, draft preview, clipboard, lock, move, layout, hard lock, multiple tags, trash, restore, permanent deletion, empty trash, show/hide password, preferences save/cancel, auto-lock enable/disable/expiry')
 
 
 if __name__ == '__main__':

@@ -19,6 +19,7 @@ This screen lists the stable keyboard shortcuts for the terminal interface.
 - `Ctrl+F` — focus search.
 - `N` — create a new entry.
 - `Ctrl+D` — create a new folder.
+- `D` — duplicate the selected entry (`_clone` suffix).
 - `E` — edit the selected entry or rename the selected folder.
 - `M` — move the selected entry or folder.
 - `Delete` — delete the selected entry or folder.
@@ -50,6 +51,8 @@ When an Input or TextArea has focus, its normal editing shortcuts take precedenc
 ## Lock state
 
 The tree remains visible after locking so the user can keep orientation inside the vault. Opening an entry while locked does not decrypt it; Keys NG asks you to press `Ctrl+P` to unlock first.
+
+Locking also makes `gpg-agent` forget the passphrase of the vault's keys (preference *Ask for the key passphrase again after locking*), so `Ctrl+P` asks for it again. After the configured inactivity (`auto_lock_timeout`) the TUI closes open dialogs and locks every open vault automatically.
 
 ## Multiple open vaults
 

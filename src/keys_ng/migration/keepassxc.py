@@ -65,12 +65,34 @@ class _PendingEntry:
     source_uuid: str | None
 
 
+def _reject_dtd(raw: bytes) -> None:
+    """Fail on any DOCTYPE, entity or notation declaration, wherever it is.
+
+    A byte search on the head of the document can be bypassed with padding or
+    a different encoding (UTF-16), so the document is pre-scanned with expat
+    itself, which reports declarations after decoding.
+    """
+    from xml.parsers import expat
+
+    def refuse(*_args) -> None:
+        raise ValueError("DOCTYPE/entity declarations are not accepted in KeePassXC XML imports")
+
+    parser = expat.ParserCreate()
+    parser.StartDoctypeDeclHandler = refuse
+    parser.EntityDeclHandler = refuse
+    parser.UnparsedEntityDeclHandler = refuse
+    parser.NotationDeclHandler = refuse
+    parser.ExternalEntityRefHandler = lambda *_args: refuse()
+    try:
+        parser.Parse(raw, True)
+    except expat.ExpatError as exc:
+        raise ValueError(f"Invalid KeePassXC XML export: {exc}") from exc
+
+
 def _safe_xml_root(raw: bytes) -> ET.Element:
     if len(raw) > _MAX_XML_BYTES:
         raise ValueError("KeePassXC XML export is too large")
-    head = raw[:8192].upper()
-    if b"<!DOCTYPE" in head or b"<!ENTITY" in head:
-        raise ValueError("DOCTYPE/entity declarations are not accepted in KeePassXC XML imports")
+    _reject_dtd(raw)
     try:
         return ET.fromstring(raw)
     except ET.ParseError as exc:

@@ -14,6 +14,7 @@ from keys_ng.models import Action, Catalog, CatalogItem, Entry, Folder, FolderSt
 from keys_ng.services.references import parse_entry_reference
 from keys_ng.storage.atomic import atomic_write_ciphertext, remove_stale_ciphertext_temps
 from keys_ng.storage.config import CONFIG_FILE, VaultConfig
+from keys_ng.storage.policy import PolicyPinStore, PolicyStatus, check_vault_policy, save_vault_config
 
 CATALOG_FILE = "catalog.gpg"
 FOLDERS_FILE = "folders.gpg"
@@ -24,11 +25,31 @@ INBOX_DIR = "inbox"
 _LOG = get_logger("storage.vault")
 
 class Vault:
-    def __init__(self, path: str | Path, crypto: CryptoBackend) -> None:
+    def __init__(
+        self,
+        path: str | Path,
+        crypto: CryptoBackend,
+        *,
+        accept_policy_change: bool = False,
+        policy_store: PolicyPinStore | None = None,
+    ) -> None:
         self.path = Path(path).expanduser().resolve()
         self.crypto = crypto
-        self.config = VaultConfig.load(self.path)
+        raw_config = VaultConfig.read_raw(self.path)
+        self.config = VaultConfig.from_bytes(raw_config)
+        self.policy_store = policy_store or PolicyPinStore()
+        # Authenticate the cleartext policy before anything is decrypted with
+        # it.  Raises VaultPolicyChanged for an unapproved weakening change.
+        self.policy_status: PolicyStatus = check_vault_policy(
+            self.path, self.config, raw_config, crypto,
+            store=self.policy_store, accept_changes=accept_policy_change,
+        )
         self._locked = False
+        # Normal lock also asks gpg-agent to forget the passphrases of this
+        # vault's keys, so unlocking requires them again.  Frontends map this
+        # to the [security] lock_clears_passphrase_cache setting.
+        self.forget_passphrases_on_lock = True
+        self.last_lock_warning: str | None = None
         # Decrypted metadata caches. The catalog and folder tree are intentionally
         # kept in RAM while the vault is unlocked so interactive search never
         # invokes GnuPG once per item/folder. They are cleared on lock.
@@ -45,6 +66,8 @@ class Vault:
         signer: str | None,
         require_signature: bool = True,
         catalog_privacy: str = "standard",
+        *,
+        policy_store: PolicyPinStore | None = None,
     ) -> "Vault":
         root = Path(path).expanduser().resolve()
         if root.exists() and any(root.iterdir()):
@@ -57,11 +80,12 @@ class Vault:
             os.chmod(root / INBOX_DIR, 0o700)
         trusted = [signer] if signer else []
         config = VaultConfig(recipients, signer, trusted, require_signature=require_signature, catalog_privacy=catalog_privacy)
-        config_path = root / CONFIG_FILE
-        config_path.write_text(config.to_json(), encoding="utf-8")
-        if os.name != "nt":
-            os.chmod(config_path, 0o600)
-        vault = cls(root, crypto)
+        store = policy_store or PolicyPinStore()
+        # A new vault starts with a fresh pin for this path (an old pin may be
+        # left over from a deleted vault at the same location).
+        store.forget(root)
+        save_vault_config(root, config, crypto, store=store)
+        vault = cls(root, crypto, policy_store=store)
         vault._write_folders(FolderStore())
         vault._write_catalog(Catalog())
         vault._folders_cache = None
@@ -82,8 +106,23 @@ class Vault:
         self._locked = True
         self._catalog_cache = None
         self._folders_cache = None
+        self.last_lock_warning = None
         if hard:
             self.crypto.hard_lock()
+            return
+        if self.forget_passphrases_on_lock:
+            keys = [*self.config.recipients, *([self.config.signer] if self.config.signer else [])]
+            try:
+                forget = getattr(self.crypto, "forget_cached_passphrases", None)
+                if forget is not None:
+                    forget(list(dict.fromkeys(keys)))
+            except Exception as exc:  # the vault is locked either way
+                self.last_lock_warning = str(exc)
+                _LOG.warning("vault.lock.forget_passphrase_failed error=%s", type(exc).__name__)
+
+    def save_config(self) -> None:
+        """Persist ``self.config``: atomic write, signed statement, local re-pin."""
+        save_vault_config(self.path, self.config, self.crypto, store=self.policy_store)
 
     def unlock(self) -> None:
         self._locked = False
@@ -425,7 +464,11 @@ class Vault:
         items: list[CatalogItem] = []
         for path in sorted((self.path / RECORDS_DIR).glob("*.gpg")):
             ciphertext = path.read_bytes()
+            # _decrypt enforces the authenticated signature policy; reindex can
+            # never adopt records that an ordinary read would reject.
             entry = Entry.from_bytes(self._decrypt(ciphertext))
+            if entry.id != path.stem:
+                raise VaultError(f"Record id mismatch: filename={path.stem}, payload={entry.id}; refusing to reindex")
             items.append(self._catalog_item(entry, ciphertext))
         store = self.load_folders()
         catalog = Catalog(items=sorted(items, key=lambda x: x.title.casefold()), folders=list(store.folders))

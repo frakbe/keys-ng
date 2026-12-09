@@ -1,58 +1,31 @@
-# Security model (development draft)
+# Security
 
-Keys NG is security-sensitive software. Version `0.2.2` is a usable alpha awaiting independent security review and is not yet recommended as a sole password store.
+Keys NG 0.3.0 is a usable alpha. It has had internal reviews (security-review.md) but **no independent audit yet**. Do not use it as your only password store.
 
-## Design invariants
+## Reporting a vulnerability
 
-- Normal vault operations do not write decrypted records to persistent files. Explicit plaintext exports are an exception and must be protected by the user.
-- Python never asks for, stores, or forwards the private-key passphrase; GnuPG delegates this to `gpg-agent`/Pinentry.
-- Subprocess execution never uses `shell=True` for cryptographic or migrated legacy operations.
-- Credentials are encrypted as independent OpenPGP ciphertext files.
-- Search metadata is stored in an encrypted, rebuildable catalog.
-- Decrypted search catalog and folder metadata may be cached in RAM only while a vault is unlocked; normal and hard lock discard these caches. Passwords and TOTP seeds are never placed in the search catalog.
-- Passwords and TOTP seeds are excluded from the catalog.
-- Persistent temporary files used by atomic writes contain ciphertext only.
-- Legacy Bash records are parsed as data and never sourced/executed.
-- Signed vaults reject missing/invalid/untrusted signatures.
+Report privately through GitHub's *Report a vulnerability* (Security tab of the repository) or by contacting the maintainer directly. Please include the version, operating system, GnuPG version and steps to reproduce. **Never** include real credentials, private keys, TOTP seeds or decrypted vault data. Only the latest release receives fixes.
 
-## Known limitations before a production release
+## Design guarantees
 
-- Python cannot guarantee deterministic zeroization of immutable secret objects in memory.
-- Clipboard managers can retain copies after Keys NG clears the live clipboard.
-- Rollback resistance requires further design beyond ordinary OpenPGP signatures.
-- Multi-writer/cloud conflict handling is not complete.
-- GUI/platform-specific auto-type is not implemented yet.
-- The GPGME adapter is disabled in this build; the supported backend invokes GnuPG. Hardware-token integration still requires platform testing.
-- External security review is required before a stable release.
+- **No plaintext on disk.** Decrypted entries are never written to disk in normal operation. Explicit plaintext exports are created readable only by you.
+- **Passphrases stay in GnuPG.** Python never asks for, stores or forwards the private-key passphrase; GnuPG, `gpg-agent` and pinentry handle it.
+- **No shell.** Cryptography, import and launch paths never use a shell. Secrets never appear in process arguments, environment variables or logs.
+- **One encrypted object per entry.** Each credential is an independent OpenPGP object. Catalog and folders are encrypted too. Passwords and TOTP seeds are never in the catalog.
+- **Signatures and binding.** Signed vaults reject missing, invalid or untrusted signatures. Each record is bound to the signed catalog by UUID, ciphertext SHA-256 and revision.
+- **Authenticated vault policy.** The policy (recipients, signer, trusted signers, signature requirement) is authenticated by a signed statement and a per-computer pin. Weakening it requires a valid newer signature or explicit approval.
+- **Untrusted input is disarmed.** Unsigned Inbox deposits cannot bring executable actions or references to other entries. Import files cannot declare XML entities.
+- **Constrained launchers.** URL actions open only `http(s)` (configurable). SSH and RDP refuse arguments that could act as options.
+- **Lock means lock.** Locking forgets the vault keys' cached passphrases, and auto-lock works in both GUI and TUI.
 
-## Reporting
+## Known limitations
 
-Do not include real credentials, private keys, TOTP seeds, or decrypted vault data in bug reports.
+- Python cannot guarantee that secrets are erased from memory.
+- Clipboard managers on Linux and macOS may keep copies.
+- A coordinated rollback of the whole vault to an older, validly signed state is not detected.
+- The first time a computer opens a vault, it trusts the policy it finds.
+- Multi-writer conflicts on synchronized folders are not reconciled automatically.
+- Malware running as your user, or root, is out of scope.
+- The Flatpak package delegates to the host and is not a sandbox.
 
-## Inbox authorization boundary (M1.19.2)
-
-A cryptographically valid OpenPGP signature is necessary but not sufficient for signed Inbox import. The signer's primary-key fingerprint must be present in the destination vault's `trusted_signers`. GnuPG ownertrust is not treated as vault authorization. Signing subkeys are normalized to their primary fingerprint when GnuPG supplies it via `VALIDSIG`. Unsigned import remains an explicit exceptional action; invalid signatures are rejected. Successful imports are re-encrypted and signed under the destination vault policy before the Inbox source is removed.
-
-## Storage, tags and deletion (0.2.2)
-
-Records are bound to catalog UUID, ciphertext SHA-256 and revision; this detects
-record-only replacement, not rollback of a complete signed vault. Trash is an
-encrypted folder and retains the original entry UUID and secrets. It is not a
-security isolation boundary: references and explicit reads still work. Permanent
-deletion unlinks ciphertext and updates the catalog; it is not secure erasure of
-backups or filesystem snapshots. Multi-file updates are not a single transaction;
-use catalog health checks and reviewed reindex recovery after interrupted writes.
-
-Tags remain in encrypted records and, for `standard`/`full` privacy, in the
-encrypted catalog. `minimal` excludes them from the catalog; editor suggestions
-read records only while unlocked. No separate plaintext tag database is created.
-
-## Review and implementation references
-
-- [Release security checklist](https://github.com/frakbe/keys-ng/blob/v0.2.2/docs/en/RELEASE_SECURITY_CHECKLIST.md)
-- [External security review](https://github.com/frakbe/keys-ng/blob/v0.2.2/docs/en/EXTERNAL_SECURITY_REVIEW.md)
-- [Code review manual for 0.2.2](https://github.com/frakbe/keys-ng/blob/v0.2.2/docs/en/CODE_REVIEW_MANUAL.md)
-- [Vault implementation](https://github.com/frakbe/keys-ng/blob/v0.2.2/src/keys_ng/storage/vault.py)
-- [GnuPG agent and cache options](https://www.gnupg.org/documentation/manuals/gnupg/Agent-Options.html)
-- [GnuPG trust model](https://www.gnupg.org/documentation/manuals/gnupg/GPG-Configuration-Options.html)
-- [Python subprocess security considerations](https://docs.python.org/3/library/subprocess.html#security-considerations)
+Full analysis: threat model, vault format, external review package, release checklist.

@@ -19,6 +19,7 @@ Questa schermata elenca le scorciatoie stabili dell'interfaccia terminale.
 - `Ctrl+F` — porta il focus sulla ricerca.
 - `N` — crea una nuova voce.
 - `Ctrl+D` — crea una nuova cartella.
+- `D` — duplica la voce selezionata (suffisso `_clone`).
 - `E` — modifica la voce selezionata o rinomina la cartella selezionata.
 - `M` — sposta la voce o cartella selezionata.
 - `Delete` — elimina la voce o cartella selezionata.
@@ -50,6 +51,8 @@ Quando un Input o TextArea ha il focus, le normali scorciatoie dell'editor hanno
 ## Vault bloccato
 
 L'albero resta visibile dopo il blocco per permettere all'utente di mantenere l'orientamento nel vault. Aprire una voce mentre il vault è bloccato non la decifra: Keys NG chiede di premere `Ctrl+P` per sbloccarlo prima.
+
+Il blocco fa anche dimenticare a `gpg-agent` la passphrase delle chiavi del vault (preferenza *Richiedi di nuovo la passphrase della chiave dopo il blocco*), quindi `Ctrl+P` la richiede di nuovo. Dopo l'inattività configurata (`auto_lock_timeout`) la TUI chiude le finestre aperte e blocca automaticamente tutti i vault aperti.
 
 ## Più vault aperti
 
