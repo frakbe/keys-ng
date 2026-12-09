@@ -15,7 +15,7 @@ from keys_ng.migration.keepassxc_export import export_entry_xml, export_vault_xm
 from keys_ng.platform.app_identity import apply_qt_identity, configure_process_identity
 from keys_ng.platform.desktop_integration import ensure_user_desktop_integration
 from keys_ng.services.actions import launch_action
-from keys_ng.services.clipboard import copy_secret_qt
+from keys_ng.services.clipboard import clear_owned_qt_clipboard, copy_secret_qt
 from keys_ng.services.diagnostics import configure_diagnostics, elapsed_ms, get_logger
 from keys_ng.services.qr import parse_totp_qr_file
 from keys_ng.services.passwords import generate_password
@@ -1443,9 +1443,12 @@ def main() -> None:
                 self._capture_expanded_folders()
                 self.vault.lock(hard=hard)
                 self.reset_auto_lock_timer()
-                QApplication.clipboard().clear()
+                clear_owned_qt_clipboard()
                 self.clear_details()
-                self.status_message(_("Vault locked."))
+                if self.vault.last_lock_warning:
+                    self.status_message(_("Vault locked, but GnuPG kept the passphrase cached: {error}").format(error=self.vault.last_lock_warning))
+                else:
+                    self.status_message(_("Vault locked."))
             except Exception as exc:
                 QMessageBox.critical(self, _("Error"), str(exc))
 
@@ -2270,7 +2273,7 @@ def main() -> None:
                     pane.reset_auto_lock_timer()
                     pane.clear_details()
                 panes[0].vault.crypto.hard_lock()
-                QApplication.clipboard().clear()
+                clear_owned_qt_clipboard()
                 self.statusBar().showMessage(_("All vaults hard locked."))
             except Exception as exc:
                 QMessageBox.critical(self, _("Error"), str(exc))

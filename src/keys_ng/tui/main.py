@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 import sys
+import time
 
 from keys_ng import __version__
 from keys_ng.crypto.factory import create_crypto_backend
@@ -51,6 +52,7 @@ def main() -> None:
         from textual.screen import ModalScreen
         from textual.widgets import Button, Checkbox, Footer, Header, Input, Label, Select, Static, TextArea, Tree
         from rich.markup import escape as escape_markup
+        from textual import events as textual_events
 
         def _select_value_is_blank(value) -> bool:
             """Return True for all Textual empty-selection sentinels."""
@@ -1121,8 +1123,33 @@ def main() -> None:
             yield Static("", id="command-hints", markup=False)
             yield Footer()
 
+        async def on_event(self, event) -> None:
+            # The App receives every input event from the driver before it is
+            # forwarded to widgets, so this sees typing inside inputs too.
+            if isinstance(event, (textual_events.Key, textual_events.MouseDown, textual_events.MouseScrollDown, textual_events.MouseScrollUp)):
+                self._last_activity = time.monotonic()
+            await super().on_event(event)
+
+        def _check_auto_lock(self) -> None:
+            timeout = settings.auto_lock_timeout
+            if timeout <= 0 or not any(not opened.locked for opened in sessions):
+                return
+            if time.monotonic() - self._last_activity < timeout:
+                return
+            # Close editors and dialogs first: they may hold secrets.
+            while len(self.screen_stack) > 1:
+                self.pop_screen()
+            if not self.query_one("#search", Input).value.strip():
+                self._capture_expanded_folders()
+            sessions.lock_all()
+            self._reset_selection()
+            self.query_one("#entry-detail", Static).update(_("Vault locked."))
+            self._status(_("Vault locked automatically after {seconds} s of inactivity. Press Ctrl+P to unlock.").format(seconds=timeout))
+
         def on_mount(self) -> None:
             set_textual_terminal_title(self)
+            self._last_activity = time.monotonic()
+            self.set_interval(5, self._check_auto_lock)
             self.rebuild_tree()
             self.query_one("#tree", Tree).focus()
             self._update_command_hints()
@@ -1697,7 +1724,10 @@ def main() -> None:
             vault.lock(False)
             self._reset_selection()
             self.query_one("#entry-detail", Static).update(_("Vault locked."))
-            self._status(_("Vault locked. Press Ctrl+P to unlock."))
+            if vault.last_lock_warning:
+                self._status(_("Vault locked, but GnuPG kept the passphrase cached: {error}").format(error=vault.last_lock_warning))
+            else:
+                self._status(_("Vault locked. Press Ctrl+P to unlock."))
 
         def action_hard_lock_vault(self) -> None:
             if not self.query_one("#search", Input).value.strip():
