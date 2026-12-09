@@ -5,7 +5,7 @@ import shutil
 import subprocess
 import sys
 import webbrowser
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit
 
 from keys_ng.models import Action
 from keys_ng.storage.settings import AppSettings
@@ -14,6 +14,51 @@ from keys_ng.platform.host import host_argv, in_flatpak
 
 class ActionError(RuntimeError):
     pass
+
+
+def _check_argument(value: str | None, label: str) -> None:
+    """Reject values that a launcher could parse as options or that hide control characters."""
+    if value is None:
+        return
+    if not value or value != value.strip():
+        raise ActionError(f"{label} must not be empty or start/end with spaces")
+    if value.startswith("-"):
+        raise ActionError(f"{label} must not start with '-' (it would be read as a command-line option)")
+    if any(ord(ch) < 32 or ord(ch) == 127 or ch.isspace() for ch in value):
+        raise ActionError(f"{label} must not contain spaces or control characters")
+
+
+def safe_url(url: str | None, allowed_schemes: list[str] | None = None) -> str:
+    """Return the URL to open, or raise if its scheme is not explicitly allowed.
+
+    ``webbrowser.open`` hands unknown schemes and bare paths to the operating
+    system (``os.startfile`` on Windows), which can execute local or network
+    programs.  Only allow-listed schemes are opened; a value without a scheme is
+    treated as an ``https`` address.
+    """
+    allowed = {scheme.lower() for scheme in (allowed_schemes or ["http", "https"])}
+    text = (url or "").strip()
+    if not text:
+        raise ActionError("Empty URL")
+    if any(ord(ch) < 32 or ord(ch) == 127 for ch in text):
+        raise ActionError("URL contains control characters")
+    if text.startswith(("/", "\\", "~", ".")):
+        raise ActionError("Local paths cannot be opened as URL actions")
+    parts = urlsplit(text)
+    scheme = parts.scheme.lower()
+    if len(scheme) == 1:  # Windows drive letter such as C:\
+        raise ActionError("Local paths cannot be opened as URL actions")
+    if scheme and not parts.netloc and text.split(":", 1)[1][:1].isdigit():
+        scheme = ""  # "host:8080/path" is an address with a port, not a scheme
+    if not scheme:
+        text = "https://" + text
+        parts = urlsplit(text)
+        scheme = "https"
+    if scheme not in allowed:
+        raise ActionError(f"URL scheme '{scheme}' is not allowed (allowed: {', '.join(sorted(allowed))})")
+    if scheme in {"http", "https"} and not parts.hostname:
+        raise ActionError("URL has no host")
+    return text
 
 
 def _which(name: str) -> str | None:
@@ -76,6 +121,8 @@ def _launch_ssh(action: Action, settings: AppSettings) -> None:
     ssh = _which("ssh")
     if not ssh:
         raise ActionError("ssh executable not found")
+    _check_argument(action.host, "SSH host")
+    _check_argument(action.username, "SSH username")
     target = f"{action.username}@{action.host}" if action.username else str(action.host)
     ssh_argv = [ssh]
     if action.ssh_x11_forwarding == "X":
@@ -85,7 +132,8 @@ def _launch_ssh(action: Action, settings: AppSettings) -> None:
     ssh_argv.extend(action.ssh_options)
     if action.port:
         ssh_argv += ["-p", str(action.port)]
-    ssh_argv.append(target)
+    # "--" ends option parsing: the destination can never become an option.
+    ssh_argv += ["--", target]
 
     # On Windows there is no portable terminal-exec convention.  Let OpenSSH
     # inherit the current console; GUI callers can configure an explicit
@@ -185,13 +233,15 @@ def launch_action(
     action.validate()
     settings = settings or AppSettings.load()
     if action.type == "url":
-        if not webbrowser.open(action.url or ""):
+        url = safe_url(action.url, settings.url_allowed_schemes)
+        if not webbrowser.open(url):
             raise ActionError("Unable to open URL")
         return
     if action.type == "ssh":
         _launch_ssh(action, settings)
         return
     if action.type == "rdp":
+        _check_argument(action.host, "RDP host")
         if sys.platform == "win32":
             _windows_rdp(action, settings)
         elif sys.platform == "darwin":

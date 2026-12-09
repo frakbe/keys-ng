@@ -31,7 +31,7 @@ from keys_ng.services.entry_editor import EntryDraft, build_entry_from_draft
 from keys_ng.services.vault_init import VaultInitRequest, available_vault_keys, create_vault
 from keys_ng.services.trusted_signers import add_trusted_signer, eligible_signing_keys, list_trusted_signers, remove_trusted_signer
 from keys_ng.storage.policy import VaultPolicyChanged
-from keys_ng.services.policy_text import describe_policy_change
+from keys_ng.services.policy_text import describe_inbox_item, describe_policy_change
 from keys_ng.storage.inbox import delete_inbox_item, import_inbox_item, inspect_inbox, pending_inbox_paths
 from keys_ng.storage.settings import AppSettings
 from keys_ng.storage.vault import Vault
@@ -639,6 +639,7 @@ def main() -> None:
             self.resize(820, 500)
             self.list = QListWidget(self)
             self.details = QLabel("")
+            self.details.setTextFormat(Qt.TextFormat.PlainText)
             self.details.setWordWrap(True)
             refresh_button = QPushButton(_("Refresh"))
             import_button = QPushButton(_("Import selected"))
@@ -689,11 +690,7 @@ def main() -> None:
             if row < 0 or row >= len(self.items):
                 self.details.clear(); return
             item = self.items[row]
-            entry = item.entry
-            signer = item.signer_fingerprint or _("none")
-            title = entry.title if entry else item.path.name
-            username = entry.usernames[0] if entry and entry.usernames else "—"
-            self.details.setText(_("Title: {title}\nUsername: {username}\nStatus: {status}\nSigner: {signer}").format(title=title, username=username, status=self._status_text(item), signer=signer))
+            self.details.setText(describe_inbox_item(item, self._status_text(item)))
 
         def import_selected(self) -> None:
             row = self.list.currentRow()
@@ -701,7 +698,7 @@ def main() -> None:
             item = self.items[row]
             accept_unsigned = False
             if item.status == "unsigned":
-                if QMessageBox.warning(self, _("Unsigned Inbox item"), _("This item is not signed. Its sender cannot be authenticated. Import it anyway?"), QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No) != QMessageBox.StandardButton.Yes:
+                if QMessageBox.warning(self, _("Unsigned Inbox item"), _("This item is not signed. Its sender cannot be authenticated. Import it anyway?\n\nCommands, advanced SSH options, X11 forwarding, non-web URLs and references to other entries will be disabled and kept only as text in Notes."), QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No) != QMessageBox.StandardButton.Yes:
                     return
                 accept_unsigned = True
             try:

@@ -52,6 +52,7 @@ def test_linux_ssh_uses_terminal_without_shell(monkeypatch):
         "/usr/bin/ssh",
         "-p",
         "2222",
+        "--",
         "mario@server.example.org",
     ], False)]
 

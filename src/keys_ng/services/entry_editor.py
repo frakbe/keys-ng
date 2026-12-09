@@ -84,6 +84,10 @@ def build_entry_from_draft(draft: EntryDraft, existing: Entry | None = None) -> 
         host = draft.host.strip()
         if not host:
             raise ValueError(_("Host is required for SSH/RDP entries."))
+        if host.startswith("-") or any(ch.isspace() or ord(ch) < 32 for ch in host):
+            raise ValueError(_("Host must not start with '-' or contain spaces."))
+        if action_type == "ssh" and username.startswith("-"):
+            raise ValueError(_("Username must not start with '-'."))
         port_text = draft.port.strip()
         try:
             port = int(port_text) if port_text else None

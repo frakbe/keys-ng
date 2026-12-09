@@ -31,7 +31,7 @@ from keys_ng.storage.inbox import delete_inbox_item, import_inbox_item, inspect_
 from keys_ng.storage.settings import AppSettings
 from keys_ng.storage.vault import Vault
 from keys_ng.storage.policy import VaultPolicyChanged
-from keys_ng.services.policy_text import describe_policy_change
+from keys_ng.services.policy_text import describe_inbox_item, describe_policy_change
 
 
 ROOT_VALUE = "__keys_ng_root__"
@@ -50,6 +50,7 @@ def main() -> None:
         from textual.containers import Horizontal, Vertical, VerticalScroll
         from textual.screen import ModalScreen
         from textual.widgets import Button, Checkbox, Footer, Header, Input, Label, Select, Static, TextArea, Tree
+        from rich.markup import escape as escape_markup
 
         def _select_value_is_blank(value) -> bool:
             """Return True for all Textual empty-selection sentinels."""
@@ -106,7 +107,7 @@ def main() -> None:
                 yield Label(_("Catalog privacy"), classes="wizard-label")
                 yield Select([(_("Minimal"), "minimal"), (_("Standard"), "standard"), (_("Full"), "full")], value="standard", id="privacy", allow_blank=False)
                 yield Static(_("A GnuPG encrypt/decrypt self-test runs before any vault files are written."))
-                yield Static("", id="wizard-error")
+                yield Static("", id="wizard-error", markup=False)
                 with Horizontal(id="wizard-buttons"):
                     yield Button(_("Cancel"), id="cancel")
                     yield Button(_("Create vault"), id="create", variant="primary")
@@ -561,7 +562,7 @@ def main() -> None:
                     yield Label(_("Notes"))
                     yield TextArea(self.draft.notes, id="notes")
                     yield Static(_("Fields not used by the selected entry type are ignored when saving."))
-                    yield Static("", id="editor-error")
+                    yield Static("", id="editor-error", markup=False)
                 with Horizontal(id="editor-buttons"):
                     yield Button(_("Save"), id="save", variant="primary")
                     yield Button(_("Cancel"), id="cancel")
@@ -757,7 +758,7 @@ def main() -> None:
                 yield Select([], id="standalone-signer", allow_blank=True)
                 yield Label(_("Standalone .gpg path"))
                 yield Input(str(default_path), id="standalone-output")
-                yield Static("", id="standalone-status")
+                yield Static("", id="standalone-status", markup=False)
                 with Horizontal(id="standalone-buttons"):
                     yield Button(_("Export"), id="standalone-export", variant="primary")
                     yield Button(_("Cancel"), id="standalone-cancel")
@@ -846,7 +847,7 @@ def main() -> None:
                 yield Static(_("Trusted Inbox signers"))
                 yield Static(_("GnuPG ownertrust is separate from this vault authorization."))
                 yield Select([], id="trusted-select", allow_blank=True)
-                yield Static("", id="trust-detail")
+                yield Static("", id="trust-detail", markup=False)
                 with Horizontal(id="trust-buttons"):
                     yield Button(_("Add…"), id="trust-add")
                     yield Button(_("Remove"), id="trust-remove")
@@ -937,7 +938,7 @@ def main() -> None:
             with Vertical(id="inbox-panel"):
                 yield Static(_("Inbox — inspect, authorize and import pending encrypted records"))
                 yield Select([], id="inbox-select", allow_blank=True)
-                yield Static("", id="inbox-detail")
+                yield Static("", id="inbox-detail", markup=False)
                 with Horizontal(id="inbox-buttons"):
                     yield Button(_("Import"), id="inbox-import", variant="primary")
                     yield Button(_("Import all trusted"), id="inbox-import-all")
@@ -962,11 +963,8 @@ def main() -> None:
             else:
                 self.query_one("#inbox-detail", Static).update(_("Inbox is empty."))
         def show_item(self, idx: int) -> None:
-            item = self.items[idx]; entry = item.entry
-            title = entry.title if entry else item.path.name
-            username = entry.usernames[0] if entry and entry.usernames else "—"
-            signer = item.signer_fingerprint or _("none")
-            self.query_one("#inbox-detail", Static).update(f"{_('Title')}: {title}\n{_('Username')}: {username}\n{_('Status')}: {self._status(item)}\n{_('Signer')}: {signer}")
+            item = self.items[idx]
+            self.query_one("#inbox-detail", Static).update(describe_inbox_item(item, self._status(item)))
         def selected(self):
             value = self.query_one("#inbox-select", Select).value
             if _select_value_is_blank(value): return None
@@ -1149,7 +1147,7 @@ def main() -> None:
                 paths = vault.folder_paths(catalog_snapshot=True)
                 for item in vault.search(query):
                     path = paths.get(item.folder_id, _("Root")) if item.folder_id else _("Root")
-                    tree.root.add_leaf(f"{item.title}  —  {path}", data=("entry", item.id))
+                    tree.root.add_leaf(escape_markup(f"{item.title}  —  {path}"), data=("entry", item.id))
                 tree.root.expand()
                 self._last_tree_query = query
                 return
@@ -1162,7 +1160,7 @@ def main() -> None:
                         parent = folder_nodes.get(folder.parent_id, tree.root)
                         expanded = tree_startup_view == "expanded" if self._expanded_folder_ids is None else folder.id in self._expanded_folder_ids
                         folder_nodes[folder.id] = parent.add(
-                            folder.name, data=("folder", folder.id), expand=expanded
+                            escape_markup(folder.name), data=("folder", folder.id), expand=expanded
                         )
                         remaining.remove(folder)
                         progress = True
@@ -1170,7 +1168,7 @@ def main() -> None:
                     break
             for item in vault.list_items():
                 parent = folder_nodes.get(item.folder_id, tree.root)
-                parent.add_leaf(item.title, data=("entry", item.id))
+                parent.add_leaf(escape_markup(item.title), data=("entry", item.id))
             tree.root.expand()
             self._last_tree_query = query
 
@@ -1236,7 +1234,7 @@ def main() -> None:
                 folder = vault.get_folder(self.current_id)
                 path = vault.folder_path(folder.id)
                 self.query_one("#entry-detail", Static).update(
-                    f"[b]{folder.name}[/b]\n\n{_('Folder')}: {path}\n{_('UUID')}: {folder.id}"
+                    f"[b]{escape_markup(folder.name)}[/b]\n\n{_('Folder')}: {escape_markup(path)}\n{_('UUID')}: {folder.id}"
                 )
             elif self.current_kind == "entry" and self.current_id:
                 self.current_entry = vault.get_entry(self.current_id)
@@ -1253,9 +1251,9 @@ def main() -> None:
                 otp_text = _("yes") if entry.totp else _("no")
                 actions = ", ".join(action.type for action in entry.actions) or "—"
                 self.query_one("#entry-detail", Static).update(
-                    f"[b]{entry.title}[/b]\n\n{_('UUID')}: {entry.id}\n{_('Folder')}: {folder}\n{_('Username')}: {username}\n"
+                    f"[b]{escape_markup(entry.title)}[/b]\n\n{_('UUID')}: {entry.id}\n{_('Folder')}: {escape_markup(folder)}\n{_('Username')}: {escape_markup(username)}\n"
                     f"{_('Password')}: {'••••••••' if entry.password is not None else '—'}\nTOTP: {otp_text}\n"
-                    f"{_('Actions')}: {actions}\n\n{entry.notes}"
+                    f"{_('Actions')}: {actions}\n\n{escape_markup(entry.notes)}"
                 )
             else:
                 self.current_folder_id = None
