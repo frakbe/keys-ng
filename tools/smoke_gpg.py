@@ -14,6 +14,7 @@ from keys_ng.storage.vault import Vault
 def run():
     with tempfile.TemporaryDirectory() as directory:
         root = Path(directory)
+        os.environ['KEYS_NG_STATE_DIR'] = str(root / 'state')
         home = root / 'gnupg'
         home.mkdir(mode=0o700)
         base = ['gpg', '--homedir', str(home), '--batch']
@@ -50,9 +51,27 @@ def run():
             assert [i.id for i in reopened.list_items()] == [consumer.id]
             assert reopened.catalog_health() == (True, [])
             assert all(b'synthetic-smoke-secret' not in p.read_bytes() for p in (root / 'vault').rglob('*.gpg'))
+            # Signed policy statement verifies; an unsigned downgrade is refused.
+            from keys_ng.storage.policy import PolicyPinStore, VaultPolicyChanged, read_policy_statement
+            raw = (root / 'vault' / 'vault.json').read_bytes()
+            statement, _error = read_policy_statement(root / 'vault', backend, raw)
+            assert statement is not None and statement.signer == fingerprint.upper()
+            other_computer = PolicyPinStore(root / 'other-computer' / 'pins.json')
+            Vault(root / 'vault', backend, policy_store=other_computer)
+            import json
+            config = json.loads(raw)
+            config['require_signature'] = False
+            (root / 'vault' / 'vault.json').write_text(json.dumps(config))
+            for store in (None, other_computer):
+                try:
+                    Vault(root / 'vault', backend, policy_store=store)
+                except VaultPolicyChanged:
+                    pass
+                else:
+                    raise AssertionError('unsigned policy downgrade was accepted')
         finally:
             subprocess.run(['gpgconf', '--homedir', str(home), '--kill', 'all'], check=False, capture_output=True)
-    print('GnuPG smoke passed: signed encrypted CRUD, reference metadata, lock/unlock, reopen; temporary keyring removed')
+    print('GnuPG smoke passed: signed encrypted CRUD, reference metadata, lock/unlock, reopen, signed vault policy, downgrade refused; temporary keyring removed')
 
 
 if __name__ == '__main__':

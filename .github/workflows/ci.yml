@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.11', '3.12', '3.13']
+    env:
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      # Third-party actions are pinned to full commit SHAs (tag in comment).
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libegl1 libopengl0 libxcb-cursor0 gnupg
+          python -m pip install -e '.[gui,tui]' pytest
+      - name: Tests (including real-GnuPG and headless TUI/GUI tests)
+        run: python -m pytest -q
+      - name: Static security check
+        run: python tools/security_static_check.py
+      - name: GUI and GnuPG smoke tests
+        run: |
+          python tools/smoke_gui.py
+          python tools/smoke_gpg.py

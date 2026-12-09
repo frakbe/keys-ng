@@ -200,10 +200,16 @@ def collect_symbols(path: Path):
     return tree,out
 
 
+def _package_version() -> str:
+    text = (ROOT / "src" / "keys_ng" / "__init__.py").read_text(encoding="utf-8")
+    return text.split('"')[1]
+
+
 def render(lang: str) -> str:
     en=lang=="en"
-    title = "Keys NG 0.2.3 — Complete Code Review Manual" if en else "Keys NG 0.2.3 — Manuale completo per la revisione del codice"
-    lines=[f"# {title}", "", ("Version: `0.2.3`. This document is generated from the exact Python source tree shipped with 0.2.3." if en else "Versione: `0.2.3`. Questo documento è generato dall'esatto albero sorgente Python distribuito con 0.2.3."), ""]
+    version = _package_version()
+    title = f"Keys NG {version} — Complete Code Review Manual" if en else f"Keys NG {version} — Manuale completo per la revisione del codice"
+    lines=[f"# {title}", "", (f"Version: `{version}`. This document is generated from the exact Python source tree shipped with {version}." if en else f"Versione: `{version}`. Questo documento è generato dall'esatto albero sorgente Python distribuito con {version}."), ""]
     lines += ["## " + ("Purpose and reading method" if en else "Scopo e metodo di lettura"), "",
         ("This manual is a reviewer-oriented map, not a substitute for reading the source. It documents every Python class and function (including nested helpers) with its signature, source range, direct calls, explicit exceptions, state writes, control-flow shape and security-relevant effects. Stable `symbol:` markers are machine-checked by the test suite so undocumented executable symbols cannot silently enter the release." if en else "Questo manuale è una mappa orientata al revisore, non sostituisce la lettura del sorgente. Documenta ogni classe e funzione Python (inclusi gli helper annidati) con firma, intervallo di righe, chiamate dirette, eccezioni esplicite, scritture di stato, forma del flusso di controllo ed effetti rilevanti per la sicurezza. I marker stabili `symbol:` sono verificati automaticamente dai test, così nessun simbolo eseguibile non documentato può entrare silenziosamente nella release."), ""]
     lines += ["## " + ("Architecture and trust boundaries" if en else "Architettura e confini di fiducia"), ""]
