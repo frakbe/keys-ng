@@ -39,7 +39,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y libegl1 libopengl0 libxcb-cursor0 gnupg
-          python -m pip install -e '.[gui,tui]' pytest build
+          python -m pip install -e '.[gui,tui]' pytest pyyaml build
       - name: Regression and security checks
         run: |
           python -m pytest -q
@@ -78,7 +78,8 @@ jobs:
           path: dist
       - name: Checksums
         run: sha256sum dist/* > "SHA256SUMS-${{ needs.verify.outputs.version }}"
-      - name: Build provenance attestation (verify with: gh attestation verify FILE -R OWNER/REPO)
+      # Verify a downloaded file with: gh attestation verify FILE -R OWNER/REPO
+      - name: Build provenance attestation
         uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be # v2.4.0
         with:
           subject-path: dist/*

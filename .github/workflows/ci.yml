@@ -29,7 +29,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y libegl1 libopengl0 libxcb-cursor0 gnupg
-          python -m pip install -e '.[gui,tui]' pytest
+          python -m pip install -e '.[gui,tui]' pytest pyyaml
       - name: Tests (including real-GnuPG and headless TUI/GUI tests)
         run: python -m pytest -q
       - name: Static security check
