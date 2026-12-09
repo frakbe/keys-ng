@@ -1,6 +1,6 @@
-include README.it.md ROADMAP.md SECURITY.md SECURITY.it.md config.example.toml babel.cfg
-include RELEASE_NOTES_0.2.01.md RELEASE_NOTES_0.2.2.md RELEASE_NOTES_0.2.3.md
-recursive-include docs *.md
+include README.md README.it.md SECURITY.md SECURITY.it.md CHANGELOG.md CHANGELOG.it.md ROADMAP.md ROADMAP.it.md LICENSE LICENSE.it.md
+include config.example.toml babel.cfg
+recursive-include docs *.md *.json
 recursive-include tools *.py
 recursive-include locales *.po *.pot *.mo
 recursive-include packaging *

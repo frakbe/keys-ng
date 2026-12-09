@@ -52,6 +52,8 @@ When an Input or TextArea has focus, its normal editing shortcuts take precedenc
 
 The tree remains visible after locking so the user can keep orientation inside the vault. Opening an entry while locked does not decrypt it; Keys NG asks you to press `Ctrl+P` to unlock first.
 
+Locking also makes `gpg-agent` forget the passphrase of the vault's keys (preference *Ask for the key passphrase again after locking*), so `Ctrl+P` asks for it again. After the configured inactivity (`auto_lock_timeout`) the TUI closes open dialogs and locks every open vault automatically.
+
 ## Multiple open vaults
 
 `F5` and `F6` add vaults to the current TUI session instead of replacing the active vault. Use `Ctrl+J` to switch between them. Each vault keeps an independent locked/unlocked state. `Ctrl+L` locks only the active vault; `F9` hard-locks every open vault and clears the shared GnuPG agent cache.

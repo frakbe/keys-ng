@@ -52,6 +52,8 @@ Quando un Input o TextArea ha il focus, le normali scorciatoie dell'editor hanno
 
 L'albero resta visibile dopo il blocco per permettere all'utente di mantenere l'orientamento nel vault. Aprire una voce mentre il vault è bloccato non la decifra: Keys NG chiede di premere `Ctrl+P` per sbloccarlo prima.
 
+Il blocco fa anche dimenticare a `gpg-agent` la passphrase delle chiavi del vault (preferenza *Richiedi di nuovo la passphrase della chiave dopo il blocco*), quindi `Ctrl+P` la richiede di nuovo. Dopo l'inattività configurata (`auto_lock_timeout`) la TUI chiude le finestre aperte e blocca automaticamente tutti i vault aperti.
+
 ## Più vault aperti
 
 `F5` e `F6` aggiungono vault alla sessione TUI corrente invece di sostituire quello attivo. Usa `Ctrl+J` per passare da un vault all'altro. Ogni vault conserva in modo indipendente il proprio stato locked/unlocked. `Ctrl+L` blocca solo il vault attivo; `F9` esegue hard lock di tutti i vault aperti e svuota la cache condivisa di gpg-agent.

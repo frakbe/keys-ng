@@ -1,586 +1,332 @@
+<!-- Generato da tools/sync_help.py dalla documentazione. Non modificare. -->
 # Guida utente di Keys NG
 
-## 1. Cos'è Keys NG
+Keys NG è un password manager basato su OpenPGP: ogni credenziale è un file separato cifrato con GnuPG, e lo stesso vault si usa da interfaccia grafica (GUI), da interfaccia testuale nel terminale (TUI) e da riga di comando (CLI). Questa guida si riferisce alla versione 0.3.0.
 
-Keys NG è un password manager basato su OpenPGP. Ogni voce viene salvata in un file cifrato separato, mentre i metadati necessari alla ricerca e l'albero logico delle cartelle sono conservati in file di metadati anch'essi cifrati. Lo stesso vault può essere utilizzato da CLI, TUI Textual e GUI PySide6.
+> **Stato:** alpha utilizzabile, non ancora verificata da revisori indipendenti. Tieni un backup provato e una via di recupero indipendente; non usare ancora Keys NG come unico archivio delle tue password.
 
-Gli obiettivi principali sono:
+## Indice
 
-- nessun file di credenziali in chiaro durante il normale utilizzo;
-- possibilità di conservare il vault cifrato anche su cloud non fidato;
-- delega di decifratura e passphrase a GnuPG e `gpg-agent`;
-- supporto per password, TOTP, URL, SSH e RDP;
-- cartelle logiche cifrate, non visibili come nomi di directory sul cloud;
-- riuso delle credenziali tramite riferimenti UUID;
-- possibilità per terzi di depositare una voce conoscendo soltanto la chiave pubblica del proprietario.
+1. Concetti
+2. Installazione
+3. Creare e aprire un vault
+4. Uso quotidiano
+5. Voci, cartelle, tag e Cestino
+6. Riutilizzare credenziali con i riferimenti UUID
+7. TOTP
+8. Aprire siti, SSH e RDP
+9. Appunti e visualizzazione delle password
+10. Blocco
+11. Usare un vault su più computer
+12. Inbox: ricevere voci da altre persone
+13. Importazione ed esportazione
+14. Manutenzione e recupero
+15. Scorciatoie da tastiera
+16. Riferimento della CLI
+17. Limiti di sicurezza
+
+Le impostazioni sono descritte in configuration.md.
+
+## 1. Concetti
+
+| Termine | Significato |
+| --- | --- |
+| Vault | Una cartella: `vault.json`, `vault.json.sig`, `catalog.gpg`, `folders.gpg`, `records/` e `inbox/`. Può stare in una cartella sincronizzata. |
+| Record | Una voce, cifrata (e di norma firmata) come `records/<uuid>.gpg`. I nomi dei file non rivelano i titoli. |
+| Catalogo | Indice di ricerca cifrato (titoli, tag e, a scelta, nomi utente e host). Non contiene mai password né segreti TOTP. |
+| Destinatari | Le chiavi OpenPGP che possono decifrare il vault. |
+| Firmatario / firmatari attendibili | La chiave che firma ciò che Keys NG scrive, e le chiavi di cui si accettano le firme. |
+| Policy del vault | Destinatari, firmatario, firmatari attendibili e obbligo di firma, salvati in `vault.json` e autenticati da `vault.json.sig` (vedi §11). |
+
+Keys NG non chiede mai la passphrase della tua chiave privata: se ne occupano GnuPG, `gpg-agent` e pinentry. Le operazioni normali non scrivono mai voci decifrate su disco.
 
 ## 2. Installazione
 
-È consigliato un ambiente virtuale:
+Installa prima GnuPG (Gpg4win su Windows, GPG Suite o Homebrew su macOS, il pacchetto `gnupg` della distribuzione su Linux). Poi:
 
 ```bash
 python -m venv ~/.venvs/keys-ng
-source ~/.venvs/keys-ng/bin/activate
+. ~/.venvs/keys-ng/bin/activate        # Windows: .venvs\keys-ng\Scripts\activate
 pip install 'keys-ng[gui,tui,qr]'
+keys-ng doctor                          # controlla GnuPG, moduli opzionali, appunti, lanciatori
+keys-ng desktop install                 # facoltativo: voce nel menu applicazioni
 ```
 
-GnuPG deve essere installato separatamente. PySide6 è necessario per la GUI, Textual per la TUI e le dipendenze QR per l'importazione dei codici QR.
+Componenti opzionali: `gui` (PySide6), `tui` (Textual), `qr` (importazione TOTP da QR). I pacchetti nativi sono descritti in development/packaging.md: Flatpak (Linux), MSI (Windows) e DMG (macOS).
 
-Per registrare Keys NG nel menu applicazioni dell'utente:
+## 3. Creare e aprire un vault
 
-```bash
-keys-ng desktop install
-```
+Keys NG non crea chiavi OpenPGP: creale o importale prima con GnuPG o Kleopatra.
 
-Per controllare o rimuovere l'integrazione:
+**GUI:** *Vault → Nuovo vault…* (`Ctrl+Shift+N`). **TUI:** avvia `keys-ng-tui` senza argomenti e scegli *Crea nuovo…*. Entrambe le procedure guidate chiedono una cartella vuota, un destinatario di cifratura, una chiave di firma e il livello di privacy del catalogo. Prima di scrivere qualsiasi file eseguono un test di cifratura, decifratura e firma.
 
-```bash
-keys-ng desktop status
-keys-ng desktop uninstall
-```
-
-L'implementazione è specifica per piattaforma:
-
-- Linux: file `.desktop` freedesktop e icona hicolor;
-- Windows: collegamento nel menu Start;
-- macOS: bundle launcher `~/Applications/Keys NG.app`.
-
-La GUI tenta anche di registrarsi automaticamente all'avvio.
-
-## 3. Creazione di un vault
-
-Per vedere le chiavi OpenPGP disponibili:
+**CLI:** servono le impronte (fingerprint) complete.
 
 ```bash
-keys-ng keys
-keys-ng keys --secret
-```
-
-Creazione del vault con fingerprint completi:
-
-```bash
+keys-ng keys            # chiavi pubbliche e impronte
+keys-ng keys --secret   # chiavi segrete
 keys-ng init ~/vaults/personale \
-  --recipient FINGERPRINT_COMPLETO_CIFRATURA \
-  --signer FINGERPRINT_COMPLETO_FIRMA \
+  --recipient IMPRONTA_CIFRATURA \
+  --signer IMPRONTA_FIRMA \
   --catalog-privacy standard
 ```
 
-Il vault contiene record cifrati, catalogo cifrato, struttura cartelle cifrata e directory Inbox.
+La privacy del catalogo stabilisce cosa contiene il catalogo cifrato: `minimal` (titoli e tipi), `standard` (+ tag) oppure `full` (+ nomi utente e host, ricercabili).
 
-## 4. Avvio delle interfacce
+Apri i vault con *Vault → Apri vault…* (`Ctrl+Shift+O`), da *Vault → Recenti*, dalla pagina iniziale o passando i percorsi: `keys-ng-gui ~/vaults/personale ~/vaults/lavoro`. Ogni vault ha una propria scheda (GUI) o un proprio posto nella sessione (TUI, si passa dall'uno all'altro con `Ctrl+J`).
 
-CLI:
+## 4. Uso quotidiano
 
-```bash
-keys-ng list ~/vaults/personale
-```
+- **Ricerca:** `Ctrl+F`, poi `Giù` per passare ai risultati. Nella GUI *Nel vault* cerca ovunque, *Nella cartella* solo nella cartella selezionata. La ricerca usa il catalogo tenuto in memoria mentre il vault è sbloccato, quindi non invoca GnuPG.
+- **Vedere una voce:** selezionala. Il record viene decifrato solo in quel momento. I riferimenti mostrano a quale voce e cartella puntano.
+- **Copiare:** nome utente `Ctrl+B`, password `Ctrl+C`, TOTP `Ctrl+T`, URL `Ctrl+U`, note `Ctrl+Shift+C` (GUI) / `Ctrl+N` (TUI). Gli appunti vengono svuotati dopo il tempo configurato.
+- **Mostrare la password** senza modificare la voce: *Mostra* accanto alla password, oppure `Ctrl+Shift+H` (GUI). Vedi §9.
+- **Aprire l'azione:** `Ctrl+O` apre il sito o avvia SSH/RDP.
+- **Creare / modificare / duplicare:** `Ctrl+N` / `Ctrl+E` / `Ctrl+D` (GUI); `N` / `E` / `D` (TUI). La copia riceve un nuovo UUID e il suffisso `_clone`.
+- **Generare una password:** *Genera…* nell'editor della voce (lunghezza, classi di caratteri, caratteri ambigui facoltativi; usa il modulo Python `secrets`).
 
-TUI:
+## 5. Voci, cartelle, tag e Cestino
 
-```bash
-keys-ng-tui ~/vaults/personale
-```
+Una voce ha un titolo, un tipo (Generica, Web/URL, SSH, RDP), nome utente, password, eventuale TOTP, tag, note e, per i dati importati, campi personalizzati. Le voci SSH aggiungono host, porta, inoltro X11 e opzioni avanzate; le voci RDP host, porta e un dominio facoltativo.
 
-Con M1.18 la TUI raggiunge la parità operativa quotidiana con la GUI. Nella vista ad albero:
+Cartelle e sottocartelle sono logiche e cifrate in `folders.gpg`. Sposta voci e cartelle trascinandole (GUI), con `M` (TUI) o con `keys-ng move`. I nomi delle cartelle non possono contenere `/` o `\`.
 
-- `N` crea una nuova voce nella cartella selezionata/corrente;
-- `Ctrl+D` crea una nuova cartella;
-- `D` duplica la voce selezionata con un nuovo UUID e il suffisso `_clone`;
-- `E` modifica una voce oppure rinomina una cartella;
-- `M` sposta una voce o una cartella;
-- `Delete` elimina la voce selezionata o una cartella vuota dopo conferma;
-- `X` esporta la voce selezionata come XML KeePass compatibile in chiaro.
-- `s` esporta la voce selezionata come record standalone cifrato; la procedura guidata permette di scegliere chiave pubblica destinataria, firma opzionale e percorso di output.
+I tag si scelgono tra quelli già usati nel vault o si scrivono separati da virgole. Con la privacy `minimal` i tag non vanno nel catalogo, quindi la colonna Tag resta vuota.
 
-L'editor supporta credenziali generiche, Web/URL, SSH e RDP, riferimenti UUID in username/password, tag, note, URI/secret TOTP, import TOTP da file immagine QR, forwarding X11 SSH e opzioni SSH avanzate in forma argv. I campi non pertinenti al tipo di voce selezionato vengono ignorati al salvataggio.
+Ogni vault ha una cartella radice **Trash** (Cestino) che non si può rinominare, spostare né eliminare.
 
-GUI senza aprire un vault:
+- Eliminare una voce normale la sposta nel Cestino; mantiene il suo UUID, quindi i riferimenti continuano a funzionare.
+- Per ripristinarla usa *Sposta nella cartella…* o trascinala fuori dal Cestino.
+- Eliminare una voce che è già nel Cestino la rimuove definitivamente; *Svuota cestino* le rimuove tutte, previa conferma.
+- Il comando CLI `delete` segue gli stessi due passi ma non chiede conferma.
 
-```bash
-keys-ng-gui
-```
+L'eliminazione definitiva non cancella backup, snapshot del file system né copie sincronizzate.
 
-La GUI permette di selezionare i vault con il dialog nativo del sistema e di tenere più vault contemporaneamente in tab verticali. È anche possibile passarli all'avvio:
+## 6. Riutilizzare credenziali con i riferimenti UUID
 
-```bash
-keys-ng-gui ~/vaults/personale ~/vaults/lavoro
-```
-
-## 5. Configurazione
-
-Su Linux il file è normalmente:
+Un nome utente o una password possono puntare a un'altra voce dello stesso vault (sintassi compatibile con KeePassXC):
 
 ```text
-~/.config/keys-ng/config.toml
+{REF:U@I:8b14aa0e-4e79-4e4d-8ef8-8bf95d4594da}   nome utente di quella voce
+{REF:P@I:8b14aa0e-4e79-4e4d-8ef8-8bf95d4594da}   password di quella voce
 ```
 
-Negli altri sistemi `platformdirs` sceglie il percorso di configurazione nativo.
+Copia l'UUID di una voce con `Ctrl+Shift+I` (GUI) o `F4` (TUI). I riferimenti si risolvono al momento dell'uso (copia, visualizzazione, SSH/RDP): cambiando la voce di origine si aggiornano tutte quelle che la usano. Le catene sono ammesse fino a 32 livelli; cicli, voci mancanti e campi vuoti vengono segnalati come errori.
 
-Esempio:
+## 7. TOTP
 
-```toml
-language = "it"
+Aggiungi un token TOTP con un segreto Base32, un URI `otpauth://` o un codice QR (GUI: file immagine o appunti; TUI: file immagine; serve il componente `qr`). I codici sono calcolati in memoria. Tenere password e segreto TOTP nello stesso vault è comodo, ma se il vault viene compromesso non sono più due fattori indipendenti.
 
-[clipboard]
-password_timeout = 20
-totp_timeout = 10
+## 8. Aprire siti, SSH e RDP
 
-[security]
-auto_lock_timeout = 300
-crypto_backend = "auto"
+`Ctrl+O` (oppure *Apri sito* / *Connetti SSH* / *Connetti RDP*) esegue la prima azione della voce. I programmi vengono sempre avviati con un elenco di argomenti, mai tramite una shell.
 
-[ui]
-tree_startup_view = "compact"
-recent_vaults = []
+**Siti web.** Vengono aperti solo indirizzi `http` e `https`, tramite il browser. Un indirizzo senza schema (`example.org/login`) viene aperto come `https://`. Percorsi locali, condivisioni di rete e altri schemi vengono rifiutati, perché il sistema operativo potrebbe eseguirli come programmi. Se ti servono davvero altri schemi, aggiungili in `[launchers.url] allowed_schemes`.
 
-[ui.tui]
-# Colori vuoti: usa i colori semantici del tema Textual.
-clipboard_notice_background = ""
-clipboard_notice_foreground = ""
-clipboard_notice_seconds = 2.5
+**SSH.** Keys NG apre un terminale (configurabile) ed esegue `ssh [-X|-Y] [opzioni avanzate] [-p PORTA] -- utente@host`. Host e nomi utente che iniziano con `-` o contengono spazi vengono rifiutati. Le opzioni avanzate vengono suddivise come una riga di comando ma mai eseguite da una shell; `-p`, `-l`, `-o Port=`, `-o User=`, `-X`/`-Y` hanno i loro campi dedicati. Attenzione: opzioni OpenSSH come `ProxyCommand` o `LocalCommand` avviano programmi per definizione. Una voce che le contiene è configurazione eseguibile: tienila solo in vault i cui autori sono fidati.
 
-[launchers.ssh]
-terminal = "auto"
-terminal_options = []
+**RDP.** Su Linux si usa FreeRDP (`xfreerdp3` o `xfreerdp`) e la password viene passata sullo standard input, mai sulla riga di comando. Su Windows si usa `mstsc`; su macOS si apre un indirizzo `rdp://`. Client e opzioni si configurano per ciascuna piattaforma.
 
-[launchers.rdp.linux]
-client = "auto"
-options = ["/dynamic-resolution", "+clipboard"]
+## 9. Appunti e visualizzazione delle password
 
-[launchers.rdp.windows]
-client = "mstsc"
-options = []
+I valori copiati vengono cancellati dopo `password_timeout` (20 s di default) o `totp_timeout` (10 s), ma solo se negli appunti c'è ancora il valore messo da Keys NG. Il blocco svuota gli appunti solo se contengono ancora un segreto di Keys NG.
 
-[launchers.rdp.macos]
-client = "auto"
-options = []
-```
+- **Windows:** i segreti copiati sono marcati per restare fuori dalla cronologia degli appunti (`Win+V`) e dalla sincronizzazione cloud.
+- **KDE:** viene impostato l'indicatore per i password manager.
+- **Altri desktop:** i gestori degli appunti potrebbero conservarne una copia. Se puoi, disattivane la cronologia per Keys NG.
 
-`tree_startup_view` accetta `expanded` oppure `compact`.
+**Mostra password (GUI).** Il pulsante *Mostra* accanto alla password (oppure `Ctrl+Shift+H`, o *Voce → Mostra/nascondi password*) visualizza la password, risolvendo i riferimenti, senza aprire l'editor. Torna nascosta quando selezioni un'altra voce, blocchi il vault, premi *Nascondi* o dopo `password_reveal_timeout` secondi (30 di default). Mentre è visibile, chiunque veda il tuo schermo può leggerla.
 
-## 6. Voci e cartelle
+## 10. Blocco
 
-Le voci possono essere organizzate in una gerarchia arbitraria di cartelle e sottocartelle. I nomi delle cartelle rimangono cifrati; il filesystem espone soltanto file con nomi UUID.
+| Azione | GUI | TUI | Effetto |
+| --- | --- | --- | --- |
+| Blocca | `Ctrl+L` | `Ctrl+L` | Cancella i metadati decifrati di questo vault, chiude i suoi editor e chiede a `gpg-agent` di dimenticare la passphrase delle chiavi del vault. |
+| Blocco automatico | dopo `auto_lock_timeout` s | uguale | Come Blocca, dopo un periodo di inattività (300 s di default; 0 lo disattiva). |
+| Blocco globale completo | `Ctrl+Shift+L` | `F9` | Blocca tutti i vault aperti e arresta `gpg-agent`. Gli altri programmi che usano GnuPG chiederanno di nuovo le passphrase. |
+| Sblocca | `Ctrl+P` | `Ctrl+P` | Decifra di nuovo il catalogo; GnuPG chiede la passphrase se non è più in cache. |
 
-Una voce può contenere:
+Dalla 0.3.0 il blocco normale richiede davvero la passphrase per sbloccare (impostazione `lock_clears_passphrase_cache`, attiva per default). Riguarda solo le chiavi del vault; se `gpg-agent` rifiuta, la barra di stato lo segnala. I PIN di smartcard/YubiKey sono tenuti in cache da `scdaemon` e il blocco normale non li cancella: usa il blocco completo o rimuovi la scheda.
 
-- titolo;
-- uno o più username;
-- password;
-- configurazione TOTP;
-- tag e note;
-- campi personalizzati;
-- azioni URL, SSH, RDP o comandi strutturati.
+## 11. Usare un vault su più computer
 
-Nella GUI l'editor propone i tipi `Credenziale generica`, `Web / URL`, `Connessione SSH` e `Connessione RDP`.
+Un vault può stare in una cartella sincronizzata (Nextcloud, Syncthing, un cloud drive). I record sono cifrati, ma chi può scrivere in quella cartella potrebbe provare a modificare `vault.json`, il file in chiaro che stabilisce chi può leggere il vault e quali firme sono accettate. Keys NG 0.3.0 lo protegge in due modi:
 
-## 7. Shortcut della GUI
+1. **Policy firmata.** Ogni volta che Keys NG modifica la policy (creazione del vault, firmatari attendibili) scrive `vault.json.sig`: una dichiarazione firmata con la chiave di firma del vault che lega il contenuto esatto di `vault.json` a un numero di revisione crescente.
+2. **Pin locale.** Ogni computer ricorda l'ultima policy accettata per ciascun percorso di vault, in un file privato fuori dal vault.
 
-```text
-Ctrl+U       copia URL
-Ctrl+B       copia username
-Ctrl+C       copia password
-Ctrl+T       copia TOTP
-Ctrl+O       apre l'azione URL/SSH/RDP
-Ctrl+Shift+I copia UUID della voce
-Ctrl+F       ricerca
-```
+All'apertura del vault, una modifica che **indebolisce** la policy ricordata viene accettata automaticamente solo se ha una firma valida, più recente, di una chiave già considerata attendibile da quel computer. Indebolire significa:
 
-La clipboard viene cancellata dopo il timeout configurato quando Keys NG può verificare che contenga ancora il valore inserito dall'applicazione.
+- disattivare la verifica delle firme;
+- aggiungere un destinatario (che potrebbe leggere le nuove voci);
+- aggiungere un firmatario attendibile;
+- sostituire la chiave di firma.
 
-## 8. TOTP
+Altrimenti Keys NG si ferma ed elenca le modifiche:
 
-Il TOTP può essere configurato mediante:
+- **GUI/TUI:** un avviso con *Accetta modifica* / *Annulla*.
+- **CLI:** `keys-ng policy show VAULT`, poi `keys-ng policy accept VAULT` dopo averle esaminate.
 
-- secret Base32;
-- URI `otpauth://`;
-- QR code da file locale o clipboard nella GUI.
+Accetta solo se la modifica l'hai fatta tu o un amministratore di cui ti fidi. Rimuovere un destinatario o un firmatario, oppure riattivare le firme, viene accettato senza chiedere.
 
-Il seed resta nel record cifrato. Il codice temporaneo viene calcolato in memoria.
+Compatibilità:
 
-## 9. SSH
+- I vault creati con versioni precedenti si aprono normalmente. Alla prima apertura su ogni computer viene registrata la policy attuale.
+- Per creare la dichiarazione firmata di un vault esistente usa `keys-ng policy sign VAULT`, oppure modifica i firmatari attendibili dalla 0.3.0.
+- Le versioni precedenti alla 0.3.0 ignorano `vault.json.sig`. Se una di esse modifica `vault.json`, i computer con la 0.3.0 chiederanno conferma una volta.
 
-Le voci SSH definiscono host, porta, username, X11 forwarding e opzioni avanzate.
+## 12. Inbox: ricevere voci da altre persone
 
-L'X11 forwarding dispone di un campo dedicato:
-
-```text
-off
--X
--Y
-```
-
-Le opzioni avanzate possono contenere, ad esempio:
-
-```text
--J bastion.example.org -o ServerAliveInterval=30
--L 8080:localhost:80
--D 1080
-```
-
-Keys NG non utilizza una shell per interpretarle: le converte in una lista di argomenti e avvia il client con `shell=False`.
-
-Il terminale da utilizzare per SSH è configurato globalmente nel `config.toml`. La password non viene inserita nella command line del processo.
-
-## 10. RDP
-
-Le voci RDP contengono host, porta e username. Client e opzioni sono configurabili separatamente per Linux, Windows e macOS nel `config.toml`.
-
-Anche in questo caso la password non viene inserita nella riga di comando del client.
-
-## 11. Riuso delle credenziali tramite UUID
-
-Keys NG implementa il sottoinsieme di riferimenti compatibile con KeePassXC:
-
-```text
-username = {REF:U@I:<UUID>}
-password = {REF:P@I:<UUID>}
-```
-
-Esempio:
-
-```text
-{REF:U@I:033054d4-45c6-48c5-9092-cc1d661b1b71}
-{REF:P@I:033054d4-45c6-48c5-9092-cc1d661b1b71}
-```
-
-Il riferimento viene risolto quando il valore viene utilizzato. Modificando la voce sorgente, tutte le voci che la referenziano usano immediatamente il nuovo valore. Cicli e riferimenti inesistenti vengono rifiutati.
-
-## 12. Ricerca
-
-La ricerca usa il catalogo cifrato. Dopo lo sblocco, i metadati del catalogo vengono mantenuti in RAM, evitando di richiamare GnuPG per ogni record/cartella.
-
-GUI e TUI effettuano una ricerca globale, indipendente dalla cartella attualmente visualizzata.
-
-## 13. Lock e hard-lock
-
-Il lock normale elimina le cache di metadati decifrati del vault. L'hard-lock elimina anche l'autorizzazione memorizzata da `gpg-agent`. Poiché l'agent è condiviso dalla sessione utente, nella GUI multi-vault l'hard-lock è globale.
-
-## 14. Vault recenti
-
-La GUI mostra gli ultimi tre vault in `Vault → Recenti`, come nella pagina iniziale.
-
-## 15. Workflow Inbox con sola chiave pubblica
-
-Un altro utente può creare una voce cifrata senza possedere il vault o la tua chiave privata:
+Chiunque abbia la tua chiave pubblica può preparare una voce cifrata senza accedere al vault:
 
 ```bash
-keys-ng inbox-create \
-  --public-key proprietario-public.asc \
-  --output nuovo-server.gpg \
-  --title "Nuovo server" \
-  --username admin \
-  --ssh-host server.example.org
+keys-ng inbox-create --public-key chiave-pubblica.asc --output nuovo-server.gpg \
+  --title "Nuovo server" --username alice --ssh-host host.example.org
 ```
 
-Il file `.gpg` risultante può essere copiato manualmente nella directory `inbox/` del vault.
+Il file va copiato nella cartella `inbox/` del vault. All'apertura, Keys NG conta le voci in attesa senza decifrarle. *Vault → Inbox…* (GUI) o `I` (TUI) le decifra per l'esame e mostra tutto ciò che contengono: azioni, opzioni SSH, riferimenti, e un elenco di ciò che potrebbe agire sul tuo computer.
 
-Un record creato con la sola chiave pubblica non può essere firmato dal proprietario. Gli elementi unsigned vengono quindi rifiutati per default. Il proprietario può approvarli esplicitamente:
+| Stato | Importazione |
+| --- | --- |
+| Valida / attendibile | Importata così com'è. La chiave primaria del firmatario è tra i firmatari attendibili del vault. |
+| Firma valida / firmatario non autorizzato | Rifiutata finché non autorizzi il firmatario (mostrato con l'impronta completa). L'ownertrust di GnuPG non viene usato. |
+| Non firmata | Solo dopo conferma esplicita, e **disinnescata**: azioni comando, opzioni SSH avanzate, inoltro X11, URL non web e riferimenti ad altre voci vengono rimossi e conservati come semplice testo nelle Note. |
+| Firma non valida, non decifrabile, non valida | Rifiutata. |
+
+Le voci importate vengono cifrate e firmate di nuovo secondo la policy del vault; il file dell'Inbox viene eliminato solo dopo un'importazione riuscita. I firmatari attendibili si gestiscono con *Firmatari attendibili…* (GUI), `F3` (TUI) o `keys-ng trust list|add|remove`.
+
+## 13. Importazione ed esportazione
+
+**KeePassXC.**
 
 ```bash
-keys-ng import-inbox ~/vaults/personale --accept-unsigned
+keys-ng import-keepassxc Passwords.kdbx ~/vaults/personale [--key-file F] [--yubikey 2:SERIALE] [--dry-run]
+keys-ng import-keepassxc Passwords.xml  ~/vaults/personale --format xml
 ```
 
-Dopo la validazione, la voce viene salvata nuovamente con destinatari e signer normali del vault.
+- I file KDBX vengono aperti da `keepassxc-cli`. Il suo output XML si legge da una pipe e non viene mai scritto su disco. In GUI e TUI la password del database resta solo in memoria.
+- I gruppi diventano cartelle. Vengono importati nomi utente, password, URL `http(s)`, `ssh://` e `rdp://`, TOTP, tag, note e campi personalizzati.
+- Gli UUID vengono mantenuti quando possibile; i riferimenti vengono riscritti e verificati.
+- URL e campi che sembrano comandi finiscono nelle Note invece di diventare azioni, e il report elenca quelle voci da controllare.
+- Gli XML con dichiarazioni DOCTYPE o di entità vengono rifiutati.
+- Allegati e cronologia non vengono importati.
 
-## 16. Importazione da KeePassXC
+**Keys 1.0.1 (legacy).** `keys-ng migrate-legacy VECCHIO_KEYROOT VAULT --verify` legge i record come dati e non li esegue mai. Le cartelle diventano cartelle del vault.
 
-Per un KDBX Keys NG delega la decifratura a `keepassxc-cli` e riceve l'XML tramite pipe:
+**Esportazione XML per KeePassXC.** `keys-ng export-entry VAULT UUID voce.xml`, `keys-ng export-vault VAULT vault.xml`, *Voce → Esporta come XML KeePassXC…* (GUI), `X` / `F8` (TUI). Il file è **in chiaro**: viene creato leggibile solo da te (POSIX), ma proteggilo e cancellalo in modo sicuro dopo l'uso.
+
+**Esportazione cifrata autonoma.** *Dettagli avanzati → Esporta voce autonoma…* (GUI) o `s` (TUI) crea una copia cifrata di una voce per un altro destinatario OpenPGP, eventualmente firmata, con i riferimenti risolti. Importare il file della chiave pubblica di un destinatario lo aggiunge al tuo portachiavi GnuPG: verificane l'impronta.
+
+## 14. Manutenzione e recupero
 
 ```bash
-keys-ng import-keepassxc Passwords.kdbx ~/vaults/personale
+keys-ng catalog-health VAULT   # confronto tra record, catalogo e cartelle
+keys-ng reindex VAULT          # ricostruisce il catalogo dai record
+keys-ng policy show VAULT      # destinatari, firmatari, stato della dichiarazione firmata
+keys-ng doctor                 # diagnostica dell'ambiente
 ```
 
-È possibile importare anche un XML già esportato:
+Se una voce non si apre perché record e catalogo non coincidono ("hash mismatch"), la causa è una scrittura interrotta oppure un record sostituito. `catalog-health` elenca i record coinvolti.
+
+`reindex` rilegge ogni record con gli stessi controlli di firma delle letture normali. Rifiuta i record non firmati quando le firme sono obbligatorie, e i record il cui UUID interno è diverso dal nome del file. Controlla cosa è cambiato prima di eseguirlo.
+
+Il log diagnostico è facoltativo (`[diagnostics]`, vedi configuration.md). I log non contengono mai segreti, titoli, nomi utente, UUID o impronte.
+
+Recupero di emergenza senza Keys NG: ogni record è un normale file OpenPGP. `gpg --decrypt records/<uuid>.gpg` ne stampa il JSON.
+
+## 15. Scorciatoie da tastiera
+
+| Azione | GUI | TUI |
+| --- | --- | --- |
+| Cerca | `Ctrl+F` | `Ctrl+F` |
+| Nuova voce / cartella | `Ctrl+N` / menu contestuale | `N` / `Ctrl+D` |
+| Modifica / duplica | `Ctrl+E` / `Ctrl+D` | `E` / `D` |
+| Sposta / elimina | trascina o menu / pulsante *Elimina* o menu | `M` / `Canc` |
+| Copia utente / password / TOTP / URL | `Ctrl+B` / `Ctrl+C` / `Ctrl+T` / `Ctrl+U` | uguali |
+| Copia note | `Ctrl+Shift+C` | `Ctrl+N` |
+| Copia UUID | `Ctrl+Shift+I` | `F4` |
+| Mostra/nascondi password | `Ctrl+Shift+H` | — |
+| Apri azione | `Ctrl+O` | `Ctrl+O` |
+| Blocca / sblocca / blocco globale | `Ctrl+L` / `Ctrl+P` / `Ctrl+Shift+L` | `Ctrl+L` / `Ctrl+P` / `F9` |
+| Apri vault / recenti / cambia / chiudi | `Ctrl+Shift+O` / menu / schede / `Ctrl+W` | `F5` / `F6` / `Ctrl+J` / `Ctrl+W` |
+| Inbox / firmatari attendibili | menu | `I` / `F3` |
+| Importa KeePassXC / esporta vault XML | menu | `F7` / `F8` |
+| Esporta voce XML / voce autonoma | menu | `X` / `s` |
+| Preferenze / aiuto | `Ctrl+,` / menu `?` | `F2` / `F1`, `?` |
+
+Nei campi di testo `Ctrl+C`/`Ctrl+X`/`Ctrl+V` mantengono il loro normale significato di modifica.
+
+## 16. Riferimento della CLI
+
+Salvo diversa indicazione, ogni comando riceve come primo argomento il percorso del vault. `keys-ng COMANDO --help` mostra tutte le opzioni.
+
+| Comando | Scopo |
+| --- | --- |
+| `version`, `doctor`, `keys [--secret]` | Versione, diagnostica, elenco chiavi OpenPGP (senza vault) |
+| `init` | Crea un vault |
+| `list`, `search TESTO`, `show UUID` | Consulta i metadati (nessun segreto) |
+| `add`, `edit UUID`, `delete UUID`, `move UUID CARTELLA` | Modifica le voci |
+| `folder list/create/rename/move/delete` | Gestisce le cartelle |
+| `password UUID [--copy]`, `otp UUID [--copy]`, `open UUID` | Usa le credenziali |
+| `generate` | Genera una password |
+| `import-inbox [--accept-unsigned] [--keep]`, `inbox-create` | Inbox |
+| `trust list/add/remove` | Firmatari attendibili dell'Inbox |
+| `policy show/accept/sign` | Autenticazione della policy del vault |
+| `reindex`, `catalog-health` | Manutenzione |
+| `lock --hard` | Arresta `gpg-agent` (la CLI non mantiene stato) |
+| `import-keepassxc`, `migrate-legacy`, `export-entry`, `export-vault` | Importazione/esportazione |
+| `desktop install/status/uninstall` | Integrazione nel menu applicazioni |
+
+## 17. Limiti di sicurezza
+
+Keys NG protegge il vault a riposo ed evita i file in chiaro, ma non può proteggere i segreti su un computer compromesso. Un malware che gira con il tuo utente può leggere memoria, appunti, tasti premuti o schermo, e può usare `gpg-agent` mentre tiene in cache la tua passphrase. Python non garantisce che i segreti vengano cancellati dalla memoria. Un ripristino coordinato dell'intero vault a uno stato precedente, firmato correttamente, non viene rilevato. L'analisi completa è in security/threat-model.md.
+
+## Configurazione
+
+Keys NG ha due tipi di configurazione:
+
+- **Impostazioni dell'applicazione** (`config.toml`): per utente e per computer, mai dentro un vault, mai con segreti. Si modificano da *Impostazioni → Preferenze…* (`Ctrl+,`, GUI), con `F2` (TUI) o con un editor di testo.
+- **Policy del vault** (`vault.json` + `vault.json.sig`): per vault, condivisa da tutti quelli che lo usano. Vedi user-guide.md §11 e security/vault-format.md.
+
+`keys-ng doctor` mostra il percorso del file di impostazioni in uso. Lo sceglie `platformdirs`:
+
+| Piattaforma | Percorso predefinito |
+| --- | --- |
+| Linux | `~/.config/keys-ng/config.toml` (rispetta `XDG_CONFIG_HOME`) |
+| macOS | `~/Library/Application Support/keys-ng/config.toml` |
+| Windows | `%LOCALAPPDATA%\Keys NG\keys-ng\config.toml` |
+
+Lo stato di sicurezza locale (i pin della policy di ciascun vault) si trova nella cartella dati dell'utente (`~/.local/share/keys-ng/vault-policy-pins.json` su Linux). La variabile `KEYS_NG_STATE_DIR` permette di spostarlo, per esempio nei test.
+
+### Riferimento
+
+Un esempio completo è in `config.example.toml`.
+
+| Chiave | Predefinito | Significato |
+| --- | --- | --- |
+| `language` | `"auto"` | `auto`, `en` o `it`. |
+| `[clipboard] password_timeout` | `20` | Secondi prima che password, nome utente o note copiati vengano cancellati. |
+| `[clipboard] totp_timeout` | `10` | Secondi prima che un codice TOTP copiato venga cancellato. |
+| `[security] auto_lock_timeout` | `300` | Secondi di inattività prima che un vault si blocchi; `0` disattiva il blocco automatico (GUI e TUI). |
+| `[security] lock_clears_passphrase_cache` | `true` | Il blocco chiede anche a `gpg-agent` di dimenticare le passphrase delle chiavi del vault, che quindi vanno reinserite per sbloccare. |
+| `[security] password_reveal_timeout` | `30` | Secondi in cui resta visibile una password mostrata con *Mostra*; `0` = finché non la nascondi o selezioni un'altra voce. |
+| `[security] crypto_backend` | `"auto"` | `auto` o `gpg` (l'adattatore GPGME non è attivo in questa versione). |
+| `[gnupg] gpg`, `[gnupg] gpgconf` | `""` | Eseguibili espliciti; vuoto = `PATH`, poi i percorsi di Gpg4win su Windows. |
+| `[ui] tree_startup_view` | `"expanded"` | Albero delle cartelle `expanded` (espanso) o `compact` (compatto); GUI e TUI accettano anche `--tree-view`. |
+| `[ui] recent_vaults` | `[]` | Aggiornato automaticamente (ultimi cinque). |
+| `[ui.tui] clipboard_notice_background`, `clipboard_notice_foreground` | `""` | Colori dell'avviso appunti della TUI; vuoto = colori del tema. |
+| `[ui.tui] clipboard_notice_seconds` | `2.5` | Durata dell'avviso appunti della TUI (0,5–10). |
+| `[diagnostics] enabled` | `false` | Log a rotazione facoltativo; vedi sotto. |
+| `[diagnostics] level`, `log_file`, `max_bytes`, `backup_count` | `DEBUG`, `""`, `2000000`, `3` | Livello, percorso (vuoto = cartella dei log della piattaforma), dimensione e numero dei file ruotati. |
+| `[launchers.ssh] terminal` | `"auto"` | Terminale per SSH: `auto` prova `xdg-terminal`, `xdg-terminal-exec`, GNOME Terminal, Console, Ptyxis, Konsole, xterm, Alacritty. Un nome o un percorso assoluto ne impone uno. |
+| `[launchers.ssh] terminal_options` | `[]` | Argomenti tra il terminale e `ssh`, un elemento per argomento (ad es. `["--tab", "--"]` per Ptyxis). |
+| `[launchers.rdp.linux] client`, `options` | `"auto"`, `["/dynamic-resolution", "+clipboard"]` | Client FreeRDP (`auto` = `xfreerdp3`, poi `xfreerdp`) e opzioni prima di `/v:`. |
+| `[launchers.rdp.windows] client`, `options` | `"mstsc"`, `[]` | Client RDP di Windows e opzioni prima di `/v:`. |
+| `[launchers.rdp.macos] client`, `options` | `"auto"`, `[]` | `auto` = `open rdp://…`; ad es. `options = ["-a", "Windows App"]`. |
+| `[launchers.url] allowed_schemes` | `["http", "https"]` | Schemi che le azioni URL possono aprire. Aggiungerne altri (ad es. `ftp`) consente alle voci di avviare i relativi programmi. |
+
+Tutte le opzioni dei lanciatori sono elenchi di argomenti, mai stringhe per la shell: un'opzione con spazi resta un unico argomento.
+
+### Diagnostica
 
-```bash
-keys-ng import-keepassxc Passwords.xml ~/vaults/personale --format xml
-```
-
-Vengono importati gruppi/cartelle, username, password, URL, TOTP, tag, note e campi stringa personalizzati. I riferimenti UUID KeePassXC vengono preservati oppure rimappati in modo sicuro in caso di collisione con UUID già presenti.
-
-## 17. Esportazione XML compatibile con KeePassXC
-
-### 17.1 Singola voce dalla CLI
-
-```bash
-keys-ng export-entry ~/vaults/personale UUID_VOCE voce.xml
-```
-
-Nell'export singolo i riferimenti a credenziali vengono risolti, perché la voce sorgente potrebbe non essere inclusa nel file.
-
-### 17.2 Singola voce dalla TUI
-
-Seleziona la voce e premi:
-
-```text
-E
-```
-
-Il file XML viene creato nella directory corrente con nome derivato da titolo e UUID.
-
-### 17.3 Singola voce dalla GUI
-
-Seleziona la voce e usa:
-
-```text
-Voce → Esporta come XML KeePassXC…
-```
-
-Viene aperto il dialog nativo di salvataggio.
-
-### 17.4 Intero vault
-
-```bash
-keys-ng export-vault ~/vaults/personale vault-completo.xml
-```
-
-L'export completo mantiene gerarchia delle cartelle, UUID delle voci e riferimenti UUID, permettendo a KeePassXC di ricostruire le credenziali condivise.
-
-> **Avvertenza di sicurezza:** l'XML KeePass è in chiaro. Contiene password, seed TOTP e altri segreti. Proteggilo, importalo appena possibile e rimuovilo in modo sicuro quando non serve più.
-
-## 18. Migrazione dal vecchio Keys
-
-La struttura legacy Bash può essere migrata senza eseguire (`source`) i record decifrati:
-
-```bash
-keys-ng migrate-legacy OLD_KEYROOT ~/vaults/personale --verify
-```
-
-Le directory legacy vengono trasformate in cartelle logiche cifrate.
-
-## 19. Comandi di manutenzione
-
-```bash
-keys-ng reindex ~/vaults/personale
-keys-ng catalog-health ~/vaults/personale
-keys-ng doctor
-keys-ng desktop status
-```
-
-`reindex` ricostruisce il catalogo cifrato dai record. `catalog-health` controlla la coerenza tra catalogo, record e cartelle.
-
-## 20. Limiti di sicurezza da ricordare
-
-Keys NG protegge i dati a riposo ed evita i normali file temporanei in chiaro, ma un endpoint già compromesso può comunque osservare memoria, clipboard, schermo, processi client, input da tastiera o ambiente GnuPG.
-
-Memorizzare password e seed TOTP nello stesso vault è comodo, ma i due fattori non restano indipendenti in caso di compromissione del vault. Per una separazione forte è preferibile mantenere il TOTP su un autenticatore separato.
-
-
-### Versione installata
-
-```bash
-keys-ng version
-keys-ng-tui version
-```
-
-La GUI mostra la stessa versione in **? → Licenza**.
-
-## M1.16: Preferenze e pacchetti desktop nativi
-
-La GUI dispone ora di **Impostazioni → Preferenze…** (`Ctrl+,`), quindi non è
-più necessario modificare manualmente `config.toml` per le normali opzioni. La
-finestra modifica lo stesso file globale indicato da `keys-ng doctor` ed è
-divisa nelle sezioni Generale, Appunti, SSH e RDP. Ogni parametro dispone di una
-spiegazione in linea. Le opzioni dei launcher sono inserite come **un argomento
-argv per riga** e non vengono interpretate da una shell. Per esempio, per fare
-aprire a Ptyxis una connessione SSH in un nuovo tab si imposta il terminale SSH
-su `ptyxis` e si inseriscono su due righe distinte:
-
-```text
---tab
---
-```
-
-Alcune impostazioni (lingua, backend crittografico e vista iniziale dell'albero)
-si applicano in modo più sicuro ai vault aperti successivamente o dopo un
-riavvio di Keys NG; i timeout vengono invece usati immediatamente.
-
-Le scorciatoie di blocco comuni a GUI e TUI sono:
-
-- `Ctrl+L`: blocca il vault corrente;
-- `Ctrl+Shift+L`: blocco completo con cancellazione della cache di gpg-agent; nella
-  GUI multi-vault questa operazione è intenzionalmente globale;
-- `Ctrl+P`: sblocca il vault corrente.
-
-### Formati di installazione desktop raccomandati
-
-Keys NG include ora le ricette per pacchetti nativi:
-
-- Linux: Flatpak (`packaging/flatpak/`) basato su `io.qt.PySide.BaseApp`;
-- Windows: installer MSI tramite Briefcase;
-- macOS: bundle `.app` distribuito in DMG tramite Briefcase;
-- wheel Python: mantenuta per sviluppatori e installazioni avanzate.
-
-Il Flatpak delega intenzionalmente al sistema host GnuPG, SSH e RDP tramite
-`flatpak-spawn --host`, così vengono riutilizzati keyring/gpg-agent, terminale e
-client di desktop remoto già configurati dall'utente. Questo richiede il
-permesso D-Bus `org.freedesktop.Flatpak` e va considerato nell'analisi di
-sicurezza.
-
-Eseguire:
-
-```bash
-keys-ng doctor
-```
-
-per controllare versione installata, Python, GnuPG, moduli opzionali GUI/TUI/QR,
-backend degli appunti, strumenti SSH/RDP, integrazione nel menu applicazioni e
-percorso del file di configurazione.
-
-## Creazione di un nuovo vault da GUI o TUI (M1.19)
-
-La GUI offre ora **Vault → Nuovo vault…** (`Ctrl+Shift+N`) e il pulsante **Crea nuovo vault…** quando non è aperto alcun vault. La procedura guidata permette di scegliere una directory vuota, una chiave OpenPGP destinataria esistente, una chiave privata di firma esistente e il livello di privacy del catalogo. Prima della creazione vengono mostrati i fingerprint completi. Keys NG esegue un self-test di cifratura/decifratura/firma prima di scrivere i file del vault e apre automaticamente il vault appena creato.
-
-La TUI può ora essere avviata senza specificare un vault:
-
-```text
-keys-ng-tui
-```
-
-Viene mostrata una procedura guidata da tastiera per creare il nuovo vault. Keys NG non genera coppie di chiavi OpenPGP: vanno create/importate prima tramite GnuPG/Kleopatra.
-
-Su Windows, M1.19 cerca automaticamente le normali installazioni Gpg4win/GnuPG anche quando `gpg.exe` non è nel `PATH`. Se necessario, i percorsi espliciti di `gpg` e `gpgconf` possono essere configurati nelle Preferenze.
-
-## Logging diagnostico (M1.19.1)
-
-Keys NG dispone di un logging diagnostico rotante e attivabile al bisogno per analizzare GUI, TUI, CLI e prestazioni di GnuPG. È disattivato per impostazione predefinita. Modificare il `config.toml` dell'utente aggiungendo o modificando:
-
-```toml
-[diagnostics]
-enabled = true
-level = "DEBUG"
-log_file = ""
-max_bytes = 2000000
-backup_count = 3
-```
-
-Con `log_file` vuoto viene usata la directory log per-utente specifica della piattaforma. `keys-ng doctor` indica se la diagnostica è attiva e quale percorso verrà utilizzato. Dopo una modifica della configurazione occorre riavviare l'applicazione.
-
-Il log registra avvio dei componenti, tipo di operazione GnuPG, metodo di discovery, durata/codice di ritorno/dimensione dei flussi dei sottoprocessi, tempi di lettura/decifratura/parsing/verifica del binding dei record e tempo totale di selezione nella GUI. Intenzionalmente **non** registra password, username, URL, seed/codici TOTP, contenuto degli appunti, corpo decifrato dei record, valori degli argomenti GnuPG, fingerprint, UUID dei record o titoli delle voci.
-
-Il log contiene comunque metadati tecnici come timestamp, processo/thread, versione di piattaforma/Python, tipi di operazione e tempi. Prima di condividerlo pubblicamente va quindi revisionato. Dopo la raccolta della traccia è consigliato disattivare nuovamente la diagnostica, salvo necessità di logging continuativo.
-
-Su Windows M1.19.1 avvia inoltre gli helper GnuPG e `gpgconf` con `CREATE_NO_WINDOW`: in questo modo viene eliminato il lampeggio della finestra console degli eseguibili console, mantenendo disponibile il `pinentry` grafico.
-
-## Inbox e firmatari attendibili (M1.19.2)
-
-La Inbox è un confine di collaborazione in sola scrittura. Un collega può cifrare una credenziale verso la chiave pubblica del proprietario del vault e, opzionalmente, firmarla con la propria chiave. All'apertura del vault GUI e TUI contano i file `inbox/*.gpg` senza decifrarli. Se esistono elementi pendenti, la GUI propone di esaminarli subito e la TUI mostra un avviso `Inbox: N pending`; la Inbox resta sempre raggiungibile successivamente da **Vault → Inbox…** oppure con il tasto `I` nella TUI.
-
-Aprendo esplicitamente la revisione Inbox, gli elementi vengono decifrati per l'ispezione e classificati come **VALID / TRUSTED**, **VALID SIGNATURE / SIGNER NOT AUTHORIZED**, **UNSIGNED**, **INVALID SIGNATURE**, **CANNOT DECRYPT** oppure **MALFORMED ENTRY**. Una firma OpenPGP valida non è sufficiente da sola: il fingerprint della chiave primaria deve essere autorizzato nella lista `trusted_signers` di quel vault. Questa autorizzazione per-vault è intenzionalmente distinta dall'ownertrust di GnuPG/Kleopatra.
-
-Per un firmatario valido ma non autorizzato, GUI e TUI permettono di autorizzare esplicitamente la chiave per il vault corrente dopo averne mostrato il fingerprint completo. La gestione indipendente dei firmatari è disponibile anche dal dialogo GUI **Trusted signers…**, dalla scorciatoia TUI `F3` e dai comandi `keys-ng trust list/add/remove`.
-
-Gli elementi non firmati restano rifiutati per default. L'Inbox interattiva può importarli solo dopo un avviso esplicito che ricorda che il mittente non è autenticabile. Una firma non valida non può essere aggirata trattando l'elemento come unsigned.
-
-Un'importazione riuscita analizza la voce esterna, controlla eventuali collisioni UUID, crea un normale record cifrato per i recipient del vault e firmato dal signer del vault, aggiorna il catalogo cifrato e soltanto dopo elimina il file sorgente dalla Inbox. In caso di errore il ciphertext resta nella Inbox. La cancellazione senza import richiede conferma esplicita.
-
-## M1.20: parità interattiva tra GUI e TUI
-
-M1.20 definisce un contratto esplicito di parità per i normali flussi interattivi. GUI e TUI permettono entrambe creazione/apertura/chiusura e accesso ai vault recenti, gestione di voci e cartelle, Inbox/firmatari attendibili, preferenze/aiuto, esportazione XML KeePassXC della singola voce e dell'intero vault, import KeePassXC KDBX/XML, copia delle note e generazione password. Le operazioni amministrative/diagnostiche come `doctor`, `reindex`, `catalog-health`, integrazione desktop e migrazione legacy restano intenzionalmente orientate alla CLI.
-
-### Note: copia e incolla
-
-Le note sono considerate dati potenzialmente sensibili. Nella GUI il visualizzatore read-only delle note è selezionabile e **Copia note** copia l'intero contenuto applicando la stessa cancellazione temporizzata degli appunti usata per password/username. Durante l'editing, le normali scorciatoie del widget di testo (`Ctrl+C`, `Ctrl+X`, `Ctrl+V`) operano sul testo selezionato invece di richiamare la copia globale della password.
-
-Nella TUI l'editor note è un `TextArea` Textual e, quando ha il focus, le sue scorciatoie native di copia/incolla hanno precedenza. Fuori dall'editor `Ctrl+C` continua a copiare la password della voce selezionata. `Ctrl+N` copia esplicitamente l'intera nota con cancellazione temporizzata.
-
-### Generatore di password
-
-Gli editor delle voci, sia GUI sia TUI, includono ora **Genera…**. Il generatore usa `secrets` tramite l'implementazione condivisa `services.passwords.generate_password()` e permette di scegliere lunghezza, maiuscole, minuscole, numeri, simboli e l'eventuale inclusione di caratteri ambigui. Il valore generato resta nel campo del generatore/editor fino al salvataggio; nella TUI il pulsante **Copia password generata** permette di copiarlo temporaneamente prima di applicarlo alla voce, così può essere provato sul servizio remoto.
-
-### Import KeePassXC KDBX o XML
-
-Entrambe le interfacce interattive possono importare nel vault attualmente aperto. La sorgente può essere un file `.kdbx` KeePassXC oppure un export XML. Per KDBX la decodifica viene delegata a `keepassxc-cli`; l'XML viene ricevuto tramite stdout e non viene creato alcun file XML plaintext intermedio. Nell'import interattivo l'eventuale password del database KDBX esiste solo temporaneamente in memoria e viene passata a `keepassxc-cli` via stdin: non viene inserita in argv, variabili d'ambiente o file. Questa password non è la passphrase della chiave privata OpenPGP, che Keys NG continua a delegare esclusivamente a GnuPG/gpg-agent/pinentry.
-
-La procedura supporta key file, database senza componente password e parametri YubiKey, con dry-run/anteprima prima della scrittura. Restano attive tutte le protezioni già previste: rifiuto di dichiarazioni XML non sicure, rimappatura delle collisioni UUID, riscrittura/validazione dei riferimenti e validazione finale riaprendo i record cifrati.
-
-Le esportazioni XML, sia dell'intero vault sia della singola voce, contengono credenziali in chiaro. Keys NG mostra un avviso e applica permessi restrittivi dove supportati dalla piattaforma.
-
-### M1.20.1 Scorciatoia Preferenze TUI
-
-Nella TUI M1.20.3 le Preferenze si aprono con `F2`. Le combinazioni `Ctrl+Shift+<lettera>` sono state eliminate dai binding principali perché molti terminali non distinguono Shift quando è combinato con Ctrl; `Ctrl+I` è inoltre un alias di Tab. La guida rapida dei comandi si apre con `?`.
-
-## M1.20.4 selettore multi-vault TUI
-
-La TUI può mantenere aperti più vault nello stesso processo. `F5` apre un vault e `F6` apre un vault recente senza chiudere quello precedentemente attivo. `Ctrl+J` apre **Vault aperti**, da cui è possibile attivare o chiudere un vault già aperto. Ogni vault conserva il proprio oggetto `Vault`, la cache dei metadati decifrati e lo stato locked/unlocked. `Ctrl+L` blocca soltanto il vault attivo; `F9` esegue l'hard lock di tutti i vault aperti prima di svuotare la cache condivisa di gpg-agent. `Ctrl+W` chiude solo il vault attivo e, quando possibile, attiva un altro vault rimasto aperto.
-
-
-
-## Release 0.1.26
-
-L'importazione KeePassXC prosegue quando una voce contiene un riferimento UUID mancante. Il riferimento viene conservato, la voce viene segnalata come parziale per la revisione manuale e le altre voci vengono importate. Nella GUI e nella TUI, premere Freccia giù dal campo di ricerca per portare il focus sui risultati. Il blocco/sblocco normale mantiene lo stato di apertura e chiusura delle cartelle.
-
-
-## GUI 0.2.01
-
-La GUI separa albero cartelle, elenco ordinabile e dettagli. Trascina i divisori
-per ridimensionare i pannelli. Dimensioni, ordine/larghezza/ordinamento colonne e
-Righe compatte vengono ripristinati al riavvio. Le impostazioni Qt conservano
-soltanto il layout, senza metadati decifrati delle voci. I colori seguono il tema
-nativo del sistema.
-
-Selezionando una cartella si vedono le sue voci dirette; Tutte le voci comprende
-le voci attive del vault, escludendo Trash. Durante una ricerca, Nel vault cerca nelle cartelle attive e Nella
-cartella limita la ricerca a quella selezionata. Le colonne usano soltanto i
-metadati del catalogo, rispettandone la privacy configurata. La selezione decifra
-i dettagli. Freccia giù dalla ricerca passa ai risultati. Ctrl+N crea una voce,
-Ctrl+E o doppio clic modifica, Ctrl+D duplica e Ctrl+O apre/connetti. Restano valide le scorciatoie
-di copia e blocco. Il menu contestuale permette copia, modifica, duplicazione, apertura,
-spostamento ed eliminazione. Si possono trascinare voci sulle cartelle e spostare
-le cartelle tramite trascinamento.
-
-I riferimenti username/password mostrano titolo, percorso e campo di origine,
-compresi i passaggi intermedi delle catene. Il tooltip mostra gli UUID canonici.
-Le password restano mascherate; anche uno username riferito a una password viene
-protetto nel dettaglio. Origine mancante, non leggibile/verificabile, campo vuoto,
-ciclo e riferimento malformato hanno messaggi distinti. Le descrizioni decifrano
-soltanto le voci referenziate, non restituiscono valori risolti e si cancellano al
-blocco.
-
-Apri voce di origine seleziona la voce dal pannello dettagli. Nell'editor apre
-un'anteprima identificativa in sola lettura, senza perdere le modifiche in corso.
-Le indicazioni si aggiornano quando si esce dal campo username/password; durante
-la digitazione vengono eliminate le indicazioni precedenti. Campi avanzati
-contiene opzioni SSH, etichette e TOTP; Dettagli avanzati contiene UUID ed export
-standalone. La notifica di copia indica la scadenza configurata; la cancellazione
-resta soggetta ai controlli esistenti sulla proprietà degli appunti.
-
-Blocca vault agisce sul vault attivo. Blocco globale (menu Vault, Ctrl+Shift+L)
-cancella lo stato di tutti i vault e termina il gpg-agent condiviso. Gli editor
-aperti vengono svuotati e chiusi quando il rispettivo vault viene bloccato.
-
-## Release 0.2.2 — Tag e cestino
-
-La lista GUI mostra Titolo, Tag, Tipo e Cartella. Il nome utente resta disponibile
-nei dettagli e nell'editor. I tag provengono dal catalogo cifrato: con privacy
-`minimal` la colonna Tag resta intenzionalmente vuota. Il menu “Seleziona tag”
-nell'editor offre i tag già usati nel vault con caselle selezionabili; è possibile
-selezionarne più di uno. Per aggiungere tag nuovi, scrivere i nomi separati da
-virgole. Le selezioni esistenti vengono conservate e i duplicati rimossi. Con
-privacy `minimal`, l'apertura dell'editor legge i record per ottenere i suggerimenti
-senza aggiungere tag al catalogo.
-
-Ogni nuovo vault contiene la cartella speciale **Trash** nella radice. All'apertura
-dell'albero delle cartelle o allo sblocco di un vecchio vault viene creata se manca;
-un'eventuale cartella omonima nella radice, senza distinzione tra maiuscole e
-minuscole, viene riutilizzata senza perderne il contenuto. Ha l'icona di un cestino
-e non può essere rinominata, spostata o eliminata.
-
-Dopo conferma, Elimina sposta una voce normale in Trash, conservando UUID,
-credenziali, tag e riferimenti. “Tutte le voci” e le ricerche ordinarie della GUI
-escludono il cestino; selezionare Trash per consultarne o cercarne il contenuto.
-Per recuperare una voce usare “Sposta nella cartella…” scegliendo la destinazione,
-oppure trascinarla fuori da Trash. Elimina su una voce del cestino richiede conferma
-e rimuove definitivamente il record. Con il tasto destro su Trash, **Svuota cestino**
-elimina definitivamente tutte le voci, incluse quelle nelle eventuali sottocartelle,
-dopo una conferma separata. Trash e le sottocartelle vuote rimangono. Annullare non
-modifica il contenuto.
-
-Il comportamento condiviso si applica anche a `delete` nella CLI e a Elimina nella
-TUI: la prima eliminazione sposta nel cestino, quella di una voce già nel cestino
-è definitiva. La CLI non aggiunge una conferma interattiva: verificare la cartella
-prima di ripetere eliminazioni tramite script. Gli elenchi CLI/TUI mantengono
-visibili le voci nel cestino nella relativa cartella. I riferimenti UUID a una
-voce nel cestino continuano a funzionare fino all'eliminazione definitiva, che
-può interromperli e non cancella backup, snapshot o copie esterne.
+La diagnostica serve per problemi di prestazioni o di ambiente. Registra l'avvio dei componenti, i nomi delle operazioni GnuPG, durate, codici di uscita e numero di byte, i tempi di lettura/decifratura/verifica dei record e i tempi di selezione nella GUI. Non registra mai password, nomi utente, URL, dati TOTP, contenuto degli appunti, campi decifrati, valori degli argomenti di GnuPG, impronte, UUID o titoli. Dopo aver cambiato queste impostazioni riavvia Keys NG; controlla un log prima di condividerlo e disattiva la diagnostica quando hai finito.

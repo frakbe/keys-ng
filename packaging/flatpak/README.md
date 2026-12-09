@@ -1,6 +1,6 @@
 # Keys NG Flatpak
 
-Guida operativa completa: docs/en/FLATPAK.md e docs/it/FLATPAK.md.
+Guida operativa completa / full guide: docs/it/development/packaging.md, docs/en/development/packaging.md.
 
 Keys NG uses the Flathub `io.qt.PySide.BaseApp` on KDE/Qt 6.11. The Flatpak
 contains the GUI, TUI and CLI. External GnuPG, SSH and RDP programs are

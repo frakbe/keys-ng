@@ -125,12 +125,25 @@ def test_application_menu_paths_are_defined_for_windows_and_macos(monkeypatch, t
 
 
 def test_docs_are_organized_by_language():
-    docs = {str(p.relative_to("docs")) for p in Path("docs").rglob("*.md")}
-    required = {
-        "en/DEVELOPER_GUIDE.md",
-        "en/USER_GUIDE.md",
-        "it/DEVELOPER_GUIDE.md",
-        "it/USER_GUIDE.md",
+    docs = {p.relative_to("docs").as_posix() for p in Path("docs").rglob("*.md")}
+    common = {
+        "README.md",
+        "user-guide.md",
+        "configuration.md",
+        "security/threat-model.md",
+        "security/vault-format.md",
+        "security/security-review.md",
+        "security/external-review.md",
+        "security/release-checklist.md",
+        "development/developer-guide.md",
+        "development/packaging.md",
+        "development/manual-validation.md",
+        "reference/code-review-manual.md",
     }
-    assert required <= docs
-    assert all(path.startswith(("en/", "it/")) for path in docs)
+    for language in ("en", "it"):
+        assert {f"{language}/{name}" for name in common} <= docs
+    # Every document exists in both languages; release notes are bilingual files.
+    en = {path[3:] for path in docs if path.startswith("en/")}
+    it = {path[3:] for path in docs if path.startswith("it/")}
+    assert en == it
+    assert all(path.startswith(("en/", "it/", "release-notes/")) for path in docs)

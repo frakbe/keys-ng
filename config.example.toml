@@ -5,7 +5,12 @@ password_timeout = 20
 totp_timeout = 10
 
 [security]
+# Seconds of inactivity before a vault locks (0 = never).
 auto_lock_timeout = 300
+# Locking also makes gpg-agent forget the passphrase of the vault's keys.
+lock_clears_passphrase_cache = true
+# Seconds a password shown with "Show" stays visible (0 = until hidden).
+password_reveal_timeout = 30
 crypto_backend = "auto"
 
 [gnupg]
@@ -47,3 +52,7 @@ options = []
 [launchers.rdp.macos]
 client = "auto"
 options = []
+
+[launchers.url]
+# URL actions open only these schemes, always through the web browser.
+allowed_schemes = ["http", "https"]

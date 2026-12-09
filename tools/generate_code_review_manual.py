@@ -283,8 +283,8 @@ def render(lang: str) -> str:
 
 
 def main():
-    out_en=ROOT/'docs/en/CODE_REVIEW_MANUAL.md'
-    out_it=ROOT/'docs/it/CODE_REVIEW_MANUAL.md'
+    out_en=ROOT/'docs/en/reference/code-review-manual.md'
+    out_it=ROOT/'docs/it/reference/code-review-manual.md'
     out_en.write_text(render('en'),encoding='utf-8')
     out_it.write_text(render('it'),encoding='utf-8')
     print(out_en)
