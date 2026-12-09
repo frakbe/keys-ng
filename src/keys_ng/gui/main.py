@@ -30,6 +30,8 @@ from keys_ng.services.totp import generate_totp
 from keys_ng.services.entry_editor import EntryDraft, build_entry_from_draft
 from keys_ng.services.vault_init import VaultInitRequest, available_vault_keys, create_vault
 from keys_ng.services.trusted_signers import add_trusted_signer, eligible_signing_keys, list_trusted_signers, remove_trusted_signer
+from keys_ng.storage.policy import VaultPolicyChanged
+from keys_ng.services.policy_text import describe_policy_change
 from keys_ng.storage.inbox import delete_inbox_item, import_inbox_item, inspect_inbox, pending_inbox_paths
 from keys_ng.storage.settings import AppSettings
 from keys_ng.storage.vault import Vault
@@ -864,10 +866,15 @@ def main() -> None:
                 QMessageBox.critical(self, _("Standalone export failed"), str(exc))
 
     class VaultPane(QWidget):
-        def __init__(self, vault_path: str, parent=None) -> None:
+        def __init__(self, vault_path: str, parent=None, *, accept_policy_change: bool = False) -> None:
             super().__init__(parent)
             self.vault_path = Path(vault_path).expanduser().resolve()
-            self.vault = Vault(self.vault_path, create_crypto_backend(settings.crypto_backend, settings.gpg_executable, settings.gpgconf_executable))
+            self.vault = Vault(
+                self.vault_path,
+                create_crypto_backend(settings.crypto_backend, settings.gpg_executable, settings.gpgconf_executable),
+                accept_policy_change=accept_policy_change,
+            )
+            self.vault.forget_passphrases_on_lock = settings.lock_clears_passphrase_cache
             self.current_id: str | None = None
             self.current_entry: Entry | None = None
             self.current_folder_id: str | None = None
@@ -2174,6 +2181,29 @@ def main() -> None:
             if path:
                 self.open_vault(path)
 
+        def confirm_policy_change(self, changed: "VaultPolicyChanged") -> bool:
+            """Ask before adopting an unauthenticated weakening of vault.json."""
+            lines = "\n".join(f"• {describe_policy_change(change)}" for change in changed.changes)
+            box = QMessageBox(self)
+            box.setIcon(QMessageBox.Icon.Warning)
+            box.setWindowTitle(_("Vault security policy changed"))
+            box.setText(_(
+                "The security policy of this vault (vault.json) was changed by another program, "
+                "by an older Keys NG release or by a computer that could not prove the change."
+            ))
+            box.setInformativeText(
+                lines + "\n\n" + _(
+                    "Accept only if you or a trusted administrator made this change. "
+                    "An attacker with access to a synchronized folder could use it to read "
+                    "new passwords or to slip forged entries into the vault."
+                )
+            )
+            accept = box.addButton(_("Accept change"), QMessageBox.ButtonRole.AcceptRole)
+            cancel = box.addButton(QMessageBox.StandardButton.Cancel)
+            box.setDefaultButton(cancel)
+            box.exec()
+            return box.clickedButton() is accept
+
         def open_vault(self, path: str) -> None:
             resolved = Path(path).expanduser().resolve()
             for index in range(self.tabs.count()):
@@ -2183,7 +2213,12 @@ def main() -> None:
                     self._sync_empty_state()
                     return
             try:
-                pane = VaultPane(str(resolved), self)
+                try:
+                    pane = VaultPane(str(resolved), self)
+                except VaultPolicyChanged as changed:
+                    if not self.confirm_policy_change(changed):
+                        return
+                    pane = VaultPane(str(resolved), self, accept_policy_change=True)
             except Exception as exc:
                 QMessageBox.critical(self, _("Error"), str(exc))
                 return

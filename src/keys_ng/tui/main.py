@@ -30,6 +30,8 @@ from keys_ng.services.trusted_signers import add_trusted_signer, eligible_signin
 from keys_ng.storage.inbox import delete_inbox_item, import_inbox_item, inspect_inbox, pending_inbox_paths
 from keys_ng.storage.settings import AppSettings
 from keys_ng.storage.vault import Vault
+from keys_ng.storage.policy import VaultPolicyChanged
+from keys_ng.services.policy_text import describe_policy_change
 
 
 ROOT_VALUE = "__keys_ng_root__"
@@ -184,10 +186,27 @@ def main() -> None:
         except OSError: pass
         return resolved
 
+    def open_vault_in_terminal(path: str) -> Vault | None:
+        """Open a vault before the Textual app runs; confirm policy changes on stdin."""
+        try:
+            opened = Vault(path, crypto)
+        except VaultPolicyChanged as changed:
+            print(_("WARNING: the security policy of this vault (vault.json) was changed by another program, an older Keys NG release or an unverified computer:"), file=sys.stderr)
+            for change in changed.changes:
+                print(f"  - {describe_policy_change(change)}", file=sys.stderr)
+            print(_("Accept only if you or a trusted administrator made this change."), file=sys.stderr)
+            if input(_("Type YES to accept the change on this computer: ")).strip() != "YES":
+                return None
+            opened = Vault(path, crypto, accept_policy_change=True)
+        opened.forget_passphrases_on_lock = settings.lock_clears_passphrase_cache
+        return opened
+
     vault_path = choose_vault(args.vault)
     if not vault_path:
         return
-    vault = Vault(vault_path, crypto)
+    vault = open_vault_in_terminal(vault_path)
+    if vault is None:
+        return
     sessions = VaultSessionManager(vault)
 
     def folder_options(exclude_id: str | None = None) -> list[tuple[str, str]]:
@@ -1337,16 +1356,29 @@ def main() -> None:
         def action_open_vault(self) -> None:
             self.push_screen(NameScreen(_("Open vault directory"), str(Path.home())), self._finish_open_vault)
 
-        def _finish_open_vault(self, path: str | None) -> None:
+        def _finish_open_vault(self, path: str | None, accept_policy: bool = False) -> None:
             nonlocal vault
             if not path:
                 return
             try:
                 candidate = str(Path(path).expanduser().resolve())
+                if accept_policy and not sessions.contains(candidate):
+                    Vault(candidate, crypto, accept_policy_change=True)
                 if sessions.contains(candidate):
                     vault = sessions.activate(candidate)
                 else:
-                    vault = sessions.add(Vault(candidate, crypto), activate=True)
+                    try:
+                        opened = Vault(candidate, crypto)
+                    except VaultPolicyChanged as changed:
+                        lines = "\n".join(f"- {describe_policy_change(change)}" for change in changed.changes)
+                        message = _("The security policy of this vault (vault.json) was changed by another program, an older Keys NG release or an unverified computer:") + "\n\n" + lines + "\n\n" + _("Accept only if you or a trusted administrator made this change.")
+                        self.push_screen(
+                            ConfirmScreen(message, _("Accept change"), destructive=True),
+                            lambda accepted: self._finish_open_vault(path, accept_policy=True) if accepted else None,
+                        )
+                        return
+                    opened.forget_passphrases_on_lock = settings.lock_clears_passphrase_cache
+                    vault = sessions.add(opened, activate=True)
                 settings.remember_vault(candidate)
                 try:
                     settings.save()
@@ -1704,7 +1736,10 @@ def main() -> None:
             break
         if not next_path:
             break
-        vault = Vault(next_path, crypto)
+        opened = open_vault_in_terminal(next_path)
+        if opened is None:
+            break
+        vault = opened
         sessions = VaultSessionManager(vault)
 
 

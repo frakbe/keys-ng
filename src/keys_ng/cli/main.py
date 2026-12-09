@@ -160,6 +160,16 @@ def build_parser() -> argparse.ArgumentParser:
     trust_remove.add_argument("vault")
     trust_remove.add_argument("fingerprint")
 
+    policy = sub.add_parser("policy", help="Show or approve the vault security policy (vault.json)")
+    policy_sub = policy.add_subparsers(dest="policy_command", required=True)
+    policy_show = policy_sub.add_parser("show", help="Show recipients, signers and the local verification state")
+    policy_show.add_argument("vault")
+    policy_accept = policy_sub.add_parser("accept", help="Approve a changed vault policy after reviewing it")
+    policy_accept.add_argument("vault")
+    policy_accept.add_argument("--yes", action="store_true", help="Do not ask for interactive confirmation")
+    policy_sign = policy_sub.add_parser("sign", help="(Re)sign vault.json with the vault signing key")
+    policy_sign.add_argument("vault")
+
     deposit = sub.add_parser("inbox-create", help="Create a standalone encrypted inbox entry using only recipient public keys")
     deposit.add_argument("--recipient", action="append", default=[], help="Full recipient public-key fingerprint already present in the local GnuPG keyring (repeatable)")
     deposit.add_argument("--public-key", action="append", default=[], metavar="FILE", help="Public-key file to use in an isolated temporary GnuPG keyring (repeatable)")
@@ -347,6 +357,9 @@ def run(args: argparse.Namespace) -> int:
         print(entry.id)
         return 0
 
+    if args.command == "policy":
+        return _run_policy(args, crypto)
+
     vault = Vault(args.vault, crypto)
     if args.command == "trust":
         if args.trust_command == "list":
@@ -527,6 +540,56 @@ def run(args: argparse.Namespace) -> int:
         for warning in report.warnings:
             print(f"WARNING: {warning}", file=sys.stderr)
         return 0
+    return 0
+
+
+def _print_policy(config, status=None, changes=None) -> None:
+    print(_("Signature verification required: {value}").format(value=_("yes") if config.require_signature else _("NO")))
+    print(_("Signing key: {value}").format(value=config.signer or "-"))
+    for fp in config.recipients:
+        print(_("Recipient: {value}").format(value=fp))
+    for fp in config.trusted_signers:
+        print(_("Trusted signer: {value}").format(value=fp))
+    print(_("Catalog privacy: {value}").format(value=config.catalog_privacy))
+    if status is not None:
+        statement, error = status
+        signed = _("verified, signed by {signer}").format(signer=statement.signer) if statement else (error or _("not verified"))
+        print(_("Signed policy statement: {value}").format(value=signed))
+    for change in changes or []:
+        print(_("PENDING CHANGE: {value}").format(value=change.describe()))
+
+
+def _run_policy(args, crypto) -> int:
+    from keys_ng.storage.config import VaultConfig
+    from keys_ng.storage.policy import VaultPolicyChanged
+
+    try:
+        vault = Vault(args.vault, crypto)
+    except VaultPolicyChanged as exc:
+        if args.policy_command == "show":
+            _print_policy(VaultConfig.load(exc.vault_path), None, exc.changes)
+            return 1
+        if args.policy_command == "sign":
+            raise
+        pending = exc.changes
+        _print_policy(VaultConfig.load(exc.vault_path), None, pending)
+        if not args.yes:
+            answer = input(_("Accept these changes for this computer? Type YES to confirm: "))
+            if answer.strip() != "YES":
+                print(_("Policy unchanged."))
+                return 1
+        vault = Vault(args.vault, crypto, accept_policy_change=True)
+        print(_("Policy accepted for this computer."))
+        return 0
+    if args.policy_command == "show":
+        from keys_ng.storage.policy import read_policy_statement
+        _print_policy(vault.config, read_policy_statement(vault.path, crypto, VaultConfig.read_raw(vault.path)))
+        return 0
+    if args.policy_command == "accept":
+        print(_("No pending policy change."))
+        return 0
+    vault.save_config()
+    print(_("vault.json signed."))
     return 0
 
 
