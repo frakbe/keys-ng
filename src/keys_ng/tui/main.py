@@ -354,6 +354,7 @@ def main() -> None:
                     yield Select([(_("Expanded"), "expanded"), (_("Compact"), "compact")], value=settings.tree_startup_view, id="pref-tree", allow_blank=False)
                     yield Label(_("Auto-lock seconds"))
                     yield Input(str(settings.auto_lock_timeout), id="pref-lock", type="integer")
+                    yield Checkbox(_("Ask for the key passphrase again after locking"), settings.lock_clears_passphrase_cache, id="pref-lock-forget")
                     yield Label(_("Crypto backend"))
                     yield Select([("auto", "auto"), ("gpg", "gpg"), ("gpgme", "gpgme")], value=crypto_backend, id="pref-crypto", allow_blank=False)
                     yield Label(_("GnuPG executable"))
@@ -427,6 +428,9 @@ def main() -> None:
                 settings.clipboard_password_timeout = int(self.query_one("#pref-clip", Input).value)
                 settings.clipboard_totp_timeout = int(self.query_one("#pref-totp", Input).value)
                 settings.auto_lock_timeout = int(self.query_one("#pref-lock", Input).value)
+                settings.lock_clears_passphrase_cache = bool(self.query_one("#pref-lock-forget", Checkbox).value)
+                for opened in sessions:
+                    opened.forget_passphrases_on_lock = settings.lock_clears_passphrase_cache
                 settings.crypto_backend = str(self.query_one("#pref-crypto", Select).value)
                 settings.gpg_executable = self.query_one("#pref-gpg", Input).value.strip()
                 settings.gpgconf_executable = self.query_one("#pref-gpgconf", Input).value.strip()

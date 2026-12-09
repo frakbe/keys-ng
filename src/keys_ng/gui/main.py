@@ -40,7 +40,7 @@ from keys_ng.storage.vault import Vault
 def main() -> None:
     try:
         from PySide6.QtCore import Qt, QTimer, Signal, QSettings
-        from PySide6.QtGui import QAction, QIcon, QKeySequence, QShortcut
+        from PySide6.QtGui import QAction, QFontDatabase, QIcon, QKeySequence, QShortcut
         from PySide6.QtWidgets import (
             QApplication,
             QComboBox,
@@ -896,6 +896,13 @@ def main() -> None:
             self.copy_uuid = QPushButton(_("Copy UUID"))
             self.copy_username = QPushButton(_("Copy username"))
             self.copy_password = QPushButton(_("Copy password"))
+            self.show_password_button = QPushButton(_("Show"))
+            self.show_password_button.setCheckable(True)
+            self.show_password_button.setToolTip(_("Show the password here without opening the editor (Ctrl+Shift+H)"))
+            self._revealed_entry_id: str | None = None
+            self._reveal_timer = QTimer(self)
+            self._reveal_timer.setSingleShot(True)
+            self._reveal_timer.timeout.connect(self.hide_password)
             self.copy_notes = QPushButton(_("Copy notes"))
             self.copy_otp = QPushButton(_("Copy TOTP"))
             self.open_action = QPushButton(_("Open"))
@@ -936,7 +943,7 @@ def main() -> None:
             self.password_reference.open_origin.connect(self.open_origin)
             self.destination = QLabel()
             self.password_label = QLabel("••••••••••••")
-            for label in (self.title, self.path_label, self.username, self.destination, self.uuid_label):
+            for label in (self.title, self.path_label, self.username, self.destination, self.uuid_label, self.password_label):
                 label.setTextFormat(Qt.TextFormat.PlainText)
                 label.setWordWrap(True)
                 label.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
@@ -975,6 +982,8 @@ def main() -> None:
                                                (_("TOTP"), self.otp, self.copy_otp)):
                 row = QHBoxLayout()
                 row.addWidget(value, 1)
+                if value is self.password_label:
+                    row.addWidget(self.show_password_button)
                 row.addWidget(copy_button)
                 fields.addRow(label, row)
                 if value is self.username:
@@ -1053,6 +1062,7 @@ def main() -> None:
             self.copy_uuid.clicked.connect(self.copy_uuid_clicked)
             self.copy_username.clicked.connect(self.copy_username_clicked)
             self.copy_password.clicked.connect(self.copy_password_clicked)
+            self.show_password_button.toggled.connect(self.toggle_password_visibility)
             self.copy_notes.clicked.connect(self.copy_notes_clicked)
             self.copy_otp.clicked.connect(self.copy_otp_clicked)
             self.open_action.clicked.connect(self.open_action_clicked)
@@ -1190,6 +1200,7 @@ def main() -> None:
             entry = self.current_entry if unlocked else None
             for button in (self.copy_username, self.copy_password, self.copy_uuid, self.edit_button, self.delete_button, self.export_standalone):
                 button.setEnabled(entry is not None)
+            self.show_password_button.setEnabled(bool(entry and entry.password))
             self.copy_notes.setEnabled(bool(entry and entry.notes))
             self.copy_otp.setEnabled(bool(entry and entry.totp))
             self.copy_url.setEnabled(bool(entry and any(a.type == "url" for a in entry.actions)))
@@ -1200,7 +1211,8 @@ def main() -> None:
             self.lock_button.setVisible(unlocked)
             self.unlock_button.setVisible(not unlocked)
             self.vault_state.setText(self.display_name + " · " + (_("Unlocked") if unlocked else _("Locked")))
-            self.password_label.setText("••••••••••••" if entry and entry.password else "—")
+            if not (entry and self._revealed_entry_id == entry.id):
+                self._mask_password(entry)
             action = entry.actions[0] if entry and entry.actions else None
             self.open_action.setText({"ssh": _("Connect SSH"), "rdp": _("Connect RDP"), "url": _("Open website")}.get(action.type if action else "", _("Open")))
             self.destination.setText((action.url or action.host or "") + (f":{action.port}" if action.port else "") if action else "")
@@ -1352,7 +1364,53 @@ def main() -> None:
                 self.results.blockSignals(False)
                 QMessageBox.critical(self, _("Error"), str(exc))
 
+        def _mask_password(self, entry=None) -> None:
+            self._revealed_entry_id = None
+            self._reveal_timer.stop()
+            self.password_label.setText("••••••••••••" if entry and entry.password else "—")
+            self.password_label.setFont(self.username.font())
+            self.show_password_button.blockSignals(True)
+            self.show_password_button.setChecked(False)
+            self.show_password_button.setText(_("Show"))
+            self.show_password_button.blockSignals(False)
+
+        def toggle_password_shortcut(self) -> None:
+            if self.show_password_button.isEnabled():
+                self.show_password_button.toggle()
+
+        def hide_password(self) -> None:
+            self._mask_password(self.current_entry if not self.vault.locked else None)
+
+        def toggle_password_visibility(self, checked: bool) -> None:
+            """Reveal the (reference-resolved) password in the detail pane.
+
+            The value is shown only for the selected entry, is hidden again on
+            selection change, lock, or after [security] password_reveal_timeout
+            seconds, and is never written to logs or tooltips.
+            """
+            self.activity()
+            entry = self.current_entry
+            if not checked or entry is None or self.vault.locked:
+                self.hide_password()
+                return
+            try:
+                value = self.vault.resolved_password(entry)
+            except Exception as exc:
+                self.hide_password()
+                QMessageBox.critical(self, _("Reference error"), str(exc))
+                return
+            if value is None:
+                self.hide_password()
+                return
+            self._revealed_entry_id = entry.id
+            self.password_label.setText(value)
+            self.password_label.setFont(QFontDatabase.systemFont(QFontDatabase.SystemFont.FixedFont))
+            self.show_password_button.setText(_("Hide"))
+            if settings.password_reveal_timeout > 0:
+                self._reveal_timer.start(settings.password_reveal_timeout * 1000)
+
         def clear_selection(self) -> None:
+            self._revealed_entry_id = None
             self.current_id = None
             self.current_entry = None
             for label in (self.title, self.path_label, self.uuid_label, self.username, self.otp, self.destination):
@@ -1805,6 +1863,18 @@ def main() -> None:
             general_form.addRow(_("Automatic lock"), self.auto_lock_spin)
             general_form.addRow('', help_label(_("Seconds of inactivity before locking a vault. Use 0 to disable automatic locking.")))
 
+            self.lock_forget_check = QCheckBox(_("Ask for the key passphrase again after locking"))
+            self.lock_forget_check.setChecked(app_settings.lock_clears_passphrase_cache)
+            general_form.addRow('', self.lock_forget_check)
+            general_form.addRow('', help_label(_("When enabled, locking a vault also makes gpg-agent forget the passphrase of that vault's keys, so nobody can unlock it without the passphrase. Other keys and programs are not affected.")))
+
+            self.reveal_spin = QSpinBox()
+            self.reveal_spin.setRange(0, 3600)
+            self.reveal_spin.setValue(app_settings.password_reveal_timeout)
+            self.reveal_spin.setSuffix(' s')
+            general_form.addRow(_("Shown password hides after"), self.reveal_spin)
+            general_form.addRow('', help_label(_("How long a password revealed with Show stays visible. Use 0 to keep it visible until you hide it or select another entry.")))
+
             self.crypto_combo = QComboBox()
             for value in ('auto', 'gpg', 'gpgme'):
                 self.crypto_combo.addItem(value, value)
@@ -1910,6 +1980,8 @@ def main() -> None:
             s.language = str(self.language_combo.currentData())
             s.tree_startup_view = str(self.tree_combo.currentData())
             s.auto_lock_timeout = self.auto_lock_spin.value()
+            s.lock_clears_passphrase_cache = self.lock_forget_check.isChecked()
+            s.password_reveal_timeout = self.reveal_spin.value()
             s.crypto_backend = str(self.crypto_combo.currentData())
             s.gpg_executable = self.gpg_path_edit.text().strip()
             s.gpgconf_executable = self.gpgconf_path_edit.text().strip()
@@ -1979,6 +2051,7 @@ def main() -> None:
                 ("Ctrl+D", lambda: self.call_active("duplicate_entry")),
                 ("Ctrl+U", lambda: self.call_active("copy_url_clicked")),
                 ("Ctrl+Shift+I", lambda: self.call_active("copy_uuid_clicked")),
+                ("Ctrl+Shift+H", lambda: self.call_active("toggle_password_shortcut")),
                 ("Ctrl+B", lambda: self.call_active("copy_username_clicked")),
                 ("Ctrl+C", self.copy_context_or_password),
                 ("Ctrl+Shift+C", lambda: self.call_active("copy_notes_clicked")),
@@ -2033,6 +2106,7 @@ def main() -> None:
             self._menu_action(entry_menu, _("Copy UUID"), lambda: self.call_active("copy_uuid_clicked"), "Ctrl+Shift+I")
             self._menu_action(entry_menu, _("Copy username"), lambda: self.call_active("copy_username_clicked"), "Ctrl+B")
             self._menu_action(entry_menu, _("Copy password"), self.copy_context_or_password, "Ctrl+C")
+            self._menu_action(entry_menu, _("Show/hide password"), lambda: self.call_active("toggle_password_shortcut"), "Ctrl+Shift+H")
             self._menu_action(entry_menu, _("Copy notes"), lambda: self.call_active("copy_notes_clicked"), "Ctrl+Shift+C")
             self._menu_action(entry_menu, _("Copy TOTP"), lambda: self.call_active("copy_otp_clicked"), "Ctrl+T")
             entry_menu.addSeparator()
@@ -2106,6 +2180,7 @@ def main() -> None:
                     pane = self.tabs.widget(index)
                     if isinstance(pane, VaultPane):
                         pane.reset_auto_lock_timer()
+                        pane.vault.forget_passphrases_on_lock = settings.lock_clears_passphrase_cache
             except Exception as exc:
                 QMessageBox.critical(self, _("Error"), str(exc))
 

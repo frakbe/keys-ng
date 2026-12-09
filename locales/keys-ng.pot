@@ -8,317 +8,390 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-30 12:56+0100\n"
+"POT-Creation-Date: 2026-12-09 10:20+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
-#: src/keys_ng/cli/main.py:249
+#: src/keys_ng/cli/main.py:259
 msgid "Desktop integration installed."
 msgstr ""
 
-#: src/keys_ng/cli/main.py:261
+#: src/keys_ng/cli/main.py:271
 msgid "Desktop integration removed."
 msgstr ""
 
-#: src/keys_ng/cli/main.py:274
+#: src/keys_ng/cli/main.py:284
 msgid "Vault initialized."
 msgstr ""
 
-#: src/keys_ng/cli/main.py:299
+#: src/keys_ng/cli/main.py:309
 msgid "GnuPG agent cache cleared."
 msgstr ""
 
-#: src/keys_ng/cli/main.py:301
+#: src/keys_ng/cli/main.py:311
 msgid "CLI commands are stateless; use --hard to clear gpg-agent."
 msgstr ""
 
-#: src/keys_ng/cli/main.py:327 src/keys_ng/cli/main.py:448
+#: src/keys_ng/cli/main.py:337 src/keys_ng/cli/main.py:461
 msgid "Title: "
 msgstr ""
 
-#: src/keys_ng/cli/main.py:328 src/keys_ng/cli/main.py:449
+#: src/keys_ng/cli/main.py:338 src/keys_ng/cli/main.py:462
 msgid "Username: "
 msgstr ""
 
-#: src/keys_ng/cli/main.py:329 src/keys_ng/cli/main.py:450
+#: src/keys_ng/cli/main.py:339 src/keys_ng/cli/main.py:463
 msgid "Password (leave empty for none): "
 msgstr ""
 
-#: src/keys_ng/cli/main.py:362
+#: src/keys_ng/cli/main.py:375
 msgid "Trusted signer added."
 msgstr ""
 
-#: src/keys_ng/cli/main.py:367
+#: src/keys_ng/cli/main.py:380
 msgid "Trusted signer removed."
 msgstr ""
 
-#: src/keys_ng/cli/main.py:406 src/keys_ng/tui/main.py:1474
+#: src/keys_ng/cli/main.py:419 src/keys_ng/tui/main.py:1535
 msgid "Password copied to clipboard."
 msgstr ""
 
-#: src/keys_ng/cli/main.py:418 src/keys_ng/tui/main.py:1485
+#: src/keys_ng/cli/main.py:431 src/keys_ng/tui/main.py:1546
 msgid "TOTP copied to clipboard."
 msgstr ""
 
-#: src/keys_ng/cli/main.py:439
+#: src/keys_ng/cli/main.py:452
 #, python-brace-format
 msgid "Catalog rebuilt: {count} entries."
 msgstr ""
 
-#: src/keys_ng/cli/main.py:504 src/keys_ng/cli/main.py:509
+#: src/keys_ng/cli/main.py:517 src/keys_ng/cli/main.py:522
 msgid ""
 "WARNING: XML exports contain plaintext credentials. Protect and delete "
 "them securely after use."
 msgstr ""
 
-#: src/keys_ng/cli/main.py:521
+#: src/keys_ng/cli/main.py:534
 #, python-brace-format
 msgid ""
 "Imported {entries} entries in {folders} folders; TOTP: {totp}; custom "
 "fields: {fields}."
 msgstr ""
 
-#: src/keys_ng/cli/main.py:524
+#: src/keys_ng/cli/main.py:537
 #, python-brace-format
 msgid ""
 "UUID preserved: {preserved}; remapped: {remapped}; generated: "
 "{generated}; references validated: {refs}."
 msgstr ""
 
-#: src/keys_ng/gui/main.py:127 src/keys_ng/gui/main.py:168
-#: src/keys_ng/gui/main.py:407 src/keys_ng/gui/main.py:420
-#: src/keys_ng/gui/main.py:610 src/keys_ng/gui/main.py:714
-#: src/keys_ng/gui/main.py:724 src/keys_ng/gui/main.py:1142
-#: src/keys_ng/gui/main.py:1269 src/keys_ng/gui/main.py:1327
-#: src/keys_ng/gui/main.py:1364 src/keys_ng/gui/main.py:1423
-#: src/keys_ng/gui/main.py:1432 src/keys_ng/gui/main.py:1503
-#: src/keys_ng/gui/main.py:1524 src/keys_ng/gui/main.py:1546
-#: src/keys_ng/gui/main.py:1560 src/keys_ng/gui/main.py:1573
-#: src/keys_ng/gui/main.py:1588 src/keys_ng/gui/main.py:1601
-#: src/keys_ng/gui/main.py:1613 src/keys_ng/gui/main.py:1625
-#: src/keys_ng/gui/main.py:1637 src/keys_ng/gui/main.py:2055
-#: src/keys_ng/gui/main.py:2080 src/keys_ng/gui/main.py:2165
-#: src/keys_ng/gui/main.py:2219 src/keys_ng/tui/main.py:136
-#: src/keys_ng/tui/main.py:236 src/keys_ng/tui/main.py:239
-#: src/keys_ng/tui/main.py:297 src/keys_ng/tui/main.py:393
-#: src/keys_ng/tui/main.py:425 src/keys_ng/tui/main.py:597
-#: src/keys_ng/tui/main.py:782 src/keys_ng/tui/main.py:804
-#: src/keys_ng/tui/main.py:862 src/keys_ng/tui/main.py:871
-#: src/keys_ng/tui/main.py:962 src/keys_ng/tui/main.py:968
-#: src/keys_ng/tui/main.py:979 src/keys_ng/tui/main.py:984
-#: src/keys_ng/tui/main.py:1305 src/keys_ng/tui/main.py:1335
-#: src/keys_ng/tui/main.py:1357 src/keys_ng/tui/main.py:1399
-#: src/keys_ng/tui/main.py:1411 src/keys_ng/tui/main.py:1497
-#: src/keys_ng/tui/main.py:1514 src/keys_ng/tui/main.py:1541
-#: src/keys_ng/tui/main.py:1555 src/keys_ng/tui/main.py:1570
-#: src/keys_ng/tui/main.py:1580 src/keys_ng/tui/main.py:1601
-#: src/keys_ng/tui/main.py:1625 src/keys_ng/tui/main.py:1662
-#: src/keys_ng/tui/main.py:1688
+#: src/keys_ng/cli/main.py:547
+#, python-brace-format
+msgid "Signature verification required: {value}"
+msgstr ""
+
+#: src/keys_ng/cli/main.py:547 src/keys_ng/tui/main.py:1282
+msgid "yes"
+msgstr ""
+
+#: src/keys_ng/cli/main.py:547
+msgid "NO"
+msgstr ""
+
+#: src/keys_ng/cli/main.py:548
+#, python-brace-format
+msgid "Signing key: {value}"
+msgstr ""
+
+#: src/keys_ng/cli/main.py:550
+#, python-brace-format
+msgid "Recipient: {value}"
+msgstr ""
+
+#: src/keys_ng/cli/main.py:552
+#, python-brace-format
+msgid "Trusted signer: {value}"
+msgstr ""
+
+#: src/keys_ng/cli/main.py:553
+#, python-brace-format
+msgid "Catalog privacy: {value}"
+msgstr ""
+
+#: src/keys_ng/cli/main.py:556
+#, python-brace-format
+msgid "verified, signed by {signer}"
+msgstr ""
+
+#: src/keys_ng/cli/main.py:556
+msgid "not verified"
+msgstr ""
+
+#: src/keys_ng/cli/main.py:557
+#, python-brace-format
+msgid "Signed policy statement: {value}"
+msgstr ""
+
+#: src/keys_ng/cli/main.py:559
+#, python-brace-format
+msgid "PENDING CHANGE: {value}"
+msgstr ""
+
+#: src/keys_ng/cli/main.py:577
+msgid "Accept these changes for this computer? Type YES to confirm: "
+msgstr ""
+
+#: src/keys_ng/cli/main.py:579
+msgid "Policy unchanged."
+msgstr ""
+
+#: src/keys_ng/cli/main.py:582
+msgid "Policy accepted for this computer."
+msgstr ""
+
+#: src/keys_ng/cli/main.py:589
+msgid "No pending policy change."
+msgstr ""
+
+#: src/keys_ng/cli/main.py:592
+msgid "vault.json signed."
+msgstr ""
+
+#: src/keys_ng/gui/main.py:147 src/keys_ng/gui/main.py:188
+#: src/keys_ng/gui/main.py:427 src/keys_ng/gui/main.py:440
+#: src/keys_ng/gui/main.py:630 src/keys_ng/gui/main.py:731
+#: src/keys_ng/gui/main.py:741 src/keys_ng/gui/main.py:1173
+#: src/keys_ng/gui/main.py:1307 src/keys_ng/gui/main.py:1365
+#: src/keys_ng/gui/main.py:1448 src/keys_ng/gui/main.py:1511
+#: src/keys_ng/gui/main.py:1520 src/keys_ng/gui/main.py:1591
+#: src/keys_ng/gui/main.py:1612 src/keys_ng/gui/main.py:1634
+#: src/keys_ng/gui/main.py:1648 src/keys_ng/gui/main.py:1661
+#: src/keys_ng/gui/main.py:1676 src/keys_ng/gui/main.py:1689
+#: src/keys_ng/gui/main.py:1701 src/keys_ng/gui/main.py:1713
+#: src/keys_ng/gui/main.py:1725 src/keys_ng/gui/main.py:2159
+#: src/keys_ng/gui/main.py:2185 src/keys_ng/gui/main.py:2298
+#: src/keys_ng/gui/main.py:2354 src/keys_ng/tui/main.py:141
+#: src/keys_ng/tui/main.py:258 src/keys_ng/tui/main.py:261
+#: src/keys_ng/tui/main.py:319 src/keys_ng/tui/main.py:416
+#: src/keys_ng/tui/main.py:451 src/keys_ng/tui/main.py:623
+#: src/keys_ng/tui/main.py:808 src/keys_ng/tui/main.py:830
+#: src/keys_ng/tui/main.py:888 src/keys_ng/tui/main.py:897
+#: src/keys_ng/tui/main.py:985 src/keys_ng/tui/main.py:991
+#: src/keys_ng/tui/main.py:1002 src/keys_ng/tui/main.py:1007
+#: src/keys_ng/tui/main.py:1353 src/keys_ng/tui/main.py:1383
+#: src/keys_ng/tui/main.py:1418 src/keys_ng/tui/main.py:1460
+#: src/keys_ng/tui/main.py:1472 src/keys_ng/tui/main.py:1558
+#: src/keys_ng/tui/main.py:1575 src/keys_ng/tui/main.py:1602
+#: src/keys_ng/tui/main.py:1616 src/keys_ng/tui/main.py:1631
+#: src/keys_ng/tui/main.py:1641 src/keys_ng/tui/main.py:1662
+#: src/keys_ng/tui/main.py:1686 src/keys_ng/tui/main.py:1723
+#: src/keys_ng/tui/main.py:1752
 msgid "Error"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:143 src/keys_ng/tui/main.py:209
+#: src/keys_ng/gui/main.py:163 src/keys_ng/tui/main.py:231
 msgid "Generate password"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:145 src/keys_ng/tui/main.py:211
+#: src/keys_ng/gui/main.py:165 src/keys_ng/tui/main.py:233
 msgid "Uppercase"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:146 src/keys_ng/tui/main.py:212
+#: src/keys_ng/gui/main.py:166 src/keys_ng/tui/main.py:234
 msgid "Lowercase"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:147 src/keys_ng/tui/main.py:213
+#: src/keys_ng/gui/main.py:167 src/keys_ng/tui/main.py:235
 msgid "Digits"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:148 src/keys_ng/tui/main.py:214
+#: src/keys_ng/gui/main.py:168 src/keys_ng/tui/main.py:236
 msgid "Symbols"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:149 src/keys_ng/tui/main.py:215
+#: src/keys_ng/gui/main.py:169 src/keys_ng/tui/main.py:237
 msgid "Allow ambiguous characters"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:151
+#: src/keys_ng/gui/main.py:171
 msgid "Generate again"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:154 src/keys_ng/tui/main.py:210
+#: src/keys_ng/gui/main.py:174 src/keys_ng/tui/main.py:232
 msgid "Length"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:156
+#: src/keys_ng/gui/main.py:176
 msgid "Generated password"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:178 src/keys_ng/tui/main.py:1523
+#: src/keys_ng/gui/main.py:198 src/keys_ng/tui/main.py:1584
 msgid "Edit entry"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:178 src/keys_ng/gui/main.py:881
-#: src/keys_ng/gui/main.py:1997 src/keys_ng/tui/main.py:1052
-#: src/keys_ng/tui/main.py:1504
+#: src/keys_ng/gui/main.py:198 src/keys_ng/gui/main.py:910
+#: src/keys_ng/gui/main.py:2100 src/keys_ng/tui/main.py:1075
+#: src/keys_ng/tui/main.py:1565
 msgid "New entry"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:185 src/keys_ng/gui/main.py:365
-#: src/keys_ng/tui/main.py:504 src/keys_ng/tui/main.py:584
+#: src/keys_ng/gui/main.py:205 src/keys_ng/gui/main.py:385
+#: src/keys_ng/gui/main.py:899 src/keys_ng/gui/main.py:1374
+#: src/keys_ng/tui/main.py:530 src/keys_ng/tui/main.py:610
 msgid "Show"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:186 src/keys_ng/tui/main.py:503
+#: src/keys_ng/gui/main.py:206 src/keys_ng/tui/main.py:529
 msgid "Generate…"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:187
+#: src/keys_ng/gui/main.py:207
 msgid "Generate a cryptographically secure password."
 msgstr ""
 
-#: src/keys_ng/gui/main.py:190
+#: src/keys_ng/gui/main.py:210
 msgid "Temporarily show or hide the password while editing."
 msgstr ""
 
-#: src/keys_ng/gui/main.py:192
+#: src/keys_ng/gui/main.py:212
 #, python-brace-format
 msgid "Literal username or {REF:U@I:<UUID>} reference."
 msgstr ""
 
-#: src/keys_ng/gui/main.py:193
+#: src/keys_ng/gui/main.py:213
 #, python-brace-format
 msgid "Literal password or {REF:P@I:<UUID>} reference."
 msgstr ""
 
-#: src/keys_ng/gui/main.py:196 src/keys_ng/tui/main.py:487
+#: src/keys_ng/gui/main.py:216 src/keys_ng/tui/main.py:513
 msgid "Generic credential"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:197 src/keys_ng/tui/main.py:488
+#: src/keys_ng/gui/main.py:217 src/keys_ng/tui/main.py:514
 msgid "Web / URL"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:198 src/keys_ng/tui/main.py:489
+#: src/keys_ng/gui/main.py:218 src/keys_ng/tui/main.py:515
 msgid "SSH connection"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:199 src/keys_ng/tui/main.py:490
+#: src/keys_ng/gui/main.py:219 src/keys_ng/tui/main.py:516
 msgid "RDP connection"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:209 src/keys_ng/tui/main.py:506
+#: src/keys_ng/gui/main.py:229 src/keys_ng/tui/main.py:532
 msgid "URL"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:210 src/keys_ng/tui/main.py:509
+#: src/keys_ng/gui/main.py:230 src/keys_ng/tui/main.py:535
 msgid "Host"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:211 src/keys_ng/tui/main.py:512
+#: src/keys_ng/gui/main.py:231 src/keys_ng/tui/main.py:538
 msgid "Port"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:212 src/keys_ng/tui/main.py:515
+#: src/keys_ng/gui/main.py:232 src/keys_ng/tui/main.py:541
 msgid "Domain"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:220
+#: src/keys_ng/gui/main.py:240
 msgid ""
 "Optional RDP domain. Leave empty to use the remote computer's local "
 "account database (.)."
 msgstr ""
 
-#: src/keys_ng/gui/main.py:222 src/keys_ng/tui/main.py:518
+#: src/keys_ng/gui/main.py:242 src/keys_ng/tui/main.py:544
 msgid "X11 forwarding"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:224 src/keys_ng/tui/main.py:520
+#: src/keys_ng/gui/main.py:244 src/keys_ng/tui/main.py:546
 msgid "Disabled"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:225 src/keys_ng/tui/main.py:520
+#: src/keys_ng/gui/main.py:245 src/keys_ng/tui/main.py:546
 msgid "X11 forwarding (-X)"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:226 src/keys_ng/tui/main.py:520
+#: src/keys_ng/gui/main.py:246 src/keys_ng/tui/main.py:546
 msgid "Trusted X11 forwarding (-Y)"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:227 src/keys_ng/tui/main.py:527
+#: src/keys_ng/gui/main.py:247 src/keys_ng/tui/main.py:553
 msgid "Advanced SSH options"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:239 src/keys_ng/tui/main.py:194
+#: src/keys_ng/gui/main.py:259 src/keys_ng/tui/main.py:216
 msgid "(Root)"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:254
+#: src/keys_ng/gui/main.py:274
 msgid "Import TOTP QR…"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:255
+#: src/keys_ng/gui/main.py:275
 msgid "Import TOTP QR from clipboard"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:260 src/keys_ng/gui/main.py:896
-#: src/keys_ng/tui/main.py:478 src/keys_ng/tui/main.py:950
+#: src/keys_ng/gui/main.py:280 src/keys_ng/gui/main.py:925
+#: src/keys_ng/tui/main.py:504
 msgid "Title"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:261 src/keys_ng/gui/main.py:896
-#: src/keys_ng/gui/main.py:1136 src/keys_ng/gui/main.py:2014
-#: src/keys_ng/tui/main.py:481 src/keys_ng/tui/main.py:1220
-#: src/keys_ng/tui/main.py:1237
+#: src/keys_ng/gui/main.py:281 src/keys_ng/gui/main.py:925
+#: src/keys_ng/gui/main.py:1167 src/keys_ng/gui/main.py:2118
+#: src/keys_ng/tui/main.py:507 src/keys_ng/tui/main.py:1268
+#: src/keys_ng/tui/main.py:1285
 msgid "Folder"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:262 src/keys_ng/tui/main.py:484
+#: src/keys_ng/gui/main.py:282 src/keys_ng/tui/main.py:510
 msgid "Entry type"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:263 src/keys_ng/gui/main.py:950
-#: src/keys_ng/gui/reference_widget.py:42 src/keys_ng/tui/main.py:498
-#: src/keys_ng/tui/main.py:950 src/keys_ng/tui/main.py:1237
+#: src/keys_ng/gui/main.py:283 src/keys_ng/gui/main.py:979
+#: src/keys_ng/gui/reference_widget.py:42 src/keys_ng/tui/main.py:524
+#: src/keys_ng/tui/main.py:1285
 msgid "Username"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:273 src/keys_ng/gui/main.py:951
-#: src/keys_ng/gui/reference_widget.py:42 src/keys_ng/tui/main.py:501
-#: src/keys_ng/tui/main.py:1238
+#: src/keys_ng/gui/main.py:293 src/keys_ng/gui/main.py:980
+#: src/keys_ng/gui/reference_widget.py:42 src/keys_ng/tui/main.py:527
+#: src/keys_ng/tui/main.py:1286
 msgid "Password"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:279
+#: src/keys_ng/gui/main.py:299
 msgid "Advanced fields"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:285 src/keys_ng/gui/main.py:896
-#: src/keys_ng/tui/main.py:530
+#: src/keys_ng/gui/main.py:305 src/keys_ng/gui/main.py:925
+#: src/keys_ng/tui/main.py:556
 msgid "Tags"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:286 src/keys_ng/tui/main.py:533
+#: src/keys_ng/gui/main.py:306 src/keys_ng/tui/main.py:559
 msgid "TOTP URI"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:287 src/keys_ng/tui/main.py:536
+#: src/keys_ng/gui/main.py:307 src/keys_ng/tui/main.py:562
 msgid "TOTP secret"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:294 src/keys_ng/tui/main.py:542
+#: src/keys_ng/gui/main.py:314 src/keys_ng/tui/main.py:568
 msgid "Notes"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:345
+#: src/keys_ng/gui/main.py:365
 msgid "Source entry — read only"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:350
+#: src/keys_ng/gui/main.py:370
 #, python-brace-format
 msgid ""
 "Title: {title}\n"
@@ -327,218 +400,219 @@ msgid ""
 "Password: hidden"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:351 src/keys_ng/gui/main.py:1135
-#: src/keys_ng/gui/main.py:1252 src/keys_ng/gui/main.py:1368
-#: src/keys_ng/gui/reference_widget.py:44 src/keys_ng/tui/main.py:1132
-#: src/keys_ng/tui/main.py:1226
+#: src/keys_ng/gui/main.py:371 src/keys_ng/gui/main.py:1166
+#: src/keys_ng/gui/main.py:1290 src/keys_ng/gui/main.py:1452
+#: src/keys_ng/gui/reference_widget.py:44 src/keys_ng/tui/main.py:1180
+#: src/keys_ng/tui/main.py:1274
 msgid "Root"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:361 src/keys_ng/gui/main.py:1466
-#: src/keys_ng/gui/main.py:1478 src/keys_ng/tui/main.py:1467
-#: src/keys_ng/tui/main.py:1476
+#: src/keys_ng/gui/main.py:381 src/keys_ng/gui/main.py:1400
+#: src/keys_ng/gui/main.py:1554 src/keys_ng/gui/main.py:1566
+#: src/keys_ng/tui/main.py:1528 src/keys_ng/tui/main.py:1537
 msgid "Reference error"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:361 src/keys_ng/gui/reference_widget.py:51
+#: src/keys_ng/gui/main.py:381 src/keys_ng/gui/reference_widget.py:51
 msgid "Source entry cannot be read or verified."
 msgstr ""
 
-#: src/keys_ng/gui/main.py:365 src/keys_ng/tui/main.py:584
+#: src/keys_ng/gui/main.py:385 src/keys_ng/gui/main.py:1408
+#: src/keys_ng/tui/main.py:610
 msgid "Hide"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:398
+#: src/keys_ng/gui/main.py:418
 msgid "Import TOTP QR"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:398
+#: src/keys_ng/gui/main.py:418
 msgid "Images (*.png *.jpg *.jpeg *.bmp *.webp)"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:413
+#: src/keys_ng/gui/main.py:433
 msgid "Clipboard does not contain an image."
 msgstr ""
 
-#: src/keys_ng/gui/main.py:445
+#: src/keys_ng/gui/main.py:465
 msgid "Keys NG Help"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:450 src/keys_ng/gui/main.py:2024
-#: src/keys_ng/tui/main.py:1074 src/keys_ng/tui/main.py:1417
+#: src/keys_ng/gui/main.py:470 src/keys_ng/gui/main.py:2128
+#: src/keys_ng/tui/main.py:1097 src/keys_ng/tui/main.py:1478
 msgid "Help"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:451 src/keys_ng/gui/main.py:2025
-#: src/keys_ng/tui/main.py:1417
+#: src/keys_ng/gui/main.py:471 src/keys_ng/gui/main.py:2129
+#: src/keys_ng/tui/main.py:1478
 msgid "Security"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:452 src/keys_ng/gui/main.py:2026
-#: src/keys_ng/tui/main.py:1417
+#: src/keys_ng/gui/main.py:472 src/keys_ng/gui/main.py:2130
+#: src/keys_ng/tui/main.py:1478
 msgid "License"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:464
+#: src/keys_ng/gui/main.py:484
 #, python-brace-format
 msgid "**Installed version:** {version}"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:466 src/keys_ng/tui/main.py:441
+#: src/keys_ng/gui/main.py:486 src/keys_ng/tui/main.py:467
 msgid "Unable to load help document."
 msgstr ""
 
-#: src/keys_ng/gui/main.py:482 src/keys_ng/tui/main.py:269
+#: src/keys_ng/gui/main.py:502 src/keys_ng/tui/main.py:291
 msgid "Import KeePassXC database / XML"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:485 src/keys_ng/gui/main.py:491
-#: src/keys_ng/gui/main.py:747 src/keys_ng/gui/main.py:1656
+#: src/keys_ng/gui/main.py:505 src/keys_ng/gui/main.py:511
+#: src/keys_ng/gui/main.py:764 src/keys_ng/gui/main.py:1744
 msgid "Browse…"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:496
+#: src/keys_ng/gui/main.py:516
 msgid ""
 "Used only for KDBX import; kept in memory only and sent to keepassxc-cli "
 "over stdin."
 msgstr ""
 
-#: src/keys_ng/gui/main.py:497 src/keys_ng/tui/main.py:273
+#: src/keys_ng/gui/main.py:517 src/keys_ng/tui/main.py:295
 msgid "KDBX has no password component"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:500
+#: src/keys_ng/gui/main.py:520
 msgid "Use Preview to validate the source without writing to the vault."
 msgstr ""
 
-#: src/keys_ng/gui/main.py:503
+#: src/keys_ng/gui/main.py:523
 msgid "KeePassXC KDBX or XML"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:504 src/keys_ng/tui/main.py:271
+#: src/keys_ng/gui/main.py:524 src/keys_ng/tui/main.py:293
 msgid "Key file (optional)"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:505
+#: src/keys_ng/gui/main.py:525
 msgid "Database password (optional)"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:507
+#: src/keys_ng/gui/main.py:527
 msgid "YubiKey (optional)"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:509 src/keys_ng/tui/main.py:277
+#: src/keys_ng/gui/main.py:529 src/keys_ng/tui/main.py:299
 msgid "Preview / dry run"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:510 src/keys_ng/tui/main.py:278
-#: src/keys_ng/tui/main.py:923
+#: src/keys_ng/gui/main.py:530 src/keys_ng/tui/main.py:300
+#: src/keys_ng/tui/main.py:949
 msgid "Import"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:511 src/keys_ng/gui/main.py:564
-#: src/keys_ng/gui/main.py:628 src/keys_ng/tui/main.py:266
-#: src/keys_ng/tui/main.py:279 src/keys_ng/tui/main.py:445
-#: src/keys_ng/tui/main.py:823 src/keys_ng/tui/main.py:834
-#: src/keys_ng/tui/main.py:914 src/keys_ng/tui/main.py:928
+#: src/keys_ng/gui/main.py:531 src/keys_ng/gui/main.py:584
+#: src/keys_ng/gui/main.py:649 src/keys_ng/tui/main.py:288
+#: src/keys_ng/tui/main.py:301 src/keys_ng/tui/main.py:471
+#: src/keys_ng/tui/main.py:849 src/keys_ng/tui/main.py:860
+#: src/keys_ng/tui/main.py:940 src/keys_ng/tui/main.py:954
 msgid "Close"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:514
+#: src/keys_ng/gui/main.py:534
 msgid ""
 "KDBX import uses keepassxc-cli and never writes an intermediate plaintext"
 " XML file."
 msgstr ""
 
-#: src/keys_ng/gui/main.py:518 src/keys_ng/gui/main.py:545
-#: src/keys_ng/tui/main.py:1068
+#: src/keys_ng/gui/main.py:538 src/keys_ng/gui/main.py:565
+#: src/keys_ng/tui/main.py:1091
 msgid "Import KeePassXC"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:518
+#: src/keys_ng/gui/main.py:538
 msgid "KeePassXC database or XML (*.kdbx *.xml);;All files (*)"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:522
+#: src/keys_ng/gui/main.py:542
 msgid "KeePassXC key file"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:522
+#: src/keys_ng/gui/main.py:542
 msgid "All files (*)"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:527
+#: src/keys_ng/gui/main.py:547
 msgid "Choose a KeePassXC KDBX or XML file."
 msgstr ""
 
-#: src/keys_ng/gui/main.py:542
+#: src/keys_ng/gui/main.py:562
 msgid "Import preview failed"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:545
+#: src/keys_ng/gui/main.py:565
 msgid ""
 "Import the validated entries into this vault? Existing UUID collisions "
 "will be remapped safely."
 msgstr ""
 
-#: src/keys_ng/gui/main.py:550
+#: src/keys_ng/gui/main.py:570
 msgid "Import complete"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:550
+#: src/keys_ng/gui/main.py:570
 msgid "KeePassXC import completed successfully."
 msgstr ""
 
-#: src/keys_ng/gui/main.py:553 src/keys_ng/gui/main.py:691
+#: src/keys_ng/gui/main.py:573 src/keys_ng/gui/main.py:708
 msgid "Import failed"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:559
+#: src/keys_ng/gui/main.py:579
 msgid "Trusted inbox signers"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:562 src/keys_ng/tui/main.py:832
+#: src/keys_ng/gui/main.py:582 src/keys_ng/tui/main.py:858
 msgid "Add…"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:563 src/keys_ng/tui/main.py:833
-#: src/keys_ng/tui/main.py:884
+#: src/keys_ng/gui/main.py:583 src/keys_ng/tui/main.py:859
+#: src/keys_ng/tui/main.py:910
 msgid "Remove"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:571
+#: src/keys_ng/gui/main.py:591
 msgid ""
 "Keys listed here may submit correctly signed records to this vault. GnuPG"
 " ownertrust is separate from this vault authorization."
 msgstr ""
 
-#: src/keys_ng/gui/main.py:579
+#: src/keys_ng/gui/main.py:599
 msgid "vault signer"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:579
+#: src/keys_ng/gui/main.py:599
 msgid "trusted inbox signer"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:587 src/keys_ng/tui/main.py:1076
+#: src/keys_ng/gui/main.py:607 src/keys_ng/tui/main.py:1099
 msgid "Trusted signers"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:587
+#: src/keys_ng/gui/main.py:607
 msgid "No additional eligible signing keys are available in the GnuPG keyring."
 msgstr ""
 
-#: src/keys_ng/gui/main.py:590 src/keys_ng/gui/main.py:594
-#: src/keys_ng/gui/main.py:707 src/keys_ng/gui/main.py:709
-#: src/keys_ng/tui/main.py:880 src/keys_ng/tui/main.py:925
+#: src/keys_ng/gui/main.py:610 src/keys_ng/gui/main.py:614
+#: src/keys_ng/gui/main.py:724 src/keys_ng/gui/main.py:726
+#: src/keys_ng/tui/main.py:906 src/keys_ng/tui/main.py:951
 msgid "Authorize signer"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:590
+#: src/keys_ng/gui/main.py:610
 msgid "OpenPGP key — verify the full fingerprint before authorizing:"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:594
+#: src/keys_ng/gui/main.py:614
 #, python-brace-format
 msgid ""
 "Authorize this signer for future Inbox imports?\n"
@@ -546,11 +620,11 @@ msgid ""
 "{label}"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:605
+#: src/keys_ng/gui/main.py:625
 msgid "Remove signer"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:605
+#: src/keys_ng/gui/main.py:625
 #, python-brace-format
 msgid ""
 "Remove this signer from the vault authorization list?\n"
@@ -558,97 +632,88 @@ msgid ""
 "{fingerprint}"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:618 src/keys_ng/gui/main.py:700
-#: src/keys_ng/gui/main.py:2180 src/keys_ng/tui/main.py:1081
+#: src/keys_ng/gui/main.py:638 src/keys_ng/gui/main.py:717
+#: src/keys_ng/gui/main.py:2313 src/keys_ng/tui/main.py:1104
 msgid "Inbox"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:623 src/keys_ng/tui/main.py:927
+#: src/keys_ng/gui/main.py:644 src/keys_ng/tui/main.py:953
 msgid "Refresh"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:624
+#: src/keys_ng/gui/main.py:645
 msgid "Import selected"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:625 src/keys_ng/tui/main.py:924
+#: src/keys_ng/gui/main.py:646 src/keys_ng/tui/main.py:950
 msgid "Import all trusted"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:626
+#: src/keys_ng/gui/main.py:647
 msgid "Authorize signer…"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:627 src/keys_ng/gui/main.py:720
+#: src/keys_ng/gui/main.py:648 src/keys_ng/gui/main.py:737
 msgid "Delete from Inbox"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:640
+#: src/keys_ng/gui/main.py:661
 msgid ""
 "Inbox items are decrypted only for inspection. Import re-encrypts and "
 "signs them using this vault's policy."
 msgstr ""
 
-#: src/keys_ng/gui/main.py:648 src/keys_ng/tui/main.py:932
+#: src/keys_ng/gui/main.py:669 src/keys_ng/tui/main.py:958
 msgid "VALID / TRUSTED"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:649
+#: src/keys_ng/gui/main.py:670
 msgid "VALID SIGNATURE / SIGNER NOT AUTHORIZED"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:650 src/keys_ng/tui/main.py:932
+#: src/keys_ng/gui/main.py:671 src/keys_ng/tui/main.py:958
 msgid "UNSIGNED"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:651 src/keys_ng/tui/main.py:932
+#: src/keys_ng/gui/main.py:672 src/keys_ng/tui/main.py:958
 msgid "INVALID SIGNATURE"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:652 src/keys_ng/tui/main.py:932
+#: src/keys_ng/gui/main.py:673 src/keys_ng/tui/main.py:958
 msgid "CANNOT DECRYPT"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:653 src/keys_ng/tui/main.py:932
+#: src/keys_ng/gui/main.py:674 src/keys_ng/tui/main.py:958
 msgid "MALFORMED ENTRY"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:666 src/keys_ng/tui/main.py:944
+#: src/keys_ng/gui/main.py:687 src/keys_ng/tui/main.py:970
 msgid "Inbox is empty."
 msgstr ""
 
-#: src/keys_ng/gui/main.py:673 src/keys_ng/tui/main.py:949
-msgid "none"
-msgstr ""
-
-#: src/keys_ng/gui/main.py:676
-#, python-brace-format
-msgid ""
-"Title: {title}\n"
-"Username: {username}\n"
-"Status: {status}\n"
-"Signer: {signer}"
-msgstr ""
-
-#: src/keys_ng/gui/main.py:684
+#: src/keys_ng/gui/main.py:701
 msgid "Unsigned Inbox item"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:684
+#: src/keys_ng/gui/main.py:701
 msgid ""
 "This item is not signed. Its sender cannot be authenticated. Import it "
-"anyway?"
+"anyway?\n"
+"\n"
+"Commands, advanced SSH options, X11 forwarding, non-web URLs and "
+"references to other entries will be disabled and kept only as text in "
+"Notes."
 msgstr ""
 
-#: src/keys_ng/gui/main.py:700
+#: src/keys_ng/gui/main.py:717
 msgid "Some trusted items could not be imported."
 msgstr ""
 
-#: src/keys_ng/gui/main.py:707 src/keys_ng/tui/main.py:977
+#: src/keys_ng/gui/main.py:724 src/keys_ng/tui/main.py:1000
 msgid "The selected item does not have a valid untrusted signer."
 msgstr ""
 
-#: src/keys_ng/gui/main.py:709
+#: src/keys_ng/gui/main.py:726
 #, python-brace-format
 msgid ""
 "The signature is valid but this signer is not authorized by the vault. "
@@ -657,809 +722,865 @@ msgid ""
 "{fingerprint}"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:720
+#: src/keys_ng/gui/main.py:737
 msgid "Delete this Inbox file without importing it? This cannot be undone."
 msgstr ""
 
-#: src/keys_ng/gui/main.py:731 src/keys_ng/tui/main.py:725
+#: src/keys_ng/gui/main.py:748 src/keys_ng/tui/main.py:751
 msgid "Export standalone encrypted entry"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:734
+#: src/keys_ng/gui/main.py:751
 msgid "Import public key file…"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:741 src/keys_ng/tui/main.py:736
+#: src/keys_ng/gui/main.py:758 src/keys_ng/tui/main.py:762
 msgid "Sign with my secret key"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:755
+#: src/keys_ng/gui/main.py:772
 msgid ""
 "The entry will be copied with a new UUID, without its vault folder. "
 "Username/password references are resolved. Imported public keys are added"
 " to the current GnuPG keyring."
 msgstr ""
 
-#: src/keys_ng/gui/main.py:761 src/keys_ng/tui/main.py:731
+#: src/keys_ng/gui/main.py:778 src/keys_ng/tui/main.py:757
 msgid "Recipient public key"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:763 src/keys_ng/gui/main.py:1676
-#: src/keys_ng/tui/main.py:737
+#: src/keys_ng/gui/main.py:780 src/keys_ng/gui/main.py:1764
+#: src/keys_ng/tui/main.py:763
 msgid "Signing key"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:764 src/keys_ng/tui/main.py:739
+#: src/keys_ng/gui/main.py:781 src/keys_ng/tui/main.py:765
 msgid "Standalone .gpg path"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:781 src/keys_ng/tui/main.py:100
-#: src/keys_ng/tui/main.py:753
+#: src/keys_ng/gui/main.py:798 src/keys_ng/tui/main.py:105
+#: src/keys_ng/tui/main.py:779
 msgid "No usable encryption keys"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:787 src/keys_ng/tui/main.py:760
+#: src/keys_ng/gui/main.py:804 src/keys_ng/tui/main.py:786
 msgid "Do not sign"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:793 src/keys_ng/gui/main.py:799
+#: src/keys_ng/gui/main.py:810 src/keys_ng/gui/main.py:816
 msgid "Import public key"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:793
+#: src/keys_ng/gui/main.py:810
 msgid "OpenPGP public keys (*.asc *.gpg *.pgp);;All files (*)"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:800
+#: src/keys_ng/gui/main.py:817
 msgid "Import this public key into the current GnuPG keyring?"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:807
+#: src/keys_ng/gui/main.py:824
 msgid ""
 "Public key imported into the current GnuPG keyring. Verify the full "
 "fingerprint before exporting."
 msgstr ""
 
-#: src/keys_ng/gui/main.py:811
+#: src/keys_ng/gui/main.py:828
 msgid "Public-key import failed"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:815
+#: src/keys_ng/gui/main.py:832
 msgid "Save standalone encrypted entry"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:815
+#: src/keys_ng/gui/main.py:832
 msgid "Encrypted entries (*.gpg);;All files (*)"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:825 src/keys_ng/gui/main.py:828
-#: src/keys_ng/gui/main.py:831 src/keys_ng/tui/main.py:309
-#: src/keys_ng/tui/main.py:743 src/keys_ng/tui/main.py:1647
+#: src/keys_ng/gui/main.py:842 src/keys_ng/gui/main.py:845
+#: src/keys_ng/gui/main.py:848 src/keys_ng/tui/main.py:331
+#: src/keys_ng/tui/main.py:769 src/keys_ng/tui/main.py:1708
 msgid "Export"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:825 src/keys_ng/tui/main.py:790
+#: src/keys_ng/gui/main.py:842 src/keys_ng/tui/main.py:816
 msgid "Select a usable recipient public key."
 msgstr ""
 
-#: src/keys_ng/gui/main.py:828 src/keys_ng/tui/main.py:793
+#: src/keys_ng/gui/main.py:845 src/keys_ng/tui/main.py:819
 msgid "Choose a destination path."
 msgstr ""
 
-#: src/keys_ng/gui/main.py:831 src/keys_ng/tui/main.py:796
+#: src/keys_ng/gui/main.py:848 src/keys_ng/tui/main.py:822
 msgid "Select a secret signing key or disable signing."
 msgstr ""
 
-#: src/keys_ng/gui/main.py:835
+#: src/keys_ng/gui/main.py:852
 msgid "Confirm standalone export"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:836
+#: src/keys_ng/gui/main.py:853
 msgid ""
 "Create a standalone encrypted copy of the selected entry for the chosen "
 "recipient?"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:846
+#: src/keys_ng/gui/main.py:863
 msgid "Standalone export failed"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:859 src/keys_ng/tui/main.py:1097
+#: src/keys_ng/gui/main.py:881 src/keys_ng/tui/main.py:1120
 msgid "Search…"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:861
+#: src/keys_ng/gui/main.py:883
 msgid "Search entries and folders (Ctrl+F)"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:871
+#: src/keys_ng/gui/main.py:893
 msgid "Notes are selectable. Use the normal Copy command or Copy notes."
 msgstr ""
 
-#: src/keys_ng/gui/main.py:873 src/keys_ng/gui/main.py:2002
-#: src/keys_ng/tui/main.py:1058
+#: src/keys_ng/gui/main.py:895 src/keys_ng/gui/main.py:2105
+#: src/keys_ng/tui/main.py:1081
 msgid "Copy URL"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:874 src/keys_ng/gui/main.py:2003
-#: src/keys_ng/tui/main.py:1059
+#: src/keys_ng/gui/main.py:896 src/keys_ng/gui/main.py:2106
+#: src/keys_ng/tui/main.py:1082
 msgid "Copy UUID"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:875 src/keys_ng/gui/main.py:2004
-#: src/keys_ng/tui/main.py:1060
+#: src/keys_ng/gui/main.py:897 src/keys_ng/gui/main.py:2107
+#: src/keys_ng/tui/main.py:1083
 msgid "Copy username"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:876 src/keys_ng/gui/main.py:2005
-#: src/keys_ng/tui/main.py:1061
+#: src/keys_ng/gui/main.py:898 src/keys_ng/gui/main.py:2108
+#: src/keys_ng/tui/main.py:1084
 msgid "Copy password"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:877 src/keys_ng/gui/main.py:2006
-#: src/keys_ng/tui/main.py:1063
+#: src/keys_ng/gui/main.py:901
+msgid "Show the password here without opening the editor (Ctrl+Shift+H)"
+msgstr ""
+
+#: src/keys_ng/gui/main.py:906 src/keys_ng/gui/main.py:2110
+#: src/keys_ng/tui/main.py:1086
 msgid "Copy notes"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:878 src/keys_ng/gui/main.py:2007
-#: src/keys_ng/tui/main.py:1062
+#: src/keys_ng/gui/main.py:907 src/keys_ng/gui/main.py:2111
+#: src/keys_ng/tui/main.py:1085
 msgid "Copy TOTP"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:879 src/keys_ng/gui/main.py:1184
-#: src/keys_ng/gui/main.py:2009 src/keys_ng/tui/main.py:157
-#: src/keys_ng/tui/main.py:1064
+#: src/keys_ng/gui/main.py:908 src/keys_ng/gui/main.py:1217
+#: src/keys_ng/gui/main.py:2113 src/keys_ng/tui/main.py:162
+#: src/keys_ng/tui/main.py:1087
 msgid "Open"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:880
+#: src/keys_ng/gui/main.py:909
 msgid "Export standalone…"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:882 src/keys_ng/gui/main.py:1998
-#: src/keys_ng/tui/main.py:1055
+#: src/keys_ng/gui/main.py:911 src/keys_ng/gui/main.py:2101
+#: src/keys_ng/tui/main.py:1078
 msgid "Edit"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:883 src/keys_ng/gui/main.py:2000
-#: src/keys_ng/tui/main.py:926 src/keys_ng/tui/main.py:992
-#: src/keys_ng/tui/main.py:1057 src/keys_ng/tui/main.py:1609
+#: src/keys_ng/gui/main.py:912 src/keys_ng/gui/main.py:2103
+#: src/keys_ng/tui/main.py:952 src/keys_ng/tui/main.py:1015
+#: src/keys_ng/tui/main.py:1080 src/keys_ng/tui/main.py:1670
 msgid "Delete"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:884 src/keys_ng/gui/main.py:1607
-#: src/keys_ng/gui/main.py:2015 src/keys_ng/tui/main.py:1053
-#: src/keys_ng/tui/main.py:1561
+#: src/keys_ng/gui/main.py:913 src/keys_ng/gui/main.py:1695
+#: src/keys_ng/gui/main.py:2119 src/keys_ng/tui/main.py:1076
+#: src/keys_ng/tui/main.py:1622
 msgid "New folder"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:885 src/keys_ng/gui/main.py:1619
-#: src/keys_ng/gui/main.py:2016 src/keys_ng/tui/main.py:1528
+#: src/keys_ng/gui/main.py:914 src/keys_ng/gui/main.py:1707
+#: src/keys_ng/gui/main.py:2120 src/keys_ng/tui/main.py:1589
 msgid "Rename folder"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:886 src/keys_ng/gui/main.py:1630
-#: src/keys_ng/gui/main.py:2017
+#: src/keys_ng/gui/main.py:915 src/keys_ng/gui/main.py:1718
+#: src/keys_ng/gui/main.py:2121
 msgid "Delete folder"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:887 src/keys_ng/gui/main.py:1993
-#: src/keys_ng/tui/main.py:1077
+#: src/keys_ng/gui/main.py:916 src/keys_ng/gui/main.py:2096
+#: src/keys_ng/tui/main.py:1100
 msgid "Lock"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:888 src/keys_ng/gui/main.py:1994
-#: src/keys_ng/tui/main.py:1078
+#: src/keys_ng/gui/main.py:917 src/keys_ng/gui/main.py:2097
+#: src/keys_ng/tui/main.py:1101
 msgid "Hard lock"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:889 src/keys_ng/gui/main.py:1995
-#: src/keys_ng/tui/main.py:1079
+#: src/keys_ng/gui/main.py:918 src/keys_ng/gui/main.py:2098
+#: src/keys_ng/tui/main.py:1102
 msgid "Unlock"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:896
+#: src/keys_ng/gui/main.py:925
 msgid "Type"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:907
+#: src/keys_ng/gui/main.py:936
 msgid "In vault"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:907
+#: src/keys_ng/gui/main.py:936
 msgid "In folder"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:928
+#: src/keys_ng/gui/main.py:957
 msgid "Lock vault"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:929
+#: src/keys_ng/gui/main.py:958
 msgid "Global hard lock"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:933
+#: src/keys_ng/gui/main.py:962
 msgid "Folders"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:952
+#: src/keys_ng/gui/main.py:981
 msgid "Destination"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:953
+#: src/keys_ng/gui/main.py:982
 msgid "TOTP"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:966
+#: src/keys_ng/gui/main.py:997
 msgid "Advanced details"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1000
+#: src/keys_ng/gui/main.py:1031
 msgid "Compact rows"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1048
+#: src/keys_ng/gui/main.py:1080
 msgid "Copy URL (Ctrl+U)"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1049
+#: src/keys_ng/gui/main.py:1081
 msgid "Copy UUID (Ctrl+Shift+I)"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1050
+#: src/keys_ng/gui/main.py:1082
 msgid "Copy username (Ctrl+B)"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1051
+#: src/keys_ng/gui/main.py:1083
 msgid "Copy password (Ctrl+C)"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1052
+#: src/keys_ng/gui/main.py:1084
 msgid "Copy TOTP (Ctrl+T)"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1053
+#: src/keys_ng/gui/main.py:1085
 msgid "Open (Ctrl+O)"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1054
+#: src/keys_ng/gui/main.py:1086
 msgid "Create a shareable encrypted copy for another OpenPGP recipient."
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1109 src/keys_ng/gui/main.py:1594
+#: src/keys_ng/gui/main.py:1140 src/keys_ng/gui/main.py:1682
 msgid "Empty trash"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1116 src/keys_ng/gui/main.py:1999
-#: src/keys_ng/tui/main.py:1054
+#: src/keys_ng/gui/main.py:1147 src/keys_ng/gui/main.py:2102
+#: src/keys_ng/tui/main.py:1077
 msgid "Duplicate"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1127 src/keys_ng/gui/main.py:1136
+#: src/keys_ng/gui/main.py:1158 src/keys_ng/gui/main.py:1167
 msgid "Move to folder…"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1181
+#: src/keys_ng/gui/main.py:1213
 msgid "Unlocked"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1181
+#: src/keys_ng/gui/main.py:1213
 msgid "Locked"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1184
+#: src/keys_ng/gui/main.py:1217
 msgid "Connect SSH"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1184
+#: src/keys_ng/gui/main.py:1217
 msgid "Connect RDP"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1184
+#: src/keys_ng/gui/main.py:1217
 msgid "Open website"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1253
+#: src/keys_ng/gui/main.py:1291
 msgid "Generic"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1276
+#: src/keys_ng/gui/main.py:1314
 msgid "All entries"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1323
+#: src/keys_ng/gui/main.py:1361
 #, python-brace-format
 msgid "{count} entries"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1369 src/keys_ng/tui/main.py:1220
-#: src/keys_ng/tui/main.py:1237
+#: src/keys_ng/gui/main.py:1453 src/keys_ng/tui/main.py:1268
+#: src/keys_ng/tui/main.py:1285
 msgid "UUID"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1374
+#: src/keys_ng/gui/main.py:1458
 msgid "Protected reference"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1377 src/keys_ng/tui/main.py:1231
+#: src/keys_ng/gui/main.py:1461 src/keys_ng/tui/main.py:1279
 msgid "reference"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1381 src/keys_ng/tui/main.py:1233
+#: src/keys_ng/gui/main.py:1465 src/keys_ng/tui/main.py:1281
 msgid "Broken reference"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1421 src/keys_ng/gui/reference_widget.py:46
-#: src/keys_ng/tui/main.py:1669
+#: src/keys_ng/gui/main.py:1507 src/keys_ng/tui/main.py:1732
+#, python-brace-format
+msgid "Vault locked, but GnuPG kept the passphrase cached: {error}"
+msgstr ""
+
+#: src/keys_ng/gui/main.py:1509 src/keys_ng/gui/reference_widget.py:46
+#: src/keys_ng/tui/main.py:1150 src/keys_ng/tui/main.py:1730
 msgid "Vault locked."
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1430 src/keys_ng/tui/main.py:1686
+#: src/keys_ng/gui/main.py:1518 src/keys_ng/tui/main.py:1750
 msgid "Vault unlocked."
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1448
+#: src/keys_ng/gui/main.py:1536
 msgid "URL copied."
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1454
+#: src/keys_ng/gui/main.py:1542
 msgid "UUID copied."
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1464
+#: src/keys_ng/gui/main.py:1552
 msgid "Username copied."
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1476
+#: src/keys_ng/gui/main.py:1564
 #, python-brace-format
 msgid "Password copied. Clipboard clears in {seconds}s."
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1484
+#: src/keys_ng/gui/main.py:1572
 msgid "Notes copied."
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1491
+#: src/keys_ng/gui/main.py:1579
 #, python-brace-format
 msgid "TOTP copied. Clipboard clears in {seconds}s."
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1512
+#: src/keys_ng/gui/main.py:1600
 msgid "Export entry as KeePassXC XML"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1512 src/keys_ng/gui/main.py:2048
+#: src/keys_ng/gui/main.py:1600 src/keys_ng/gui/main.py:2152
 msgid "XML files (*.xml)"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1519 src/keys_ng/gui/main.py:2052
+#: src/keys_ng/gui/main.py:1607 src/keys_ng/gui/main.py:2156
 msgid "Plaintext export"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1520 src/keys_ng/gui/main.py:2052
+#: src/keys_ng/gui/main.py:1608 src/keys_ng/gui/main.py:2156
 msgid ""
 "The XML export contains plaintext credentials. Protect it and delete it "
 "securely after import."
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1522
+#: src/keys_ng/gui/main.py:1610
 msgid "Entry exported."
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1532
+#: src/keys_ng/gui/main.py:1620
 msgid "Standalone encrypted entry exported."
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1580 src/keys_ng/tui/main.py:1606
+#: src/keys_ng/gui/main.py:1668 src/keys_ng/tui/main.py:1667
 msgid "Delete the selected entry permanently?"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1580 src/keys_ng/tui/main.py:1608
+#: src/keys_ng/gui/main.py:1668 src/keys_ng/tui/main.py:1669
 msgid "Move the selected entry to Trash?"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1581
+#: src/keys_ng/gui/main.py:1669
 msgid "Delete entry"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1594
+#: src/keys_ng/gui/main.py:1682
 msgid "Permanently delete all entries in Trash?"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1607 src/keys_ng/gui/main.py:1619
+#: src/keys_ng/gui/main.py:1695 src/keys_ng/gui/main.py:1707
 msgid "Folder name:"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1630 src/keys_ng/tui/main.py:1606
+#: src/keys_ng/gui/main.py:1718 src/keys_ng/tui/main.py:1667
 msgid "Delete the selected empty folder?"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1646 src/keys_ng/tui/main.py:95
+#: src/keys_ng/gui/main.py:1734 src/keys_ng/tui/main.py:100
 msgid "Create a new vault"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1651
+#: src/keys_ng/gui/main.py:1739
 msgid "Vault location"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1652
+#: src/keys_ng/gui/main.py:1740
 msgid "Choose an empty directory for the encrypted vault."
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1664
+#: src/keys_ng/gui/main.py:1752
 msgid "OpenPGP keys"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1665
+#: src/keys_ng/gui/main.py:1753
 msgid ""
 "Select the recipient and signing keys. Full fingerprints are shown for "
 "verification."
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1673 src/keys_ng/tui/main.py:103
+#: src/keys_ng/gui/main.py:1761 src/keys_ng/tui/main.py:108
 msgid "Require valid signatures"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1675
+#: src/keys_ng/gui/main.py:1763
 msgid "Encryption recipient"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1681
+#: src/keys_ng/gui/main.py:1769
 msgid "Vault options"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1682
+#: src/keys_ng/gui/main.py:1770
 msgid "Choose how much searchable metadata the encrypted catalog contains."
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1685 src/keys_ng/tui/main.py:105
+#: src/keys_ng/gui/main.py:1773 src/keys_ng/tui/main.py:110
 msgid "Minimal"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1686 src/keys_ng/tui/main.py:105
+#: src/keys_ng/gui/main.py:1774 src/keys_ng/tui/main.py:110
 msgid "Standard"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1687 src/keys_ng/tui/main.py:105
+#: src/keys_ng/gui/main.py:1775 src/keys_ng/tui/main.py:110
 msgid "Full"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1689 src/keys_ng/gui/main.py:1715
-#: src/keys_ng/tui/main.py:104
+#: src/keys_ng/gui/main.py:1777 src/keys_ng/gui/main.py:1803
+#: src/keys_ng/tui/main.py:109
 msgid "Catalog privacy"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1693
+#: src/keys_ng/gui/main.py:1781
 msgid "Confirm creation"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1694
+#: src/keys_ng/gui/main.py:1782
 msgid ""
 "Keys NG will run an OpenPGP encrypt/decrypt self-test before writing the "
 "vault."
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1704
+#: src/keys_ng/gui/main.py:1792
 msgid "Select an empty vault directory"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1709 src/keys_ng/gui/main.py:1710
+#: src/keys_ng/gui/main.py:1797 src/keys_ng/gui/main.py:1798
 msgid "None"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1712
+#: src/keys_ng/gui/main.py:1800
 msgid "Location"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1713
+#: src/keys_ng/gui/main.py:1801
 msgid "Recipient fingerprint"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1714
+#: src/keys_ng/gui/main.py:1802
 msgid "Signer fingerprint"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1722 src/keys_ng/tui/main.py:123
+#: src/keys_ng/gui/main.py:1810 src/keys_ng/tui/main.py:128
 msgid "No usable OpenPGP encryption key is available."
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1724 src/keys_ng/tui/main.py:125
+#: src/keys_ng/gui/main.py:1812 src/keys_ng/tui/main.py:130
 msgid "No usable OpenPGP secret signing key is available."
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1740 src/keys_ng/tui/main.py:326
-#: src/keys_ng/tui/main.py:1073
+#: src/keys_ng/gui/main.py:1828 src/keys_ng/tui/main.py:348
+#: src/keys_ng/tui/main.py:1096
 msgid "Preferences"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1756 src/keys_ng/tui/main.py:330
+#: src/keys_ng/gui/main.py:1844 src/keys_ng/tui/main.py:352
 msgid "Automatic"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1760 src/keys_ng/tui/main.py:329
+#: src/keys_ng/gui/main.py:1848 src/keys_ng/tui/main.py:351
 msgid "Language"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1761
+#: src/keys_ng/gui/main.py:1849
 msgid "The interface language. 'Automatic' follows the operating-system locale."
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1764 src/keys_ng/tui/main.py:332
+#: src/keys_ng/gui/main.py:1852 src/keys_ng/tui/main.py:354
 msgid "Expanded"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1765 src/keys_ng/tui/main.py:332
+#: src/keys_ng/gui/main.py:1853 src/keys_ng/tui/main.py:354
 msgid "Compact"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1768
+#: src/keys_ng/gui/main.py:1856
 msgid "Initial tree view"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1769
+#: src/keys_ng/gui/main.py:1857
 msgid "Choose whether folders are expanded or collapsed when a vault is opened."
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1775
+#: src/keys_ng/gui/main.py:1863
 msgid "Automatic lock"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1776
+#: src/keys_ng/gui/main.py:1864
 msgid ""
 "Seconds of inactivity before locking a vault. Use 0 to disable automatic "
 "locking."
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1783 src/keys_ng/tui/main.py:335
+#: src/keys_ng/gui/main.py:1866 src/keys_ng/tui/main.py:357
+msgid "Ask for the key passphrase again after locking"
+msgstr ""
+
+#: src/keys_ng/gui/main.py:1869
+msgid ""
+"When enabled, locking a vault also makes gpg-agent forget the passphrase "
+"of that vault's keys, so nobody can unlock it without the passphrase. "
+"Other keys and programs are not affected."
+msgstr ""
+
+#: src/keys_ng/gui/main.py:1875
+msgid "Shown password hides after"
+msgstr ""
+
+#: src/keys_ng/gui/main.py:1876
+msgid ""
+"How long a password revealed with Show stays visible. Use 0 to keep it "
+"visible until you hide it or select another entry."
+msgstr ""
+
+#: src/keys_ng/gui/main.py:1883 src/keys_ng/tui/main.py:358
 msgid "Crypto backend"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1784
+#: src/keys_ng/gui/main.py:1884
 msgid ""
 "'auto' prefers GPGME when available and otherwise uses the gpg subprocess"
 " backend."
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1786 src/keys_ng/gui/main.py:1789
+#: src/keys_ng/gui/main.py:1886 src/keys_ng/gui/main.py:1889
 msgid "automatic discovery"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1787 src/keys_ng/tui/main.py:337
+#: src/keys_ng/gui/main.py:1887 src/keys_ng/tui/main.py:360
 msgid "GnuPG executable"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1790 src/keys_ng/tui/main.py:339
+#: src/keys_ng/gui/main.py:1890 src/keys_ng/tui/main.py:362
 msgid "gpgconf executable"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1791 src/keys_ng/tui/main.py:341
+#: src/keys_ng/gui/main.py:1891 src/keys_ng/tui/main.py:364
 msgid "Verify GnuPG"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1794 src/keys_ng/tui/main.py:328
+#: src/keys_ng/gui/main.py:1894 src/keys_ng/tui/main.py:350
 msgid "General"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1803 src/keys_ng/tui/main.py:344
+#: src/keys_ng/gui/main.py:1903 src/keys_ng/tui/main.py:367
 msgid "Password / username timeout"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1804
+#: src/keys_ng/gui/main.py:1904
 msgid ""
 "How long copied usernames, passwords, URLs and UUIDs remain in the "
 "clipboard."
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1809 src/keys_ng/tui/main.py:346
+#: src/keys_ng/gui/main.py:1909 src/keys_ng/tui/main.py:369
 msgid "TOTP timeout"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1810
+#: src/keys_ng/gui/main.py:1910
 msgid "How long a copied one-time password remains in the clipboard."
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1812 src/keys_ng/gui/main.py:1816
-#: src/keys_ng/tui/main.py:349 src/keys_ng/tui/main.py:351
+#: src/keys_ng/gui/main.py:1912 src/keys_ng/gui/main.py:1916
+#: src/keys_ng/tui/main.py:372 src/keys_ng/tui/main.py:374
 msgid "automatic"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1813 src/keys_ng/tui/main.py:348
+#: src/keys_ng/gui/main.py:1913 src/keys_ng/tui/main.py:371
 msgid "TUI notice background"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1814
+#: src/keys_ng/gui/main.py:1914
 msgid ""
 "Optional Textual color for the high-visibility clipboard banner. Leave "
 "empty for the theme's automatic success/warning/error colors."
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1817 src/keys_ng/tui/main.py:350
+#: src/keys_ng/gui/main.py:1917 src/keys_ng/tui/main.py:373
 msgid "TUI notice foreground"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1823
+#: src/keys_ng/gui/main.py:1923
 msgid "TUI notice duration"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1824 src/keys_ng/tui/main.py:343
+#: src/keys_ng/gui/main.py:1924 src/keys_ng/tui/main.py:366
 msgid "Clipboard"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1830 src/keys_ng/tui/main.py:356
+#: src/keys_ng/gui/main.py:1930 src/keys_ng/tui/main.py:379
 msgid "SSH terminal"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1831
+#: src/keys_ng/gui/main.py:1931
 msgid ""
 "Use 'auto' to prefer xdg-terminal/xdg-terminal-exec, or enter a terminal "
 "executable such as ptyxis."
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1835
+#: src/keys_ng/gui/main.py:1935
 msgid "Terminal options"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1836
+#: src/keys_ng/gui/main.py:1936
 msgid ""
 "One argv item per line. Example for Ptyxis: --tab on one line and -- on "
 "the next line."
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1837 src/keys_ng/tui/main.py:355
+#: src/keys_ng/gui/main.py:1937 src/keys_ng/tui/main.py:378
 msgid "SSH"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1848 src/keys_ng/tui/main.py:362
+#: src/keys_ng/gui/main.py:1948 src/keys_ng/tui/main.py:385
 msgid "Linux client"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1849
+#: src/keys_ng/gui/main.py:1949
 msgid "Linux options"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1850 src/keys_ng/tui/main.py:366
+#: src/keys_ng/gui/main.py:1950 src/keys_ng/tui/main.py:389
 msgid "Windows client"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1851
+#: src/keys_ng/gui/main.py:1951
 msgid "Windows options"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1852 src/keys_ng/tui/main.py:370
+#: src/keys_ng/gui/main.py:1952 src/keys_ng/tui/main.py:393
 msgid "macOS client"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1853
+#: src/keys_ng/gui/main.py:1953
 msgid "macOS options"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1854
+#: src/keys_ng/gui/main.py:1954
 msgid ""
 "RDP options are platform-specific argv items, one per line. Passwords are"
 " never added to the command line."
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1855 src/keys_ng/tui/main.py:361
+#: src/keys_ng/gui/main.py:1955 src/keys_ng/tui/main.py:384
 msgid "RDP"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1874 src/keys_ng/gui/main.py:1876
+#: src/keys_ng/gui/main.py:1974 src/keys_ng/gui/main.py:1976
 msgid "GnuPG verification"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1915
+#: src/keys_ng/gui/main.py:2017
 msgid "No vault is open."
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1918
+#: src/keys_ng/gui/main.py:2020
 msgid "Create new vault…"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1921 src/keys_ng/gui/main.py:1980
+#: src/keys_ng/gui/main.py:2023 src/keys_ng/gui/main.py:2083
 msgid "Open vault…"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1924 src/keys_ng/tui/main.py:154
+#: src/keys_ng/gui/main.py:2026 src/keys_ng/tui/main.py:159
 msgid "Recent vaults"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1978 src/keys_ng/tui/main.py:1099
-#: src/keys_ng/tui/main.py:1128
+#: src/keys_ng/gui/main.py:2081 src/keys_ng/tui/main.py:1122
+#: src/keys_ng/tui/main.py:1176
 msgid "Vault"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1979
+#: src/keys_ng/gui/main.py:2082
 msgid "New vault…"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1981
+#: src/keys_ng/gui/main.py:2084
 msgid "Recent"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1984 src/keys_ng/tui/main.py:1072
+#: src/keys_ng/gui/main.py:2087 src/keys_ng/tui/main.py:1095
 msgid "Close vault"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1986 src/keys_ng/tui/main.py:1051
+#: src/keys_ng/gui/main.py:2089 src/keys_ng/tui/main.py:1074
 msgid "Search"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1987
+#: src/keys_ng/gui/main.py:2090
 msgid "Inbox…"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1988
+#: src/keys_ng/gui/main.py:2091
 msgid "Trusted signers…"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1990
+#: src/keys_ng/gui/main.py:2093
 msgid "Import KeePassXC database / XML…"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1991
+#: src/keys_ng/gui/main.py:2094
 msgid "Export complete vault as KeePassXC XML…"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:1996
+#: src/keys_ng/gui/main.py:2099
 msgid "Entry"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:2011
+#: src/keys_ng/gui/main.py:2109
+msgid "Show/hide password"
+msgstr ""
+
+#: src/keys_ng/gui/main.py:2115
 msgid "Export as KeePassXC XML…"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:2012
+#: src/keys_ng/gui/main.py:2116
 msgid "Export standalone encrypted…"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:2019
+#: src/keys_ng/gui/main.py:2123
 msgid "Settings"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:2020
+#: src/keys_ng/gui/main.py:2124
 msgid "Preferences…"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:2042 src/keys_ng/tui/main.py:1294
+#: src/keys_ng/gui/main.py:2146 src/keys_ng/tui/main.py:1342
 msgid "KeePassXC import completed."
 msgstr ""
 
-#: src/keys_ng/gui/main.py:2048 src/keys_ng/tui/main.py:305
+#: src/keys_ng/gui/main.py:2152 src/keys_ng/tui/main.py:327
 msgid "Export complete vault as KeePassXC XML"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:2053
+#: src/keys_ng/gui/main.py:2157
 msgid "Vault exported."
 msgstr ""
 
-#: src/keys_ng/gui/main.py:2074
+#: src/keys_ng/gui/main.py:2178
 msgid ""
 "Preferences saved. Some changes apply to newly opened vaults or after "
 "restarting Keys NG."
 msgstr ""
 
-#: src/keys_ng/gui/main.py:2086
+#: src/keys_ng/gui/main.py:2191
 msgid "No recent vaults"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:2145
+#: src/keys_ng/gui/main.py:2250
 msgid "Vault created and opened."
 msgstr ""
 
-#: src/keys_ng/gui/main.py:2147
+#: src/keys_ng/gui/main.py:2252
 msgid "Unable to create vault"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:2150 src/keys_ng/tui/main.py:1069
+#: src/keys_ng/gui/main.py:2255 src/keys_ng/tui/main.py:1092
 msgid "Open vault"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:2181
+#: src/keys_ng/gui/main.py:2264
+msgid "Vault security policy changed"
+msgstr ""
+
+#: src/keys_ng/gui/main.py:2266
+msgid ""
+"The security policy of this vault (vault.json) was changed by another "
+"program, by an older Keys NG release or by a computer that could not "
+"prove the change."
+msgstr ""
+
+#: src/keys_ng/gui/main.py:2271
+msgid ""
+"Accept only if you or a trusted administrator made this change. An "
+"attacker with access to a synchronized folder could use it to read new "
+"passwords or to slip forged entries into the vault."
+msgstr ""
+
+#: src/keys_ng/gui/main.py:2276 src/keys_ng/tui/main.py:1405
+msgid "Accept change"
+msgstr ""
+
+#: src/keys_ng/gui/main.py:2314
 #, python-brace-format
 msgid "This vault contains {count} pending Inbox item(s). Review them now?"
 msgstr ""
 
-#: src/keys_ng/gui/main.py:2217
+#: src/keys_ng/gui/main.py:2352
 msgid "All vaults hard locked."
 msgstr ""
 
@@ -1512,532 +1633,661 @@ msgstr ""
 msgid "Host is required for SSH/RDP entries."
 msgstr ""
 
-#: src/keys_ng/services/entry_editor.py:91
+#: src/keys_ng/services/entry_editor.py:88
+msgid "Host must not start with '-' or contain spaces."
+msgstr ""
+
+#: src/keys_ng/services/entry_editor.py:90
+msgid "Username must not start with '-'."
+msgstr ""
+
+#: src/keys_ng/services/entry_editor.py:95
 msgid "Port must be a number."
 msgstr ""
 
-#: src/keys_ng/tui/main.py:88 src/keys_ng/tui/main.py:109
-#: src/keys_ng/tui/main.py:206 src/keys_ng/tui/main.py:222
-#: src/keys_ng/tui/main.py:310 src/keys_ng/tui/main.py:316
-#: src/keys_ng/tui/main.py:378 src/keys_ng/tui/main.py:464
-#: src/keys_ng/tui/main.py:548 src/keys_ng/tui/main.py:619
-#: src/keys_ng/tui/main.py:632 src/keys_ng/tui/main.py:652
-#: src/keys_ng/tui/main.py:666 src/keys_ng/tui/main.py:686
-#: src/keys_ng/tui/main.py:699 src/keys_ng/tui/main.py:713
-#: src/keys_ng/tui/main.py:744 src/keys_ng/tui/main.py:901
-#: src/keys_ng/tui/main.py:1002 src/keys_ng/tui/main.py:1017
+#: src/keys_ng/services/policy_text.py:10
+msgid "Signature verification has been disabled"
+msgstr ""
+
+#: src/keys_ng/services/policy_text.py:11
+#, python-brace-format
+msgid "New trusted signer: {value}"
+msgstr ""
+
+#: src/keys_ng/services/policy_text.py:12
+#, python-brace-format
+msgid "New encryption recipient (will be able to read new entries): {value}"
+msgstr ""
+
+#: src/keys_ng/services/policy_text.py:13
+#, python-brace-format
+msgid "Vault signing key replaced by: {value}"
+msgstr ""
+
+#: src/keys_ng/services/policy_text.py:23
+msgid "Command action (runs a program)"
+msgstr ""
+
+#: src/keys_ng/services/policy_text.py:24
+msgid "Advanced SSH options (may run programs, e.g. ProxyCommand)"
+msgstr ""
+
+#: src/keys_ng/services/policy_text.py:25
+msgid "SSH X11 forwarding (gives the server access to your display)"
+msgstr ""
+
+#: src/keys_ng/services/policy_text.py:26
+msgid "Non-web URL (may start a local program)"
+msgstr ""
+
+#: src/keys_ng/services/policy_text.py:27
+msgid "Reference to another entry's username/password"
+msgstr ""
+
+#: src/keys_ng/services/policy_text.py:40
+#, python-brace-format
+msgid "Title: {value}"
+msgstr ""
+
+#: src/keys_ng/services/policy_text.py:41
+#, python-brace-format
+msgid "Status: {value}"
+msgstr ""
+
+#: src/keys_ng/services/policy_text.py:42
+#, python-brace-format
+msgid "Signer: {value}"
+msgstr ""
+
+#: src/keys_ng/services/policy_text.py:42
+msgid "none"
+msgstr ""
+
+#: src/keys_ng/services/policy_text.py:46
+#, python-brace-format
+msgid "Username: {value}"
+msgstr ""
+
+#: src/keys_ng/services/policy_text.py:47
+#, python-brace-format
+msgid "Password: {value}"
+msgstr ""
+
+#: src/keys_ng/services/policy_text.py:47
+msgid "present"
+msgstr ""
+
+#: src/keys_ng/services/policy_text.py:55
+#, python-brace-format
+msgid "Action: {kind} {target}"
+msgstr ""
+
+#: src/keys_ng/services/policy_text.py:57
+#, python-brace-format
+msgid "  SSH options: {value}"
+msgstr ""
+
+#: src/keys_ng/services/policy_text.py:59
+#, python-brace-format
+msgid "  X11 forwarding: -{value}"
+msgstr ""
+
+#: src/keys_ng/services/policy_text.py:61
+msgid "TOTP: present"
+msgstr ""
+
+#: src/keys_ng/services/policy_text.py:63
+#, python-brace-format
+msgid "Notes: {count} characters"
+msgstr ""
+
+#: src/keys_ng/services/policy_text.py:68
+msgid ""
+"Because the sender is not authenticated, these parts will be disabled and"
+" kept only as text in Notes:"
+msgstr ""
+
+#: src/keys_ng/services/policy_text.py:70
+msgid "Content that can act on this computer:"
+msgstr ""
+
+#: src/keys_ng/tui/main.py:93 src/keys_ng/tui/main.py:114
+#: src/keys_ng/tui/main.py:228 src/keys_ng/tui/main.py:244
+#: src/keys_ng/tui/main.py:332 src/keys_ng/tui/main.py:338
+#: src/keys_ng/tui/main.py:401 src/keys_ng/tui/main.py:490
+#: src/keys_ng/tui/main.py:574 src/keys_ng/tui/main.py:645
+#: src/keys_ng/tui/main.py:658 src/keys_ng/tui/main.py:678
+#: src/keys_ng/tui/main.py:692 src/keys_ng/tui/main.py:712
+#: src/keys_ng/tui/main.py:725 src/keys_ng/tui/main.py:739
+#: src/keys_ng/tui/main.py:770 src/keys_ng/tui/main.py:927
+#: src/keys_ng/tui/main.py:1025 src/keys_ng/tui/main.py:1040
 msgid "Cancel"
 msgstr ""
 
-#: src/keys_ng/tui/main.py:96
+#: src/keys_ng/tui/main.py:101
 msgid ""
 "Keys NG will use your existing OpenPGP keys. It does not generate or "
 "manage key pairs."
 msgstr ""
 
-#: src/keys_ng/tui/main.py:97 src/keys_ng/tui/main.py:152
+#: src/keys_ng/tui/main.py:102 src/keys_ng/tui/main.py:157
 msgid "Vault directory"
 msgstr ""
 
-#: src/keys_ng/tui/main.py:99
+#: src/keys_ng/tui/main.py:104
 msgid "Encryption recipient — full fingerprint shown"
 msgstr ""
 
-#: src/keys_ng/tui/main.py:101
+#: src/keys_ng/tui/main.py:106
 msgid "Signing key — secret key required"
 msgstr ""
 
-#: src/keys_ng/tui/main.py:102
+#: src/keys_ng/tui/main.py:107
 msgid "No usable signing keys"
 msgstr ""
 
-#: src/keys_ng/tui/main.py:106
+#: src/keys_ng/tui/main.py:111
 msgid "A GnuPG encrypt/decrypt self-test runs before any vault files are written."
 msgstr ""
 
-#: src/keys_ng/tui/main.py:110
+#: src/keys_ng/tui/main.py:115
 msgid "Create vault"
 msgstr ""
 
-#: src/keys_ng/tui/main.py:151
+#: src/keys_ng/tui/main.py:156
 msgid "Keys NG — open or create a vault"
 msgstr ""
 
-#: src/keys_ng/tui/main.py:158
+#: src/keys_ng/tui/main.py:163
 msgid "Create new…"
 msgstr ""
 
-#: src/keys_ng/tui/main.py:159 src/keys_ng/tui/main.py:1050
+#: src/keys_ng/tui/main.py:164 src/keys_ng/tui/main.py:1073
 msgid "Quit"
 msgstr ""
 
-#: src/keys_ng/tui/main.py:219
+#: src/keys_ng/tui/main.py:197
+msgid ""
+"WARNING: the security policy of this vault (vault.json) was changed by "
+"another program, an older Keys NG release or an unverified computer:"
+msgstr ""
+
+#: src/keys_ng/tui/main.py:200 src/keys_ng/tui/main.py:1403
+msgid "Accept only if you or a trusted administrator made this change."
+msgstr ""
+
+#: src/keys_ng/tui/main.py:201
+msgid "Type YES to accept the change on this computer: "
+msgstr ""
+
+#: src/keys_ng/tui/main.py:241
 msgid "Generate"
 msgstr ""
 
-#: src/keys_ng/tui/main.py:220
+#: src/keys_ng/tui/main.py:242
 msgid "Copy generated password"
 msgstr ""
 
-#: src/keys_ng/tui/main.py:221
+#: src/keys_ng/tui/main.py:243
 msgid "Use password"
 msgstr ""
 
-#: src/keys_ng/tui/main.py:244
+#: src/keys_ng/tui/main.py:266
 msgid "Generated password copied to clipboard; it will be cleared automatically."
 msgstr ""
 
-#: src/keys_ng/tui/main.py:248
+#: src/keys_ng/tui/main.py:270
 msgid "Generated password copied to clipboard."
 msgstr ""
 
-#: src/keys_ng/tui/main.py:250 src/keys_ng/tui/main.py:1441
+#: src/keys_ng/tui/main.py:272 src/keys_ng/tui/main.py:1502
 msgid "Clipboard error"
 msgstr ""
 
-#: src/keys_ng/tui/main.py:270
+#: src/keys_ng/tui/main.py:292
 msgid "Source .kdbx or .xml"
 msgstr ""
 
-#: src/keys_ng/tui/main.py:272
+#: src/keys_ng/tui/main.py:294
 msgid "Database password (optional; memory only)"
 msgstr ""
 
-#: src/keys_ng/tui/main.py:274
+#: src/keys_ng/tui/main.py:296
 msgid "YubiKey slot[:serial] (optional)"
 msgstr ""
 
-#: src/keys_ng/tui/main.py:275
+#: src/keys_ng/tui/main.py:297
 msgid "Use Preview to validate without writing to the vault."
 msgstr ""
 
-#: src/keys_ng/tui/main.py:282
+#: src/keys_ng/tui/main.py:304
 msgid "Enter a KeePassXC KDBX or XML path."
 msgstr ""
 
-#: src/keys_ng/tui/main.py:306
+#: src/keys_ng/tui/main.py:328
 msgid "WARNING: the XML contains plaintext credentials."
 msgstr ""
 
-#: src/keys_ng/tui/main.py:331
+#: src/keys_ng/tui/main.py:353
 msgid "Tree startup view"
 msgstr ""
 
-#: src/keys_ng/tui/main.py:333
+#: src/keys_ng/tui/main.py:355
 msgid "Auto-lock seconds"
 msgstr ""
 
-#: src/keys_ng/tui/main.py:352
+#: src/keys_ng/tui/main.py:375
 msgid "TUI notice duration (seconds)"
 msgstr ""
 
-#: src/keys_ng/tui/main.py:358
+#: src/keys_ng/tui/main.py:381
 msgid "Terminal options (one argv item per line)"
 msgstr ""
 
-#: src/keys_ng/tui/main.py:364
+#: src/keys_ng/tui/main.py:387
 msgid "Linux options (one argv item per line)"
 msgstr ""
 
-#: src/keys_ng/tui/main.py:368
+#: src/keys_ng/tui/main.py:391
 msgid "Windows options (one argv item per line)"
 msgstr ""
 
-#: src/keys_ng/tui/main.py:372
+#: src/keys_ng/tui/main.py:395
 msgid "macOS options (one argv item per line)"
 msgstr ""
 
-#: src/keys_ng/tui/main.py:377 src/keys_ng/tui/main.py:465
-#: src/keys_ng/tui/main.py:547 src/keys_ng/tui/main.py:619
-#: src/keys_ng/tui/main.py:631
+#: src/keys_ng/tui/main.py:400 src/keys_ng/tui/main.py:491
+#: src/keys_ng/tui/main.py:573 src/keys_ng/tui/main.py:645
+#: src/keys_ng/tui/main.py:657
 msgid "Save"
 msgstr ""
 
-#: src/keys_ng/tui/main.py:391
+#: src/keys_ng/tui/main.py:414
 msgid "GnuPG verification completed."
 msgstr ""
 
-#: src/keys_ng/tui/main.py:531
+#: src/keys_ng/tui/main.py:557
 msgid "comma separated"
 msgstr ""
 
-#: src/keys_ng/tui/main.py:539
+#: src/keys_ng/tui/main.py:565
 msgid "TOTP QR image"
 msgstr ""
 
-#: src/keys_ng/tui/main.py:540
+#: src/keys_ng/tui/main.py:566
 msgid "image file path"
 msgstr ""
 
-#: src/keys_ng/tui/main.py:541
+#: src/keys_ng/tui/main.py:567
 msgid "Load QR"
 msgstr ""
 
-#: src/keys_ng/tui/main.py:544
+#: src/keys_ng/tui/main.py:570
 msgid "Fields not used by the selected entry type are ignored when saving."
 msgstr ""
 
-#: src/keys_ng/tui/main.py:589
+#: src/keys_ng/tui/main.py:615
 msgid "Enter a QR image file path."
 msgstr ""
 
-#: src/keys_ng/tui/main.py:595
+#: src/keys_ng/tui/main.py:621
 msgid "TOTP QR loaded."
 msgstr ""
 
-#: src/keys_ng/tui/main.py:652 src/keys_ng/tui/main.py:665
-#: src/keys_ng/tui/main.py:1056
+#: src/keys_ng/tui/main.py:678 src/keys_ng/tui/main.py:691
+#: src/keys_ng/tui/main.py:1079
 msgid "Move"
 msgstr ""
 
-#: src/keys_ng/tui/main.py:691
+#: src/keys_ng/tui/main.py:717
 msgid "Confirm"
 msgstr ""
 
-#: src/keys_ng/tui/main.py:727
+#: src/keys_ng/tui/main.py:753
 msgid ""
 "The entry is copied with a new UUID, without its vault folder; "
 "username/password references are resolved. Imported public keys are added"
 " to the current GnuPG keyring."
 msgstr ""
 
-#: src/keys_ng/tui/main.py:733
+#: src/keys_ng/tui/main.py:759
 msgid "Public-key file to import (optional)"
 msgstr ""
 
-#: src/keys_ng/tui/main.py:735
+#: src/keys_ng/tui/main.py:761
 msgid "Import public key file"
 msgstr ""
 
-#: src/keys_ng/tui/main.py:773
+#: src/keys_ng/tui/main.py:799
 msgid "Enter a public-key file path."
 msgstr ""
 
-#: src/keys_ng/tui/main.py:779
+#: src/keys_ng/tui/main.py:805
 msgid ""
 "Public key imported into the current GnuPG keyring; verify its full "
 "fingerprint."
 msgstr ""
 
-#: src/keys_ng/tui/main.py:827
+#: src/keys_ng/tui/main.py:853
 msgid "Trusted Inbox signers"
 msgstr ""
 
-#: src/keys_ng/tui/main.py:828
+#: src/keys_ng/tui/main.py:854
 msgid "GnuPG ownertrust is separate from this vault authorization."
 msgstr ""
 
-#: src/keys_ng/tui/main.py:847
+#: src/keys_ng/tui/main.py:873
 msgid "No trusted signers."
 msgstr ""
 
-#: src/keys_ng/tui/main.py:879
+#: src/keys_ng/tui/main.py:905
 msgid "No additional eligible signing keys are available."
 msgstr ""
 
-#: src/keys_ng/tui/main.py:884
+#: src/keys_ng/tui/main.py:910
 msgid "Remove the selected signer from this vault's authorization list?"
 msgstr ""
 
-#: src/keys_ng/tui/main.py:900
+#: src/keys_ng/tui/main.py:926
 msgid "Select"
 msgstr ""
 
-#: src/keys_ng/tui/main.py:919
+#: src/keys_ng/tui/main.py:945
 msgid "Inbox — inspect, authorize and import pending encrypted records"
 msgstr ""
 
-#: src/keys_ng/tui/main.py:932
+#: src/keys_ng/tui/main.py:958
 msgid "VALID SIGNATURE / NOT AUTHORIZED"
 msgstr ""
 
-#: src/keys_ng/tui/main.py:950
-msgid "Status"
-msgstr ""
-
-#: src/keys_ng/tui/main.py:950
-msgid "Signer"
-msgstr ""
-
-#: src/keys_ng/tui/main.py:982
+#: src/keys_ng/tui/main.py:1005
 msgid ""
 "This item is unsigned; its sender cannot be authenticated. Import it "
 "anyway?"
 msgstr ""
 
-#: src/keys_ng/tui/main.py:982
+#: src/keys_ng/tui/main.py:1005
 msgid "Import unsigned"
 msgstr ""
 
-#: src/keys_ng/tui/main.py:992
+#: src/keys_ng/tui/main.py:1015
 msgid "Delete this Inbox file without importing it?"
 msgstr ""
 
-#: src/keys_ng/tui/main.py:1007 src/keys_ng/tui/main.py:1125
-#: src/keys_ng/tui/main.py:1314 src/keys_ng/tui/main.py:1325
+#: src/keys_ng/tui/main.py:1030 src/keys_ng/tui/main.py:1173
+#: src/keys_ng/tui/main.py:1362 src/keys_ng/tui/main.py:1373
 msgid "locked"
 msgstr ""
 
-#: src/keys_ng/tui/main.py:1007 src/keys_ng/tui/main.py:1325
+#: src/keys_ng/tui/main.py:1030 src/keys_ng/tui/main.py:1373
 msgid "unlocked"
 msgstr ""
 
-#: src/keys_ng/tui/main.py:1011
+#: src/keys_ng/tui/main.py:1034
 msgid "Open vaults"
 msgstr ""
 
-#: src/keys_ng/tui/main.py:1012
+#: src/keys_ng/tui/main.py:1035
 msgid ""
 "Choose which open vault should become active. Each vault keeps its own "
 "lock state."
 msgstr ""
 
-#: src/keys_ng/tui/main.py:1015
+#: src/keys_ng/tui/main.py:1038
 msgid "Activate"
 msgstr ""
 
-#: src/keys_ng/tui/main.py:1016
+#: src/keys_ng/tui/main.py:1039
 msgid "Close selected"
 msgstr ""
 
-#: src/keys_ng/tui/main.py:1065
+#: src/keys_ng/tui/main.py:1088
 msgid "Export entry XML"
 msgstr ""
 
-#: src/keys_ng/tui/main.py:1066
+#: src/keys_ng/tui/main.py:1089
 msgid "Export standalone"
 msgstr ""
 
-#: src/keys_ng/tui/main.py:1067
+#: src/keys_ng/tui/main.py:1090
 msgid "Export vault XML"
 msgstr ""
 
-#: src/keys_ng/tui/main.py:1070
+#: src/keys_ng/tui/main.py:1093
 msgid "Recent vault"
 msgstr ""
 
-#: src/keys_ng/tui/main.py:1071
+#: src/keys_ng/tui/main.py:1094
 msgid "Switch vault"
 msgstr ""
 
-#: src/keys_ng/tui/main.py:1075
+#: src/keys_ng/tui/main.py:1098
 msgid "Commands"
 msgstr ""
 
-#: src/keys_ng/tui/main.py:1080
+#: src/keys_ng/tui/main.py:1103
 msgid "Reload"
 msgstr ""
 
-#: src/keys_ng/tui/main.py:1101 src/keys_ng/tui/main.py:1181
+#: src/keys_ng/tui/main.py:1124 src/keys_ng/tui/main.py:1229
 msgid "Select an entry or folder."
 msgstr ""
 
-#: src/keys_ng/tui/main.py:1114 src/keys_ng/tui/main.py:1289
+#: src/keys_ng/tui/main.py:1151
+#, python-brace-format
+msgid ""
+"Vault locked automatically after {seconds} s of inactivity. Press Ctrl+P "
+"to unlock."
+msgstr ""
+
+#: src/keys_ng/tui/main.py:1162 src/keys_ng/tui/main.py:1337
 #, python-brace-format
 msgid "Inbox: {count} pending item(s). Press I to review."
 msgstr ""
 
-#: src/keys_ng/tui/main.py:1211 src/keys_ng/tui/main.py:1316
+#: src/keys_ng/tui/main.py:1259 src/keys_ng/tui/main.py:1364
 msgid "Vault locked. Press Ctrl+P to unlock before opening entries."
 msgstr ""
 
-#: src/keys_ng/tui/main.py:1212
+#: src/keys_ng/tui/main.py:1260
 msgid "Vault is locked."
 msgstr ""
 
-#: src/keys_ng/tui/main.py:1234
-msgid "yes"
-msgstr ""
-
-#: src/keys_ng/tui/main.py:1234
+#: src/keys_ng/tui/main.py:1282
 msgid "no"
 msgstr ""
 
-#: src/keys_ng/tui/main.py:1239
+#: src/keys_ng/tui/main.py:1287
 msgid "Actions"
 msgstr ""
 
-#: src/keys_ng/tui/main.py:1243
+#: src/keys_ng/tui/main.py:1291
 msgid "Vault root"
 msgstr ""
 
-#: src/keys_ng/tui/main.py:1273
+#: src/keys_ng/tui/main.py:1321
 msgid ""
 "[N] New entry  [Ctrl+D] New folder  [Ctrl+J] Switch vault  [I] Inbox  "
 "[F3] Trusted signers  [?] Commands"
 msgstr ""
 
-#: src/keys_ng/tui/main.py:1275
+#: src/keys_ng/tui/main.py:1323
 msgid ""
 "[E] Edit  [M] Move  [Del] Delete  [S] Share encrypted  [Ctrl+B] Username"
 "  [Ctrl+C] Password  [Ctrl+T] TOTP  [Ctrl+O] Open"
 msgstr ""
 
-#: src/keys_ng/tui/main.py:1277
+#: src/keys_ng/tui/main.py:1325
 msgid "[E] Rename  [M] Move  [Del] Delete"
 msgstr ""
 
-#: src/keys_ng/tui/main.py:1279
+#: src/keys_ng/tui/main.py:1327
 msgid "[Ctrl+F] Search  [R] Reload"
 msgstr ""
 
-#: src/keys_ng/tui/main.py:1293
+#: src/keys_ng/tui/main.py:1341
 msgid "Unlock the vault before importing."
 msgstr ""
 
-#: src/keys_ng/tui/main.py:1304 src/keys_ng/tui/main.py:1660
+#: src/keys_ng/tui/main.py:1352 src/keys_ng/tui/main.py:1721
 #, python-brace-format
 msgid "Exported plaintext XML to {path}. Delete it securely after use."
 msgstr ""
 
-#: src/keys_ng/tui/main.py:1326
+#: src/keys_ng/tui/main.py:1374
 #, python-brace-format
 msgid "Active vault: {path} ({state})"
 msgstr ""
 
-#: src/keys_ng/tui/main.py:1333
+#: src/keys_ng/tui/main.py:1381
 #, python-brace-format
 msgid "Switched to vault: {path}"
 msgstr ""
 
-#: src/keys_ng/tui/main.py:1338
+#: src/keys_ng/tui/main.py:1386
 msgid "Open vault directory"
 msgstr ""
 
-#: src/keys_ng/tui/main.py:1355
+#: src/keys_ng/tui/main.py:1403
+msgid ""
+"The security policy of this vault (vault.json) was changed by another "
+"program, an older Keys NG release or an unverified computer:"
+msgstr ""
+
+#: src/keys_ng/tui/main.py:1416
 #, python-brace-format
 msgid "Opened vault: {path}"
 msgstr ""
 
-#: src/keys_ng/tui/main.py:1362
+#: src/keys_ng/tui/main.py:1423
 msgid "No other recent vaults are available."
 msgstr ""
 
-#: src/keys_ng/tui/main.py:1364
+#: src/keys_ng/tui/main.py:1425
 msgid "Open recent vault"
 msgstr ""
 
-#: src/keys_ng/tui/main.py:1372
+#: src/keys_ng/tui/main.py:1433
 msgid "Only one vault is currently open."
 msgstr ""
 
-#: src/keys_ng/tui/main.py:1395 src/keys_ng/tui/main.py:1409
+#: src/keys_ng/tui/main.py:1456 src/keys_ng/tui/main.py:1470
 #, python-brace-format
 msgid "Closed vault; active vault is now {path}."
 msgstr ""
 
-#: src/keys_ng/tui/main.py:1397
+#: src/keys_ng/tui/main.py:1458
 #, python-brace-format
 msgid "Closed vault: {path}"
 msgstr ""
 
-#: src/keys_ng/tui/main.py:1414
+#: src/keys_ng/tui/main.py:1475
 msgid "Preferences saved. Restart may be required for some changes."
 msgstr ""
 
-#: src/keys_ng/tui/main.py:1417
+#: src/keys_ng/tui/main.py:1478
 msgid "TUI commands"
 msgstr ""
 
-#: src/keys_ng/tui/main.py:1417
+#: src/keys_ng/tui/main.py:1478
 msgid "User guide"
 msgstr ""
 
-#: src/keys_ng/tui/main.py:1428
+#: src/keys_ng/tui/main.py:1489
 msgid "Unlock the vault before reviewing the Inbox."
 msgstr ""
 
-#: src/keys_ng/tui/main.py:1444
+#: src/keys_ng/tui/main.py:1505
 msgid ""
 "Copied using the terminal clipboard; automatic clearing could not be "
 "verified."
 msgstr ""
 
-#: src/keys_ng/tui/main.py:1454
+#: src/keys_ng/tui/main.py:1515
 msgid "URL copied to clipboard."
 msgstr ""
 
-#: src/keys_ng/tui/main.py:1458
+#: src/keys_ng/tui/main.py:1519
 msgid "UUID copied to clipboard."
 msgstr ""
 
-#: src/keys_ng/tui/main.py:1465
+#: src/keys_ng/tui/main.py:1526
 msgid "Username copied to clipboard."
 msgstr ""
 
-#: src/keys_ng/tui/main.py:1480
+#: src/keys_ng/tui/main.py:1541
 msgid "Notes copied to clipboard."
 msgstr ""
 
-#: src/keys_ng/tui/main.py:1501 src/keys_ng/tui/main.py:1518
-#: src/keys_ng/tui/main.py:1545 src/keys_ng/tui/main.py:1559
+#: src/keys_ng/tui/main.py:1562 src/keys_ng/tui/main.py:1579
+#: src/keys_ng/tui/main.py:1606 src/keys_ng/tui/main.py:1620
 msgid "Unlock the vault before modifying it."
 msgstr ""
 
-#: src/keys_ng/tui/main.py:1512
+#: src/keys_ng/tui/main.py:1573
 msgid "Entry created."
 msgstr ""
 
-#: src/keys_ng/tui/main.py:1539
+#: src/keys_ng/tui/main.py:1600
 msgid "Entry updated."
 msgstr ""
 
-#: src/keys_ng/tui/main.py:1548
+#: src/keys_ng/tui/main.py:1609
 msgid "Select an entry to duplicate."
 msgstr ""
 
-#: src/keys_ng/tui/main.py:1553
+#: src/keys_ng/tui/main.py:1614
 msgid "Entry duplicated."
 msgstr ""
 
-#: src/keys_ng/tui/main.py:1568
+#: src/keys_ng/tui/main.py:1629
 msgid "Folder created."
 msgstr ""
 
-#: src/keys_ng/tui/main.py:1578
+#: src/keys_ng/tui/main.py:1639
 msgid "Folder renamed."
 msgstr ""
 
-#: src/keys_ng/tui/main.py:1587
+#: src/keys_ng/tui/main.py:1648
 msgid "Move to folder"
 msgstr ""
 
-#: src/keys_ng/tui/main.py:1595
+#: src/keys_ng/tui/main.py:1656
 msgid "Entry moved."
 msgstr ""
 
-#: src/keys_ng/tui/main.py:1598
+#: src/keys_ng/tui/main.py:1659
 msgid "Folder moved."
 msgstr ""
 
-#: src/keys_ng/tui/main.py:1617
+#: src/keys_ng/tui/main.py:1678
 msgid "Entry deleted."
 msgstr ""
 
-#: src/keys_ng/tui/main.py:1620
+#: src/keys_ng/tui/main.py:1681
 msgid "Folder deleted."
 msgstr ""
 
-#: src/keys_ng/tui/main.py:1638
+#: src/keys_ng/tui/main.py:1699
 #, python-brace-format
 msgid "Standalone encrypted entry exported to {path}."
 msgstr ""
 
-#: src/keys_ng/tui/main.py:1646
+#: src/keys_ng/tui/main.py:1707
 msgid ""
 "Export the selected entry as plaintext KeePassXC XML? The exported file "
 "contains decrypted credential data."
 msgstr ""
 
-#: src/keys_ng/tui/main.py:1670
+#: src/keys_ng/tui/main.py:1734
 msgid "Vault locked. Press Ctrl+P to unlock."
 msgstr ""
 
-#: src/keys_ng/tui/main.py:1678
+#: src/keys_ng/tui/main.py:1742
 msgid "All open vaults were hard locked."
 msgstr ""
 
-#: src/keys_ng/tui/main.py:1679
+#: src/keys_ng/tui/main.py:1743
 msgid ""
 "All vault caches and the GnuPG agent cache were cleared. Press Ctrl+P to "
 "unlock the active vault."
