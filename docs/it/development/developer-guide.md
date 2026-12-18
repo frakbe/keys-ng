@@ -75,7 +75,7 @@ packaging/                manifest Flatpak, script di build Windows/macOS
 
 - `PolicyPinStore` è un file JSON 0600 in `state_dir()`; `KEYS_NG_STATE_DIR` ne cambia la posizione.
 - `weakening_changes()` stabilisce cosa conta come indebolimento.
-- `read_policy_statement()` / `write_policy_statement()` gestiscono la dichiarazione firmata.
+- `read_policy_statement()` / `sign_current_policy()` gestiscono la dichiarazione firmata.
 - `save_vault_config()` è l'unico modo per scrivere `vault.json`: scrittura atomica, dichiarazione firmata, nuovo pin. Usa `Vault.save_config()`.
 
 ## 4. Backend crittografico
@@ -194,3 +194,5 @@ La documentazione esiste in inglese e in italiano con la stessa struttura (`docs
 **Nuova impostazione.** Aggiungila a `AppSettings` (campo, `load()`, `save()`), a `config.example.toml`, a entrambe le finestre delle preferenze, a `configuration.md` nelle due lingue e a un test di andata e ritorno.
 
 **Modifiche alla crittografia.** Mantieni la semantica di `CryptoBackend`: `decrypt()` solo per dati cifrati, firmatario indicato come impronta della chiave primaria, nessuna passphrase in Python. Esegui `test_gpg_backend_real.py` e `smoke_gpg.py`.
+
+Il push del tag di versione avvia il workflow di rilascio. In alternativa, un push su main che aggiorna il file di versione Python e ha come titolo esatto del commit `Release vX.Y.Z` pubblica quel commit dopo gli stessi test e crea il relativo tag.

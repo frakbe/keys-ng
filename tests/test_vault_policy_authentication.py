@@ -199,3 +199,30 @@ def test_lock_succeeds_when_agent_cache_cannot_be_cleared(vault_root):
     vault = Vault(vault_root, Broken())
     vault.lock()
     assert vault.locked and vault.last_lock_warning == "no agent"
+
+
+def test_reader_records_latest_revision_after_skipping_an_update(vault_root, tmp_path):
+    reader = PolicyPinStore(tmp_path / "reader" / "pins.json")
+    Vault(vault_root, SigningFake(), policy_store=reader)
+    writer = Vault(vault_root, SigningFake())
+    add_trusted_signer(writer, COLLEAGUE)
+    remove_trusted_signer(writer, COLLEAGUE)
+    Vault(vault_root, SigningFake(), policy_store=reader)
+    assert reader.get(vault_root).revision == writer.policy_store.get(vault_root).revision
+
+
+def test_policy_sign_failure_preserves_statement_config_and_pin(vault_root, monkeypatch):
+    from argparse import Namespace
+    from keys_ng.cli.main import _run_policy
+    from keys_ng.errors import CryptoError
+
+    def unavailable(*args):
+        raise CryptoError("Signing key unavailable")
+
+    backend = SigningFake()
+    monkeypatch.setattr(backend, "sign_message", unavailable)
+    files = [vault_root / "vault.json", vault_root / POLICY_SIGNATURE_FILE, PolicyPinStore().path]
+    before = [path.read_bytes() for path in files]
+    with pytest.raises(CryptoError, match="unavailable"):
+        _run_policy(Namespace(vault=vault_root, policy_command="sign"), backend)
+    assert [path.read_bytes() for path in files] == before

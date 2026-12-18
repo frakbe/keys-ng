@@ -37,7 +37,7 @@ def untrusted_content(entry: Entry) -> list[InboxRisk]:
       would hand them to a host chosen by the sender.
     """
     risks: list[InboxRisk] = []
-    for value in [*(entry.usernames[:1]), entry.password]:
+    for value in [*entry.usernames, entry.password]:
         if parse_entry_reference(value):
             risks.append(InboxRisk("reference", str(value)))
     for action in entry.actions:
@@ -62,8 +62,7 @@ def neutralize_untrusted_content(entry: Entry) -> list[InboxRisk]:
     risks = untrusted_content(entry)
     if not risks:
         return []
-    if entry.usernames and parse_entry_reference(entry.usernames[0]):
-        entry.usernames = entry.usernames[1:]
+    entry.usernames = [name for name in entry.usernames if not parse_entry_reference(name)]
     if parse_entry_reference(entry.password):
         entry.password = None
     kept = []
@@ -187,6 +186,8 @@ def import_inbox_item(vault: Vault, inspection: InboxInspection, *, delete_after
         # The sender cannot be authenticated: keep the data, never its
         # executable parts or links to other entries' credentials.
         neutralize_untrusted_content(inspection.entry)
+        if untrusted_content(inspection.entry):
+            raise ValueError("Unsigned Inbox item still contains active content")
     target = vault.path / "records" / f"{inspection.entry.id}.gpg"
     if target.exists():
         raise ValueError(f"entry id already exists: {inspection.entry.id}")

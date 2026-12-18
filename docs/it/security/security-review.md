@@ -85,7 +85,7 @@ Prima dell'importazione la GUI mostrava solo titolo, nome utente, stato e firmat
 
 **Correzione.**
 
-- Le copie Qt aggiungono `ExcludeClipboardContentFromMonitorProcessing`, `CanIncludeInClipboardHistory=0` e `CanUploadToCloudClipboard=0`. L'helper PowerShell costruisce un `DataObject` equivalente, con ripiego su `Set-Clipboard`.
+- Le copie Qt aggiungono `ExcludeClipboardContentFromMonitorProcessing`, `CanIncludeInClipboardHistory=0` e `CanUploadToCloudClipboard=0`. L'helper PowerShell costruisce un `DataObject` equivalente. In caso di errore l’helper può riprovare con i formati protetti di Qt.
 - Il blocco svuota gli appunti solo se contengono ancora un segreto di Keys NG.
 
 ### SR-030-07 (Basso) — filtro DOCTYPE aggirabile nell'importazione XML di KeePassXC
@@ -191,3 +191,9 @@ Possibili sviluppi:
 | Gestori degli appunti su Linux/macOS | Nessun indicatore standard per gli helper nativi | Timeout brevi; disattivare la cronologia |
 | Azioni eseguibili fidate | `ProxyCommand` e azioni comando sono funzionalità | Solo i firmatari attendibili possono scriverle; le voci non firmate vengono disinnescate |
 | Accesso all'host del Flatpak | Serve per GnuPG/SSH/RDP dell'host | Documentato; dove serve una vera sandbox preferire il pacchetto wheel |
+
+## 0.3.1
+
+Ogni computer registra la revisione verificata più alta della policy, anche dopo una restrizione dei permessi o una nuova firma sugli stessi dati. Se un computer ha visto la rimozione di un permesso, una revisione intermedia non può ripristinarlo automaticamente. Il comando di firma segnala chiavi mancanti ed errori di firma.
+
+L’importazione di depositi Inbox non firmati sposta nelle Note i riferimenti di tutti gli username. Il blocco della TUI nasconde i titoli delle voci e delle cartelle. Su Windows la copia richiede un metodo che escluda i segreti dalla cronologia e dalla sincronizzazione cloud.

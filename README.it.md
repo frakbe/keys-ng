@@ -10,7 +10,7 @@ Keys NG è un password manager OpenPGP pensato per chi usa già GnuPG. Ogni cred
 **Keys NG TUI**
 ![Keys NG TUI](images/keys-ng-tui.png)
 
-> **Stato — 0.3.0, alpha utilizzabile.** Non ancora verificata da revisori indipendenti. Tieni un backup provato e una via di recupero indipendente, e non usarla ancora come unico archivio delle tue password. Vedi [SECURITY.it.md](SECURITY.it.md).
+> **Stato — 0.3.1, alpha utilizzabile.** Non ancora verificata da revisori indipendenti. Tieni un backup provato e una via di recupero indipendente, e non usarla ancora come unico archivio delle tue password. Vedi [SECURITY.it.md](SECURITY.it.md).
 
 ## In breve
 

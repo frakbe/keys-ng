@@ -2,7 +2,7 @@
 
 *[Italiano](ROADMAP.it.md)* · What has shipped is in the [changelog](CHANGELOG.md).
 
-## Where Keys NG is (0.3.0)
+## Where Keys NG is (0.3.1)
 
 Usable alpha with the full feature set:
 

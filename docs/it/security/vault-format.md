@@ -56,6 +56,8 @@ All'apertura del vault il pin viene controllato così:
 2. **Nessun indebolimento:** il pin segue il file. Rimozioni e firme riattivate vengono adottate.
 3. **Indebolimento** (firme disattivate, destinatario aggiunto, firmatario attendibile aggiunto, firmatario sostituito da una chiave non attendibile): accettato solo con una dichiarazione verificata come descritto sopra, oppure con l'approvazione esplicita dell'utente (`keys-ng policy accept`, finestra GUI/TUI). Altrimenti viene sollevato `VaultPolicyChanged` e non si decifra nulla.
 
+Ogni computer registra la revisione verificata più alta della policy, anche dopo una restrizione dei permessi o una nuova firma sugli stessi dati. Se un computer ha visto la rimozione di un permesso, una revisione intermedia non può ripristinarlo automaticamente. Il comando di firma segnala chiavi mancanti ed errori di firma.
+
 ## Record
 
 JSON UTF-8 canonico (chiavi ordinate, separatori compatti), cifrato verso tutti i destinatari e di norma firmato:

@@ -2,7 +2,7 @@
 
 *[Italiano](SECURITY.it.md)*
 
-Keys NG 0.3.0 is a usable alpha. It has had internal reviews ([security-review.md](docs/en/security/security-review.md)) but **no independent audit yet**. Do not use it as your only password store.
+Keys NG 0.3.1 is a usable alpha. It has had internal reviews ([security-review.md](docs/en/security/security-review.md)) but **no independent audit yet**. Do not use it as your only password store.
 
 ## Reporting a vulnerability
 

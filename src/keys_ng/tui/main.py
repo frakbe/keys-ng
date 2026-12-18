@@ -1146,6 +1146,7 @@ def main() -> None:
             if not self.query_one("#search", Input).value.strip():
                 self._capture_expanded_folders()
             sessions.lock_all()
+            self.rebuild_tree()
             self._reset_selection()
             self.query_one("#entry-detail", Static).update(_("Vault locked."))
             self._status(_("Vault locked automatically after {seconds} s of inactivity. Press Ctrl+P to unlock.").format(seconds=timeout))
@@ -1166,10 +1167,11 @@ def main() -> None:
             tree = self.query_one("#tree", Tree)
             if self._last_tree_query == "" and query:
                 self._capture_expanded_folders()
-            if not query and self._last_tree_query == "":
+            if not vault.locked and not query and self._last_tree_query == "":
                 self._capture_expanded_folders()
             tree.clear()
             if vault.locked:
+                self._last_tree_query = None
                 tree.root.set_label(f"{vault.path.name or vault.path} [{_('locked')}]")
                 tree.root.expand()
                 return
@@ -1726,6 +1728,7 @@ def main() -> None:
             if not self.query_one("#search", Input).value.strip():
                 self._capture_expanded_folders()
             vault.lock(False)
+            self.rebuild_tree()
             self._reset_selection()
             self.query_one("#entry-detail", Static).update(_("Vault locked."))
             if vault.last_lock_warning:
@@ -1738,6 +1741,7 @@ def main() -> None:
                 self._capture_expanded_folders()
             sessions.lock_all()
             vault.crypto.hard_lock()
+            self.rebuild_tree()
             self._reset_selection()
             self.query_one("#entry-detail", Static).update(_("All open vaults were hard locked."))
             self._status(_("All vault caches and the GnuPG agent cache were cleared. Press Ctrl+P to unlock the active vault."))

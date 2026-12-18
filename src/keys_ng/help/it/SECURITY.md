@@ -1,6 +1,6 @@
 # Sicurezza
 
-Keys NG 0.3.0 è una alpha utilizzabile. Ha avuto revisioni interne (security-review.md) ma **nessun audit indipendente**. Non usarla come unico archivio delle tue password.
+Keys NG 0.3.1 è una alpha utilizzabile. Ha avuto revisioni interne (security-review.md) ma **nessun audit indipendente**. Non usarla come unico archivio delle tue password.
 
 ## Segnalare una vulnerabilità
 

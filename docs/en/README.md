@@ -1,6 +1,6 @@
 # Keys NG documentation
 
-*[Italiano](../it/README.md)* · Version 0.3.0
+*[Italiano](../it/README.md)* · Version 0.3.1
 
 ## For users
 

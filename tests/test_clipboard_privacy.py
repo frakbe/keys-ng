@@ -14,7 +14,7 @@ def test_powershell_copy_uses_privacy_formats_and_stdin(monkeypatch):
     assert data == b"s3cret" and all("s3cret" not in part for part in argv)
 
 
-def test_powershell_copy_falls_back_to_set_clipboard(monkeypatch):
+def test_powershell_copy_reports_failure_without_plain_copy(monkeypatch):
     calls = []
 
     def fake(argv, input_bytes=None, timeout=3.0):
@@ -24,8 +24,9 @@ def test_powershell_copy_falls_back_to_set_clipboard(monkeypatch):
         return b""
 
     monkeypatch.setattr(clipboard, "_run_clipboard_command", fake)
-    clipboard.set_native_clipboard("x", backend="powershell")
-    assert "Set-Clipboard" in calls[-1][-1]
+    with pytest.raises(clipboard.ClipboardUnavailable, match="no forms"):
+        clipboard.set_native_clipboard("x", backend="powershell")
+    assert len(calls) == 1
 
 
 def test_gui_lock_clears_only_clipboard_content_owned_by_keys_ng(monkeypatch):

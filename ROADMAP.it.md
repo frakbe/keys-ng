@@ -2,7 +2,7 @@
 
 *[English](ROADMAP.md)* · Ciò che è già stato rilasciato è nel [registro delle modifiche](CHANGELOG.it.md).
 
-## A che punto è Keys NG (0.3.0)
+## A che punto è Keys NG (0.3.1)
 
 Alpha utilizzabile con tutte le funzioni previste:
 

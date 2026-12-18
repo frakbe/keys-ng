@@ -59,6 +59,8 @@ def test_tui_auto_lock_locks_after_inactivity(tmp_path, monkeypatch):
         app._check_auto_lock()
         await pilot.pause()
         outcome["locked"] = all(v.locked for v in _vaults)
+        from textual.widgets import Tree
+        assert not app.query_one("#tree", Tree).root.children
 
     _vaults = []
     real_init = Vault.__init__

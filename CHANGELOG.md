@@ -4,6 +4,7 @@
 
 | Version | Date | Summary |
 | --- | --- | --- |
+| [0.3.1](docs/release-notes/0.3.1.md) | 2026-12-18 | Policy revision tracking and signing, unsigned Inbox references, TUI lock and Windows clipboard privacy |
 | [0.3.0](docs/release-notes/0.3.0.md) | 2026-12-09 | Security hardening: authenticated vault policy, disarmed unsigned Inbox items, URL/SSH launcher validation, real lock, Windows clipboard privacy, GnuPG status channel; GUI *Show password*; complete Italian UI; CI and single release workflow; reorganized documentation |
 | [0.2.3](docs/release-notes/0.2.3.md) | 2026-11-30 | Duplicate entries (`Ctrl+D` / `D`); three recent vaults in the menu; Flatpak metadata fix |
 | [0.2.2](docs/release-notes/0.2.2.md) | 2026-11-17 | Tags column and multi-tag selector; Trash folder with restore, permanent delete and *Empty trash* |

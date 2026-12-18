@@ -1,6 +1,6 @@
-# Keys NG 0.3.0 — Manuale completo per la revisione del codice
+# Keys NG 0.3.1 — Manuale completo per la revisione del codice
 
-Versione: `0.3.0`. Questo documento è generato dall'esatto albero sorgente Python distribuito con 0.3.0.
+Versione: `0.3.1`. Questo documento è generato dall'esatto albero sorgente Python distribuito con 0.3.1.
 
 ## Scopo e metodo di lettura
 
@@ -154,11 +154,11 @@ Parser e dispatcher della riga di comando per tutti i flussi CLI.
 #### `_run_policy`
 
 **Tipo:** funzione/metodo
-**Righe:** 562-593
+**Righe:** 562-594
 **Firma:** `def _run_policy(args, crypto) -> int`
 **Scopo:** Helper interno che implementa `_run_policy`.
 
-**Chiamate dirette osservate nel corpo:** `Vault`, `VaultConfig.load`, `VaultConfig.read_raw`, `_`, `_print_policy`, `answer.strip`, `input`, `print`, `read_policy_statement`, `vault.save_config`.
+**Chiamate dirette osservate nel corpo:** `Vault`, `VaultConfig.load`, `VaultConfig.read_raw`, `_`, `_print_policy`, `answer.strip`, `input`, `print`, `read_policy_statement`, `sign_current_policy`.
 
 **Forma del flusso di controllo:** 6 blocchi condizionali, 0 cicli, 1 blocchi try, 0 context manager, 6 return espliciti.
 
@@ -168,7 +168,7 @@ Parser e dispatcher della riga di comando per tutti i flussi CLI.
 #### `main`
 
 **Tipo:** funzione/metodo
-**Righe:** 596-607
+**Righe:** 597-608
 **Firma:** `def main() -> None`
 **Scopo:** Implementa l'operazione `main` in questo modulo.
 
@@ -4765,7 +4765,7 @@ Backend clipboard per segreti, verifica della proprietà e cancellazione tempori
 #### `copy_secret_qt`
 
 **Tipo:** funzione/metodo
-**Righe:** 38-71
+**Righe:** 39-72
 **Firma:** `def copy_secret_qt(secret: str, timeout_ms: int=15000) -> None`
 **Scopo:** Copy a secret using Qt and clear it only if Keys NG still owns the token.
 
@@ -4783,7 +4783,7 @@ Backend clipboard per segreti, verifica della proprietà e cancellazione tempori
 #### `copy_secret_qt.clear_if_owned`
 
 **Tipo:** funzione/metodo
-**Righe:** 65-69
+**Righe:** 66-70
 **Firma:** `def clear_if_owned() -> None`
 **Scopo:** Implementa l'operazione `clear_if_owned` in questo modulo.
 
@@ -4799,7 +4799,7 @@ Backend clipboard per segreti, verifica della proprietà e cancellazione tempori
 #### `clear_owned_qt_clipboard`
 
 **Tipo:** funzione/metodo
-**Righe:** 74-88
+**Righe:** 75-89
 **Firma:** `def clear_owned_qt_clipboard() -> bool`
 **Scopo:** Clear the Qt clipboard only if it still holds a secret copied by Keys NG.
 
@@ -4815,7 +4815,7 @@ Backend clipboard per segreti, verifica della proprietà e cancellazione tempori
 #### `_run_clipboard_command`
 
 **Tipo:** funzione/metodo
-**Righe:** 91-109
+**Righe:** 92-110
 **Firma:** `def _run_clipboard_command(argv: list[str], *, input_bytes: bytes | None=None, timeout: float=3.0) -> bytes`
 **Scopo:** Helper interno che implementa `_run_clipboard_command`.
 
@@ -4833,7 +4833,7 @@ Backend clipboard per segreti, verifica della proprietà e cancellazione tempori
 #### `available_native_clipboard_backend`
 
 **Tipo:** funzione/metodo
-**Righe:** 112-136
+**Righe:** 113-137
 **Firma:** `def available_native_clipboard_backend() -> str | None`
 **Scopo:** Return the best terminal-friendly clipboard backend for this platform.
 
@@ -4847,7 +4847,7 @@ Backend clipboard per segreti, verifica della proprietà e cancellazione tempori
 #### `set_native_clipboard`
 
 **Tipo:** funzione/metodo
-**Righe:** 139-168
+**Righe:** 140-162
 **Firma:** `def set_native_clipboard(secret: str, backend: str | None=None) -> str`
 **Scopo:** Write text to a platform clipboard without putting the secret in argv/env.
 
@@ -4855,7 +4855,7 @@ Backend clipboard per segreti, verifica della proprietà e cancellazione tempori
 
 **Eccezioni sollevate esplicitamente:** `ClipboardUnavailable`.
 
-**Forma del flusso di controllo:** 6 blocchi condizionali, 0 cicli, 1 blocchi try, 0 context manager, 1 return espliciti.
+**Forma del flusso di controllo:** 6 blocchi condizionali, 0 cicli, 0 blocchi try, 0 context manager, 1 return espliciti.
 
 **Categorie di effetti rilevanti per la sicurezza:** process, clipboard, parser/serialization.
 
@@ -4865,7 +4865,7 @@ Backend clipboard per segreti, verifica della proprietà e cancellazione tempori
 #### `read_native_clipboard`
 
 **Tipo:** funzione/metodo
-**Righe:** 171-186
+**Righe:** 165-180
 **Firma:** `def read_native_clipboard(backend: str) -> str`
 **Scopo:** Implementa l'operazione `read_native_clipboard` in questo modulo.
 
@@ -4883,7 +4883,7 @@ Backend clipboard per segreti, verifica della proprietà e cancellazione tempori
 #### `clear_native_clipboard`
 
 **Tipo:** funzione/metodo
-**Righe:** 189-211
+**Righe:** 183-205
 **Firma:** `def clear_native_clipboard(backend: str) -> None`
 **Scopo:** Implementa l'operazione `clear_native_clipboard` in questo modulo.
 
@@ -4901,7 +4901,7 @@ Backend clipboard per segreti, verifica della proprietà e cancellazione tempori
 #### `copy_secret_cli`
 
 **Tipo:** funzione/metodo
-**Righe:** 214-270
+**Righe:** 208-264
 **Firma:** `def copy_secret_cli(secret: str, timeout_seconds: int=15) -> None`
 **Scopo:** Start a detached helper that owns/copies and later clears the clipboard. The helper prefers native terminal clipboard implementations. Qt is used only as a fallback, so the TUI no longer requires the GUI optional dependency.
 
@@ -5714,13 +5714,17 @@ Lista di autorizzazione per-vault dei firmatari Inbox crittograficamente validi.
 #### `_save_config`
 
 **Tipo:** funzione/metodo
-**Righe:** 22-23
-**Firma:** `def _save_config(vault: Vault) -> None`
+**Righe:** 22-27
+**Firma:** `def _save_config(vault: Vault, trusted_signers: list[str]) -> None`
 **Scopo:** Helper interno che implementa `_save_config`.
 
-**Chiamate dirette osservate nel corpo:** `vault.save_config`.
+**Chiamate dirette osservate nel corpo:** `replace`, `save_vault_config`.
+
+**Attributi oggetto modificati:** `vault.config`.
 
 **Forma del flusso di controllo:** 0 blocchi condizionali, 0 cicli, 0 blocchi try, 0 context manager, 0 return espliciti.
+
+**Categorie di effetti rilevanti per la sicurezza:** filesystem.
 
 **Nota per il revisore:** Rivedere le chiamate dirette elencate insieme alle validazioni che le precedono e alla pulizia/gestione errori che le segue; i numeri di riga sopra sono normativi.
 
@@ -5728,7 +5732,7 @@ Lista di autorizzazione per-vault dei firmatari Inbox crittograficamente validi.
 #### `_key_by_fingerprint`
 
 **Tipo:** funzione/metodo
-**Righe:** 26-28
+**Righe:** 30-32
 **Firma:** `def _key_by_fingerprint(vault: Vault, fingerprint: str) -> KeyInfo | None`
 **Scopo:** Helper interno che implementa `_key_by_fingerprint`.
 
@@ -5742,7 +5746,7 @@ Lista di autorizzazione per-vault dei firmatari Inbox crittograficamente validi.
 #### `list_trusted_signers`
 
 **Tipo:** funzione/metodo
-**Righe:** 31-49
+**Righe:** 35-53
 **Firma:** `def list_trusted_signers(vault: Vault) -> list[TrustedSignerInfo]`
 **Scopo:** Restituisce una vista filtrata/elencata di `list_trusted_signers`.
 
@@ -5756,7 +5760,7 @@ Lista di autorizzazione per-vault dei firmatari Inbox crittograficamente validi.
 #### `eligible_signing_keys`
 
 **Tipo:** funzione/metodo
-**Righe:** 52-53
+**Righe:** 56-57
 **Firma:** `def eligible_signing_keys(vault: Vault) -> list[KeyInfo]`
 **Scopo:** Implementa l'operazione `eligible_signing_keys` in questo modulo.
 
@@ -5770,11 +5774,11 @@ Lista di autorizzazione per-vault dei firmatari Inbox crittograficamente validi.
 #### `add_trusted_signer`
 
 **Tipo:** funzione/metodo
-**Righe:** 56-71
+**Righe:** 60-74
 **Firma:** `def add_trusted_signer(vault: Vault, fingerprint: str) -> TrustedSignerInfo`
 **Scopo:** Implementa l'operazione `add_trusted_signer` in questo modulo.
 
-**Chiamate dirette osservate nel corpo:** `TrustedSignerInfo`, `VaultError`, `_key_by_fingerprint`, `_save_config`, `upper`, `value.upper`, `vault.config.trusted_signers.append`, `vault.crypto.resolve_fingerprint`.
+**Chiamate dirette osservate nel corpo:** `TrustedSignerInfo`, `VaultError`, `_key_by_fingerprint`, `_save_config`, `upper`, `value.upper`, `vault.crypto.resolve_fingerprint`.
 
 **Eccezioni sollevate esplicitamente:** `VaultError`.
 
@@ -5786,15 +5790,13 @@ Lista di autorizzazione per-vault dei firmatari Inbox crittograficamente validi.
 #### `remove_trusted_signer`
 
 **Tipo:** funzione/metodo
-**Righe:** 74-82
+**Righe:** 77-84
 **Firma:** `def remove_trusted_signer(vault: Vault, fingerprint: str) -> None`
 **Scopo:** Implementa l'operazione `remove_trusted_signer` in questo modulo.
 
 **Chiamate dirette osservate nel corpo:** `VaultError`, `_save_config`, `fingerprint.strip`, `len`, `upper`, `value.upper`.
 
 **Eccezioni sollevate esplicitamente:** `VaultError`.
-
-**Attributi oggetto modificati:** `vault.config.trusted_signers`.
 
 **Forma del flusso di controllo:** 2 blocchi condizionali, 0 cicli, 0 blocchi try, 0 context manager, 0 return espliciti.
 
@@ -6339,7 +6341,7 @@ Deposito con sola chiave pubblica e import controllato dell'inbox.
 #### `neutralize_untrusted_content`
 
 **Tipo:** funzione/metodo
-**Righe:** 60-88
+**Righe:** 60-87
 **Firma:** `def neutralize_untrusted_content(entry: Entry) -> list[InboxRisk]`
 **Scopo:** Disarm :func:`untrusted_content` in place, preserving it as text in Notes.
 
@@ -6347,7 +6349,7 @@ Deposito con sola chiave pubblica e import controllato dell'inbox.
 
 **Attributi oggetto modificati:** `action.ssh_options`, `action.ssh_x11_forwarding`, `action.username`, `entry.actions`, `entry.notes`, `entry.password`, `entry.usernames`.
 
-**Forma del flusso di controllo:** 8 blocchi condizionali, 1 cicli, 0 blocchi try, 0 context manager, 2 return espliciti.
+**Forma del flusso di controllo:** 7 blocchi condizionali, 1 cicli, 0 blocchi try, 0 context manager, 2 return espliciti.
 
 **Nota per il revisore:** Rivedere le chiamate dirette elencate insieme alle validazioni che le precedono e alla pulizia/gestione errori che le segue; i numeri di riga sopra sono normativi.
 
@@ -6355,7 +6357,7 @@ Deposito con sola chiave pubblica e import controllato dell'inbox.
 #### `InboxInspection`
 
 **Tipo:** classe
-**Righe:** 92-119
+**Righe:** 91-118
 **Campi dichiarati:** `path`, `entry`, `decryptable`, `signed`, `signature_valid`, `signer_fingerprint`, `signer_authorized`, `error`, `risks`
 **Metodi:** `importable`, `status`
 **Responsabilità:** Implementa l'operazione `InboxInspection` in questo modulo.
@@ -6364,7 +6366,7 @@ Deposito con sola chiave pubblica e import controllato dell'inbox.
 #### `InboxInspection.importable`
 
 **Tipo:** funzione/metodo
-**Righe:** 104-105
+**Righe:** 103-104
 **Firma:** `def importable(self) -> bool`
 **Scopo:** Implementa l'operazione `importable` in questo modulo.
 
@@ -6376,7 +6378,7 @@ Deposito con sola chiave pubblica e import controllato dell'inbox.
 #### `InboxInspection.status`
 
 **Tipo:** funzione/metodo
-**Righe:** 108-119
+**Righe:** 107-118
 **Firma:** `def status(self) -> str`
 **Scopo:** Implementa l'operazione `status` in questo modulo.
 
@@ -6388,7 +6390,7 @@ Deposito con sola chiave pubblica e import controllato dell'inbox.
 #### `write_encrypted_entry`
 
 **Tipo:** funzione/metodo
-**Righe:** 122-128
+**Righe:** 121-127
 **Firma:** `def write_encrypted_entry(output_path: str | Path, entry: Entry, crypto: CryptoBackend, recipients: list[str], signer: str | None=None) -> Path`
 **Scopo:** Encrypt one standalone entry to an arbitrary ciphertext path.
 
@@ -6404,7 +6406,7 @@ Deposito con sola chiave pubblica e import controllato dell'inbox.
 #### `deposit_entry`
 
 **Tipo:** funzione/metodo
-**Righe:** 131-134
+**Righe:** 130-133
 **Firma:** `def deposit_entry(vault_path: str | Path, entry: Entry, crypto: CryptoBackend, recipients: list[str], signer: str | None=None) -> Path`
 **Scopo:** Write a new encrypted inbox item without requiring access to the vault catalog.
 
@@ -6420,7 +6422,7 @@ Deposito con sola chiave pubblica e import controllato dell'inbox.
 #### `pending_inbox_paths`
 
 **Tipo:** funzione/metodo
-**Righe:** 137-139
+**Righe:** 136-138
 **Firma:** `def pending_inbox_paths(vault: Vault) -> list[Path]`
 **Scopo:** Return pending ciphertexts without decrypting them.
 
@@ -6434,7 +6436,7 @@ Deposito con sola chiave pubblica e import controllato dell'inbox.
 #### `inspect_inbox_item`
 
 **Tipo:** funzione/metodo
-**Righe:** 142-164
+**Righe:** 141-163
 **Firma:** `def inspect_inbox_item(vault: Vault, path: Path) -> InboxInspection`
 **Scopo:** Decrypt and classify one inbox item without modifying the vault.
 
@@ -6450,7 +6452,7 @@ Deposito con sola chiave pubblica e import controllato dell'inbox.
 #### `inspect_inbox`
 
 **Tipo:** funzione/metodo
-**Righe:** 167-170
+**Righe:** 166-169
 **Firma:** `def inspect_inbox(vault: Vault) -> list[InboxInspection]`
 **Scopo:** Implementa l'operazione `inspect_inbox` in questo modulo.
 
@@ -6464,15 +6466,15 @@ Deposito con sola chiave pubblica e import controllato dell'inbox.
 #### `import_inbox_item`
 
 **Tipo:** funzione/metodo
-**Righe:** 173-197
+**Righe:** 172-198
 **Firma:** `def import_inbox_item(vault: Vault, inspection: InboxInspection, *, delete_after: bool=True, accept_unsigned: bool=False) -> str`
 **Scopo:** Import one already inspected item and re-encrypt/sign it with vault policy.
 
-**Chiamate dirette osservate nel corpo:** `ValueError`, `_LOG.debug`, `_LOG.info`, `elapsed_ms`, `inspection.path.unlink`, `neutralize_untrusted_content`, `target.exists`, `time.perf_counter`, `vault.save_entry`.
+**Chiamate dirette osservate nel corpo:** `ValueError`, `_LOG.debug`, `_LOG.info`, `elapsed_ms`, `inspection.path.unlink`, `neutralize_untrusted_content`, `target.exists`, `time.perf_counter`, `untrusted_content`, `vault.save_entry`.
 
 **Eccezioni sollevate esplicitamente:** `ValueError`.
 
-**Forma del flusso di controllo:** 7 blocchi condizionali, 0 cicli, 0 blocchi try, 0 context manager, 1 return espliciti.
+**Forma del flusso di controllo:** 8 blocchi condizionali, 0 cicli, 0 blocchi try, 0 context manager, 1 return espliciti.
 
 **Categorie di effetti rilevanti per la sicurezza:** filesystem, parser/serialization.
 
@@ -6482,7 +6484,7 @@ Deposito con sola chiave pubblica e import controllato dell'inbox.
 #### `delete_inbox_item`
 
 **Tipo:** funzione/metodo
-**Righe:** 200-205
+**Righe:** 201-206
 **Firma:** `def delete_inbox_item(vault: Vault, path: Path) -> None`
 **Scopo:** Elimina `delete_inbox_item`.
 
@@ -6500,7 +6502,7 @@ Deposito con sola chiave pubblica e import controllato dell'inbox.
 #### `import_inbox`
 
 **Tipo:** funzione/metodo
-**Righe:** 208-217
+**Righe:** 209-218
 **Firma:** `def import_inbox(vault: Vault, *, delete_after: bool=True, accept_unsigned: bool=False) -> list[tuple[Path, str]]`
 **Scopo:** Import all inbox records, preserving failed source files.
 
@@ -6515,7 +6517,7 @@ Deposito con sola chiave pubblica e import controllato dell'inbox.
 Modulo sorgente.
 
 **Sorgente:** `src/keys_ng/storage/policy.py`
-**Simboli eseguibili:** 25
+**Simboli eseguibili:** 26
 
 **Dipendenze dirette del modulo:** `__future__`, `dataclasses`, `hashlib`, `json`, `keys_ng.crypto.backend`, `keys_ng.errors`, `keys_ng.storage.atomic`, `keys_ng.storage.config`, `os`, `pathlib`
 
@@ -6811,19 +6813,17 @@ Modulo sorgente.
 
 **Nota per il revisore:** Rivedere le chiamate dirette elencate insieme alle validazioni che le precedono e alla pulizia/gestione errori che le segue; i numeri di riga sopra sono normativi.
 
-<!-- symbol:keys_ng.storage.policy:write_policy_statement -->
-#### `write_policy_statement`
+<!-- symbol:keys_ng.storage.policy:_signed_policy_bytes -->
+#### `_signed_policy_bytes`
 
 **Tipo:** funzione/metodo
-**Righe:** 259-272
-**Firma:** `def write_policy_statement(vault_path: Path, crypto: CryptoBackend, config: VaultConfig, raw_config: bytes, revision: int) -> bool`
-**Scopo:** Sign the current policy. Returns False when signing is unavailable.
+**Righe:** 259-266
+**Firma:** `def _signed_policy_bytes(crypto: CryptoBackend, config: VaultConfig, raw: bytes, revision: int) -> bytes | None`
+**Scopo:** Helper interno che implementa `_signed_policy_bytes`.
 
-**Chiamate dirette osservate nel corpo:** `_statement_bytes`, `atomic_write_bytes`, `getattr`, `sign`, `unlink`.
+**Chiamate dirette osservate nel corpo:** `_statement_bytes`, `getattr`, `sign`.
 
-**Forma del flusso di controllo:** 2 blocchi condizionali, 0 cicli, 1 blocchi try, 0 context manager, 4 return espliciti.
-
-**Categorie di effetti rilevanti per la sicurezza:** filesystem.
+**Forma del flusso di controllo:** 1 blocchi condizionali, 0 cicli, 1 blocchi try, 0 context manager, 3 return espliciti.
 
 **Nota per il revisore:** Rivedere le chiamate dirette elencate insieme alle validazioni che le precedono e alla pulizia/gestione errori che le segue; i numeri di riga sopra sono normativi.
 
@@ -6831,15 +6831,35 @@ Modulo sorgente.
 #### `check_vault_policy`
 
 **Tipo:** funzione/metodo
-**Righe:** 275-320
+**Righe:** 270-315
 **Firma:** `def check_vault_policy(vault_path: Path, config: VaultConfig, raw_config: bytes, crypto: CryptoBackend, *, store: PolicyPinStore | None=None, accept_changes: bool=False) -> PolicyStatus`
 **Scopo:** Compare the vault policy with the local pin and update the pin. Raises :class:`VaultPolicyChanged` for an unauthenticated weakening change unless ``accept_changes`` is true (explicit user approval).
 
-**Chiamate dirette osservate nel corpo:** `PolicyPin.from_config`, `PolicyPinStore`, `PolicyStatus`, `VaultPolicyChanged`, `hexdigest`, `read_policy_statement`, `sha256`, `store.get`, `store.put`, `weakening_changes`.
+**Chiamate dirette osservate nel corpo:** `PolicyPin.from_config`, `PolicyPinStore`, `PolicyStatus`, `VaultPolicyChanged`, `hexdigest`, `max`, `read_policy_statement`, `sha256`, `store.get`, `store.put`, `weakening_changes`.
 
 **Eccezioni sollevate esplicitamente:** `VaultPolicyChanged`.
 
+**Attributi oggetto modificati:** `initial.revision`.
+
 **Forma del flusso di controllo:** 8 blocchi condizionali, 0 cicli, 0 blocchi try, 0 context manager, 4 return espliciti.
+
+**Nota per il revisore:** Rivedere le chiamate dirette elencate insieme alle validazioni che le precedono e alla pulizia/gestione errori che le segue; i numeri di riga sopra sono normativi.
+
+<!-- symbol:keys_ng.storage.policy:sign_current_policy -->
+#### `sign_current_policy`
+
+**Tipo:** funzione/metodo
+**Righe:** 318-332
+**Firma:** `def sign_current_policy(vault_path: Path, crypto: CryptoBackend, store: PolicyPinStore) -> None`
+**Scopo:** Implementa l'operazione `sign_current_policy` in questo modulo.
+
+**Chiamate dirette osservate nel corpo:** `PolicyPin.from_config`, `VaultConfig.from_bytes`, `VaultConfig.read_raw`, `VaultError`, `_signed_policy_bytes`, `atomic_write_bytes`, `check_vault_policy`, `hexdigest`, `sha256`, `store.get`, `store.put`.
+
+**Eccezioni sollevate esplicitamente:** `VaultError`.
+
+**Forma del flusso di controllo:** 3 blocchi condizionali, 0 cicli, 0 blocchi try, 0 context manager, 0 return espliciti.
+
+**Categorie di effetti rilevanti per la sicurezza:** filesystem.
 
 **Nota per il revisore:** Rivedere le chiamate dirette elencate insieme alle validazioni che le precedono e alla pulizia/gestione errori che le segue; i numeri di riga sopra sono normativi.
 
@@ -6847,13 +6867,15 @@ Modulo sorgente.
 #### `save_vault_config`
 
 **Tipo:** funzione/metodo
-**Righe:** 323-345
+**Righe:** 335-357
 **Firma:** `def save_vault_config(vault_path: Path, config: VaultConfig, crypto: CryptoBackend, *, store: PolicyPinStore | None=None) -> None`
 **Scopo:** Write ``vault.json`` atomically, sign it when possible and re-pin it.
 
-**Chiamate dirette osservate nel corpo:** `PolicyPin.from_config`, `PolicyPinStore`, `atomic_write_bytes`, `config.to_json`, `config_path.exists`, `config_path.read_bytes`, `encode`, `exists`, `max`, `read_policy_statement`, `store.get`, `store.put`, `unlink`, `write_policy_statement`.
+**Chiamate dirette osservate nel corpo:** `PolicyPin.from_config`, `PolicyPinStore`, `VaultError`, `_signed_policy_bytes`, `atomic_write_bytes`, `config.to_json`, `config_path.exists`, `config_path.read_bytes`, `encode`, `exists`, `max`, `read_policy_statement`, `signature_path.exists`, `signature_path.unlink`, `store.get`, `store.put`.
 
-**Forma del flusso di controllo:** 2 blocchi condizionali, 0 cicli, 1 blocchi try, 0 context manager, 0 return espliciti.
+**Eccezioni sollevate esplicitamente:** `VaultError`.
+
+**Forma del flusso di controllo:** 5 blocchi condizionali, 0 cicli, 0 blocchi try, 0 context manager, 0 return espliciti.
 
 **Categorie di effetti rilevanti per la sicurezza:** filesystem.
 
@@ -7763,7 +7785,7 @@ Interfaccia terminale Textual e relative azioni/scorciatoie.
 #### `main`
 
 **Tipo:** funzione/metodo
-**Righe:** 41-1775
+**Righe:** 41-1779
 **Firma:** `def main() -> None`
 **Scopo:** Implementa l'operazione `main` in questo modulo.
 
@@ -9197,7 +9219,7 @@ Interfaccia terminale Textual e relative azioni/scorciatoie.
 #### `main.KeysApp`
 
 **Tipo:** classe
-**Righe:** 1057-1752
+**Righe:** 1057-1756
 **Basi:** `App`
 **Metodi:** `__init__`, `compose`, `on_event`, `_check_auto_lock`, `on_mount`, `rebuild_tree`, `_capture_expanded_folders`, `on_key`, `_reset_selection`, `_refresh_after_mutation`, `on_input_changed`, `on_tree_node_selected`, `_status`, `_show_clipboard_banner`, `_hide_clipboard_banner`, `_update_command_hints`, `action_focus_search`, `action_reload_tree`, `action_import_keepassxc`, `action_export_vault`, `_finish_export_vault`, `_display_active_vault`, `_activate_opened_vault`, `action_open_vault`, `_finish_open_vault`, `action_recent_vault`, `_finish_recent_vault`, `action_switch_vault`, `_finish_switch_vault`, `action_close_vault`, `action_preferences`, `action_help`, `action_shortcut_help`, `_finish_help`, `action_inbox`, `action_trusted_signers`, `_copy`, `action_copy_url`, `action_copy_uuid`, `action_copy_username`, `action_copy_password`, `action_copy_notes`, `action_copy_totp`, `action_open_action`, `action_new_entry`, `_finish_new_entry`, `action_edit_selected`, `_finish_edit_entry`, `action_duplicate_selected`, `action_new_folder`, `_finish_new_folder`, `_finish_rename_folder`, `action_move_selected`, `_finish_move`, `action_delete_selected`, `_finish_delete`, `action_export_standalone`, `_finish_export_standalone`, `action_export_entry`, `_finish_export_entry`, `action_lock_vault`, `action_hard_lock_vault`, `action_unlock_vault`
 **Responsabilità:** Applicazione Textual principale per un vault.
@@ -9252,11 +9274,11 @@ Interfaccia terminale Textual e relative azioni/scorciatoie.
 #### `main.KeysApp._check_auto_lock`
 
 **Tipo:** funzione/metodo
-**Righe:** 1137-1151
+**Righe:** 1137-1152
 **Firma:** `def _check_auto_lock(self) -> None`
 **Scopo:** Helper interno che implementa `_check_auto_lock`.
 
-**Chiamate dirette osservate nel corpo:** `_`, `any`, `format`, `len`, `self._capture_expanded_folders`, `self._reset_selection`, `self._status`, `self.pop_screen`, `self.query_one`, `sessions.lock_all`, `time.monotonic`, `update`, `value.strip`.
+**Chiamate dirette osservate nel corpo:** `_`, `any`, `format`, `len`, `self._capture_expanded_folders`, `self._reset_selection`, `self._status`, `self.pop_screen`, `self.query_one`, `self.rebuild_tree`, `sessions.lock_all`, `time.monotonic`, `update`, `value.strip`.
 
 **Forma del flusso di controllo:** 3 blocchi condizionali, 1 cicli, 0 blocchi try, 0 context manager, 2 return espliciti.
 
@@ -9266,7 +9288,7 @@ Interfaccia terminale Textual e relative azioni/scorciatoie.
 #### `main.KeysApp.on_mount`
 
 **Tipo:** funzione/metodo
-**Righe:** 1153-1163
+**Righe:** 1154-1164
 **Firma:** `def on_mount(self) -> None`
 **Scopo:** Implementa l'operazione `on_mount` in questo modulo.
 
@@ -9282,7 +9304,7 @@ Interfaccia terminale Textual e relative azioni/scorciatoie.
 #### `main.KeysApp.rebuild_tree`
 
 **Tipo:** funzione/metodo
-**Righe:** 1165-1204
+**Righe:** 1166-1206
 **Firma:** `def rebuild_tree(self, query: str='') -> None`
 **Scopo:** Implementa l'operazione `rebuild_tree` in questo modulo.
 
@@ -9298,7 +9320,7 @@ Interfaccia terminale Textual e relative azioni/scorciatoie.
 #### `main.KeysApp._capture_expanded_folders`
 
 **Tipo:** funzione/metodo
-**Righe:** 1206-1215
+**Righe:** 1208-1217
 **Firma:** `def _capture_expanded_folders(self) -> None`
 **Scopo:** Helper interno che implementa `_capture_expanded_folders`.
 
@@ -9314,7 +9336,7 @@ Interfaccia terminale Textual e relative azioni/scorciatoie.
 #### `main.KeysApp._capture_expanded_folders.visit`
 
 **Tipo:** funzione/metodo
-**Righe:** 1209-1213
+**Righe:** 1211-1215
 **Firma:** `def visit(node) -> None`
 **Scopo:** Implementa l'operazione `visit` in questo modulo.
 
@@ -9328,7 +9350,7 @@ Interfaccia terminale Textual e relative azioni/scorciatoie.
 #### `main.KeysApp.on_key`
 
 **Tipo:** funzione/metodo
-**Righe:** 1217-1221
+**Righe:** 1219-1223
 **Firma:** `def on_key(self, event) -> None`
 **Scopo:** Implementa l'operazione `on_key` in questo modulo.
 
@@ -9342,7 +9364,7 @@ Interfaccia terminale Textual e relative azioni/scorciatoie.
 #### `main.KeysApp._reset_selection`
 
 **Tipo:** funzione/metodo
-**Righe:** 1224-1230
+**Righe:** 1226-1232
 **Firma:** `def _reset_selection(self) -> None`
 **Scopo:** Helper interno che implementa `_reset_selection`.
 
@@ -9358,7 +9380,7 @@ Interfaccia terminale Textual e relative azioni/scorciatoie.
 #### `main.KeysApp._refresh_after_mutation`
 
 **Tipo:** funzione/metodo
-**Righe:** 1232-1236
+**Righe:** 1234-1238
 **Firma:** `def _refresh_after_mutation(self, message: str) -> None`
 **Scopo:** Helper interno che implementa `_refresh_after_mutation`.
 
@@ -9372,7 +9394,7 @@ Interfaccia terminale Textual e relative azioni/scorciatoie.
 #### `main.KeysApp.on_input_changed`
 
 **Tipo:** funzione/metodo
-**Righe:** 1238-1248
+**Righe:** 1240-1250
 **Firma:** `def on_input_changed(self, event: Input.Changed) -> None`
 **Scopo:** Implementa l'operazione `on_input_changed` in questo modulo.
 
@@ -9386,7 +9408,7 @@ Interfaccia terminale Textual e relative azioni/scorciatoie.
 #### `main.KeysApp.on_tree_node_selected`
 
 **Tipo:** funzione/metodo
-**Righe:** 1250-1292
+**Righe:** 1252-1294
 **Firma:** `def on_tree_node_selected(self, event: Tree.NodeSelected) -> None`
 **Scopo:** Implementa l'operazione `on_tree_node_selected` in questo modulo.
 
@@ -9402,7 +9424,7 @@ Interfaccia terminale Textual e relative azioni/scorciatoie.
 #### `main.KeysApp._status`
 
 **Tipo:** funzione/metodo
-**Righe:** 1294-1295
+**Righe:** 1296-1297
 **Firma:** `def _status(self, text: str) -> None`
 **Scopo:** Helper interno che implementa `_status`.
 
@@ -9416,7 +9438,7 @@ Interfaccia terminale Textual e relative azioni/scorciatoie.
 #### `main.KeysApp._show_clipboard_banner`
 
 **Tipo:** funzione/metodo
-**Righe:** 1297-1314
+**Righe:** 1299-1316
 **Firma:** `def _show_clipboard_banner(self, text: str, level: str='success') -> None`
 **Scopo:** Helper interno che implementa `_show_clipboard_banner`.
 
@@ -9432,7 +9454,7 @@ Interfaccia terminale Textual e relative azioni/scorciatoie.
 #### `main.KeysApp._hide_clipboard_banner`
 
 **Tipo:** funzione/metodo
-**Righe:** 1316-1318
+**Righe:** 1318-1320
 **Firma:** `def _hide_clipboard_banner(self) -> None`
 **Scopo:** Helper interno che implementa `_hide_clipboard_banner`.
 
@@ -9446,7 +9468,7 @@ Interfaccia terminale Textual e relative azioni/scorciatoie.
 #### `main.KeysApp._update_command_hints`
 
 **Tipo:** funzione/metodo
-**Righe:** 1320-1328
+**Righe:** 1322-1330
 **Firma:** `def _update_command_hints(self) -> None`
 **Scopo:** Helper interno che implementa `_update_command_hints`.
 
@@ -9460,7 +9482,7 @@ Interfaccia terminale Textual e relative azioni/scorciatoie.
 #### `main.KeysApp.action_focus_search`
 
 **Tipo:** funzione/metodo
-**Righe:** 1330-1331
+**Righe:** 1332-1333
 **Firma:** `def action_focus_search(self) -> None`
 **Scopo:** Implementa l'operazione `action_focus_search` in questo modulo.
 
@@ -9474,7 +9496,7 @@ Interfaccia terminale Textual e relative azioni/scorciatoie.
 #### `main.KeysApp.action_reload_tree`
 
 **Tipo:** funzione/metodo
-**Righe:** 1333-1337
+**Righe:** 1335-1339
 **Firma:** `def action_reload_tree(self) -> None`
 **Scopo:** Implementa l'operazione `action_reload_tree` in questo modulo.
 
@@ -9488,7 +9510,7 @@ Interfaccia terminale Textual e relative azioni/scorciatoie.
 #### `main.KeysApp.action_import_keepassxc`
 
 **Tipo:** funzione/metodo
-**Righe:** 1339-1342
+**Righe:** 1341-1344
 **Firma:** `def action_import_keepassxc(self) -> None`
 **Scopo:** Implementa l'operazione `action_import_keepassxc` in questo modulo.
 
@@ -9502,7 +9524,7 @@ Interfaccia terminale Textual e relative azioni/scorciatoie.
 #### `main.KeysApp.action_export_vault`
 
 **Tipo:** funzione/metodo
-**Righe:** 1344-1346
+**Righe:** 1346-1348
 **Firma:** `def action_export_vault(self) -> None`
 **Scopo:** Implementa l'operazione `action_export_vault` in questo modulo.
 
@@ -9516,7 +9538,7 @@ Interfaccia terminale Textual e relative azioni/scorciatoie.
 #### `main.KeysApp._finish_export_vault`
 
 **Tipo:** funzione/metodo
-**Righe:** 1348-1353
+**Righe:** 1350-1355
 **Firma:** `def _finish_export_vault(self, destination: str | None) -> None`
 **Scopo:** Helper interno che implementa `_finish_export_vault`.
 
@@ -9530,7 +9552,7 @@ Interfaccia terminale Textual e relative azioni/scorciatoie.
 #### `main.KeysApp._display_active_vault`
 
 **Tipo:** funzione/metodo
-**Righe:** 1355-1375
+**Righe:** 1357-1377
 **Firma:** `def _display_active_vault(self, message: str | None=None) -> None`
 **Scopo:** Refresh the main widgets after the active vault changes.
 
@@ -9548,7 +9570,7 @@ Interfaccia terminale Textual e relative azioni/scorciatoie.
 #### `main.KeysApp._activate_opened_vault`
 
 **Tipo:** funzione/metodo
-**Righe:** 1377-1383
+**Righe:** 1379-1385
 **Firma:** `def _activate_opened_vault(self, path: str) -> None`
 **Scopo:** Helper interno che implementa `_activate_opened_vault`.
 
@@ -9562,7 +9584,7 @@ Interfaccia terminale Textual e relative azioni/scorciatoie.
 #### `main.KeysApp.action_open_vault`
 
 **Tipo:** funzione/metodo
-**Righe:** 1385-1386
+**Righe:** 1387-1388
 **Firma:** `def action_open_vault(self) -> None`
 **Scopo:** Implementa l'operazione `action_open_vault` in questo modulo.
 
@@ -9576,7 +9598,7 @@ Interfaccia terminale Textual e relative azioni/scorciatoie.
 #### `main.KeysApp._finish_open_vault`
 
 **Tipo:** funzione/metodo
-**Righe:** 1388-1418
+**Righe:** 1390-1420
 **Firma:** `def _finish_open_vault(self, path: str | None, accept_policy: bool=False) -> None`
 **Scopo:** Helper interno che implementa `_finish_open_vault`.
 
@@ -9594,7 +9616,7 @@ Interfaccia terminale Textual e relative azioni/scorciatoie.
 #### `main.KeysApp.action_recent_vault`
 
 **Tipo:** funzione/metodo
-**Righe:** 1420-1425
+**Righe:** 1422-1427
 **Firma:** `def action_recent_vault(self) -> None`
 **Scopo:** Implementa l'operazione `action_recent_vault` in questo modulo.
 
@@ -9608,7 +9630,7 @@ Interfaccia terminale Textual e relative azioni/scorciatoie.
 #### `main.KeysApp._finish_recent_vault`
 
 **Tipo:** funzione/metodo
-**Righe:** 1427-1429
+**Righe:** 1429-1431
 **Firma:** `def _finish_recent_vault(self, path) -> None`
 **Scopo:** Helper interno che implementa `_finish_recent_vault`.
 
@@ -9624,7 +9646,7 @@ Interfaccia terminale Textual e relative azioni/scorciatoie.
 #### `main.KeysApp.action_switch_vault`
 
 **Tipo:** funzione/metodo
-**Righe:** 1431-1435
+**Righe:** 1433-1437
 **Firma:** `def action_switch_vault(self) -> None`
 **Scopo:** Implementa l'operazione `action_switch_vault` in questo modulo.
 
@@ -9638,7 +9660,7 @@ Interfaccia terminale Textual e relative azioni/scorciatoie.
 #### `main.KeysApp._finish_switch_vault`
 
 **Tipo:** funzione/metodo
-**Righe:** 1437-1460
+**Righe:** 1439-1462
 **Firma:** `def _finish_switch_vault(self, result: tuple[str, str | None] | None) -> None`
 **Scopo:** Helper interno che implementa `_finish_switch_vault`.
 
@@ -9654,7 +9676,7 @@ Interfaccia terminale Textual e relative azioni/scorciatoie.
 #### `main.KeysApp.action_close_vault`
 
 **Tipo:** funzione/metodo
-**Righe:** 1462-1472
+**Righe:** 1464-1474
 **Firma:** `def action_close_vault(self) -> None`
 **Scopo:** Implementa l'operazione `action_close_vault` in questo modulo.
 
@@ -9668,7 +9690,7 @@ Interfaccia terminale Textual e relative azioni/scorciatoie.
 #### `main.KeysApp.action_preferences`
 
 **Tipo:** funzione/metodo
-**Righe:** 1474-1475
+**Righe:** 1476-1477
 **Firma:** `def action_preferences(self) -> None`
 **Scopo:** Implementa l'operazione `action_preferences` in questo modulo.
 
@@ -9682,7 +9704,7 @@ Interfaccia terminale Textual e relative azioni/scorciatoie.
 #### `main.KeysApp.action_help`
 
 **Tipo:** funzione/metodo
-**Righe:** 1477-1478
+**Righe:** 1479-1480
 **Firma:** `def action_help(self) -> None`
 **Scopo:** Implementa l'operazione `action_help` in questo modulo.
 
@@ -9696,7 +9718,7 @@ Interfaccia terminale Textual e relative azioni/scorciatoie.
 #### `main.KeysApp.action_shortcut_help`
 
 **Tipo:** funzione/metodo
-**Righe:** 1480-1481
+**Righe:** 1482-1483
 **Firma:** `def action_shortcut_help(self) -> None`
 **Scopo:** Implementa l'operazione `action_shortcut_help` in questo modulo.
 
@@ -9710,7 +9732,7 @@ Interfaccia terminale Textual e relative azioni/scorciatoie.
 #### `main.KeysApp._finish_help`
 
 **Tipo:** funzione/metodo
-**Righe:** 1483-1485
+**Righe:** 1485-1487
 **Firma:** `def _finish_help(self, resource) -> None`
 **Scopo:** Helper interno che implementa `_finish_help`.
 
@@ -9724,7 +9746,7 @@ Interfaccia terminale Textual e relative azioni/scorciatoie.
 #### `main.KeysApp.action_inbox`
 
 **Tipo:** funzione/metodo
-**Righe:** 1487-1490
+**Righe:** 1489-1492
 **Firma:** `def action_inbox(self) -> None`
 **Scopo:** Implementa l'operazione `action_inbox` in questo modulo.
 
@@ -9738,7 +9760,7 @@ Interfaccia terminale Textual e relative azioni/scorciatoie.
 #### `main.KeysApp.action_trusted_signers`
 
 **Tipo:** funzione/metodo
-**Righe:** 1492-1493
+**Righe:** 1494-1495
 **Firma:** `def action_trusted_signers(self) -> None`
 **Scopo:** Implementa l'operazione `action_trusted_signers` in questo modulo.
 
@@ -9752,7 +9774,7 @@ Interfaccia terminale Textual e relative azioni/scorciatoie.
 #### `main.KeysApp._copy`
 
 **Tipo:** funzione/metodo
-**Righe:** 1495-1508
+**Righe:** 1497-1510
 **Firma:** `def _copy(self, value: str, timeout: int, success: str) -> None`
 **Scopo:** Helper interno che implementa `_copy`.
 
@@ -9768,7 +9790,7 @@ Interfaccia terminale Textual e relative azioni/scorciatoie.
 #### `main.KeysApp.action_copy_url`
 
 **Tipo:** funzione/metodo
-**Righe:** 1510-1515
+**Righe:** 1512-1517
 **Firma:** `def action_copy_url(self) -> None`
 **Scopo:** Implementa l'operazione `action_copy_url` in questo modulo.
 
@@ -9782,7 +9804,7 @@ Interfaccia terminale Textual e relative azioni/scorciatoie.
 #### `main.KeysApp.action_copy_uuid`
 
 **Tipo:** funzione/metodo
-**Righe:** 1517-1519
+**Righe:** 1519-1521
 **Firma:** `def action_copy_uuid(self) -> None`
 **Scopo:** Implementa l'operazione `action_copy_uuid` in questo modulo.
 
@@ -9796,7 +9818,7 @@ Interfaccia terminale Textual e relative azioni/scorciatoie.
 #### `main.KeysApp.action_copy_username`
 
 **Tipo:** funzione/metodo
-**Righe:** 1521-1528
+**Righe:** 1523-1530
 **Firma:** `def action_copy_username(self) -> None`
 **Scopo:** Implementa l'operazione `action_copy_username` in questo modulo.
 
@@ -9810,7 +9832,7 @@ Interfaccia terminale Textual e relative azioni/scorciatoie.
 #### `main.KeysApp.action_copy_password`
 
 **Tipo:** funzione/metodo
-**Righe:** 1530-1537
+**Righe:** 1532-1539
 **Firma:** `def action_copy_password(self) -> None`
 **Scopo:** Implementa l'operazione `action_copy_password` in questo modulo.
 
@@ -9824,7 +9846,7 @@ Interfaccia terminale Textual e relative azioni/scorciatoie.
 #### `main.KeysApp.action_copy_notes`
 
 **Tipo:** funzione/metodo
-**Righe:** 1539-1541
+**Righe:** 1541-1543
 **Firma:** `def action_copy_notes(self) -> None`
 **Scopo:** Implementa l'operazione `action_copy_notes` in questo modulo.
 
@@ -9838,7 +9860,7 @@ Interfaccia terminale Textual e relative azioni/scorciatoie.
 #### `main.KeysApp.action_copy_totp`
 
 **Tipo:** funzione/metodo
-**Righe:** 1543-1546
+**Righe:** 1545-1548
 **Firma:** `def action_copy_totp(self) -> None`
 **Scopo:** Implementa l'operazione `action_copy_totp` in questo modulo.
 
@@ -9852,7 +9874,7 @@ Interfaccia terminale Textual e relative azioni/scorciatoie.
 #### `main.KeysApp.action_open_action`
 
 **Tipo:** funzione/metodo
-**Righe:** 1548-1558
+**Righe:** 1550-1560
 **Firma:** `def action_open_action(self) -> None`
 **Scopo:** Implementa l'operazione `action_open_action` in questo modulo.
 
@@ -9866,7 +9888,7 @@ Interfaccia terminale Textual e relative azioni/scorciatoie.
 #### `main.KeysApp.action_new_entry`
 
 **Tipo:** funzione/metodo
-**Righe:** 1560-1565
+**Righe:** 1562-1567
 **Firma:** `def action_new_entry(self) -> None`
 **Scopo:** Implementa l'operazione `action_new_entry` in questo modulo.
 
@@ -9880,7 +9902,7 @@ Interfaccia terminale Textual e relative azioni/scorciatoie.
 #### `main.KeysApp._finish_new_entry`
 
 **Tipo:** funzione/metodo
-**Righe:** 1567-1575
+**Righe:** 1569-1577
 **Firma:** `def _finish_new_entry(self, draft: EntryDraft | None) -> None`
 **Scopo:** Helper interno che implementa `_finish_new_entry`.
 
@@ -9894,7 +9916,7 @@ Interfaccia terminale Textual e relative azioni/scorciatoie.
 #### `main.KeysApp.action_edit_selected`
 
 **Tipo:** funzione/metodo
-**Righe:** 1577-1589
+**Righe:** 1579-1591
 **Firma:** `def action_edit_selected(self) -> None`
 **Scopo:** Implementa l'operazione `action_edit_selected` in questo modulo.
 
@@ -9908,7 +9930,7 @@ Interfaccia terminale Textual e relative azioni/scorciatoie.
 #### `main.KeysApp._finish_edit_entry`
 
 **Tipo:** funzione/metodo
-**Righe:** 1591-1602
+**Righe:** 1593-1604
 **Firma:** `def _finish_edit_entry(self, entry_id: str, draft: EntryDraft | None) -> None`
 **Scopo:** Helper interno che implementa `_finish_edit_entry`.
 
@@ -9922,7 +9944,7 @@ Interfaccia terminale Textual e relative azioni/scorciatoie.
 #### `main.KeysApp.action_duplicate_selected`
 
 **Tipo:** funzione/metodo
-**Righe:** 1604-1616
+**Righe:** 1606-1618
 **Firma:** `def action_duplicate_selected(self) -> None`
 **Scopo:** Implementa l'operazione `action_duplicate_selected` in questo modulo.
 
@@ -9936,7 +9958,7 @@ Interfaccia terminale Textual e relative azioni/scorciatoie.
 #### `main.KeysApp.action_new_folder`
 
 **Tipo:** funzione/metodo
-**Righe:** 1618-1622
+**Righe:** 1620-1624
 **Firma:** `def action_new_folder(self) -> None`
 **Scopo:** Implementa l'operazione `action_new_folder` in questo modulo.
 
@@ -9950,7 +9972,7 @@ Interfaccia terminale Textual e relative azioni/scorciatoie.
 #### `main.KeysApp._finish_new_folder`
 
 **Tipo:** funzione/metodo
-**Righe:** 1624-1631
+**Righe:** 1626-1633
 **Firma:** `def _finish_new_folder(self, name: str | None) -> None`
 **Scopo:** Helper interno che implementa `_finish_new_folder`.
 
@@ -9964,7 +9986,7 @@ Interfaccia terminale Textual e relative azioni/scorciatoie.
 #### `main.KeysApp._finish_rename_folder`
 
 **Tipo:** funzione/metodo
-**Righe:** 1633-1641
+**Righe:** 1635-1643
 **Firma:** `def _finish_rename_folder(self, name: str | None) -> None`
 **Scopo:** Helper interno che implementa `_finish_rename_folder`.
 
@@ -9978,7 +10000,7 @@ Interfaccia terminale Textual e relative azioni/scorciatoie.
 #### `main.KeysApp.action_move_selected`
 
 **Tipo:** funzione/metodo
-**Righe:** 1643-1648
+**Righe:** 1645-1650
 **Firma:** `def action_move_selected(self) -> None`
 **Scopo:** Implementa l'operazione `action_move_selected` in questo modulo.
 
@@ -9992,7 +10014,7 @@ Interfaccia terminale Textual e relative azioni/scorciatoie.
 #### `main.KeysApp._finish_move`
 
 **Tipo:** funzione/metodo
-**Righe:** 1650-1662
+**Righe:** 1652-1664
 **Firma:** `def _finish_move(self, destination: str | None | bool) -> None`
 **Scopo:** Helper interno che implementa `_finish_move`.
 
@@ -10006,7 +10028,7 @@ Interfaccia terminale Textual e relative azioni/scorciatoie.
 #### `main.KeysApp.action_delete_selected`
 
 **Tipo:** funzione/metodo
-**Righe:** 1664-1670
+**Righe:** 1666-1672
 **Firma:** `def action_delete_selected(self) -> None`
 **Scopo:** Implementa l'operazione `action_delete_selected` in questo modulo.
 
@@ -10020,7 +10042,7 @@ Interfaccia terminale Textual e relative azioni/scorciatoie.
 #### `main.KeysApp._finish_delete`
 
 **Tipo:** funzione/metodo
-**Righe:** 1672-1686
+**Righe:** 1674-1688
 **Firma:** `def _finish_delete(self, confirmed: bool) -> None`
 **Scopo:** Helper interno che implementa `_finish_delete`.
 
@@ -10034,7 +10056,7 @@ Interfaccia terminale Textual e relative azioni/scorciatoie.
 #### `main.KeysApp.action_export_standalone`
 
 **Tipo:** funzione/metodo
-**Righe:** 1688-1695
+**Righe:** 1690-1697
 **Firma:** `def action_export_standalone(self) -> None`
 **Scopo:** Implementa l'operazione `action_export_standalone` in questo modulo.
 
@@ -10048,7 +10070,7 @@ Interfaccia terminale Textual e relative azioni/scorciatoie.
 #### `main.KeysApp._finish_export_standalone`
 
 **Tipo:** funzione/metodo
-**Righe:** 1697-1699
+**Righe:** 1699-1701
 **Firma:** `def _finish_export_standalone(self, destination: str | None) -> None`
 **Scopo:** Helper interno che implementa `_finish_export_standalone`.
 
@@ -10062,7 +10084,7 @@ Interfaccia terminale Textual e relative azioni/scorciatoie.
 #### `main.KeysApp.action_export_entry`
 
 **Tipo:** funzione/metodo
-**Righe:** 1701-1711
+**Righe:** 1703-1713
 **Firma:** `def action_export_entry(self) -> None`
 **Scopo:** Implementa l'operazione `action_export_entry` in questo modulo.
 
@@ -10076,7 +10098,7 @@ Interfaccia terminale Textual e relative azioni/scorciatoie.
 #### `main.KeysApp._finish_export_entry`
 
 **Tipo:** funzione/metodo
-**Righe:** 1713-1723
+**Righe:** 1715-1725
 **Firma:** `def _finish_export_entry(self, confirmed: bool, entry_id: str) -> None`
 **Scopo:** Helper interno che implementa `_finish_export_entry`.
 
@@ -10090,11 +10112,11 @@ Interfaccia terminale Textual e relative azioni/scorciatoie.
 #### `main.KeysApp.action_lock_vault`
 
 **Tipo:** funzione/metodo
-**Righe:** 1725-1734
+**Righe:** 1727-1737
 **Firma:** `def action_lock_vault(self) -> None`
 **Scopo:** Implementa l'operazione `action_lock_vault` in questo modulo.
 
-**Chiamate dirette osservate nel corpo:** `_`, `format`, `self._capture_expanded_folders`, `self._reset_selection`, `self._status`, `self.query_one`, `update`, `value.strip`, `vault.lock`.
+**Chiamate dirette osservate nel corpo:** `_`, `format`, `self._capture_expanded_folders`, `self._reset_selection`, `self._status`, `self.query_one`, `self.rebuild_tree`, `update`, `value.strip`, `vault.lock`.
 
 **Forma del flusso di controllo:** 2 blocchi condizionali, 0 cicli, 0 blocchi try, 0 context manager, 0 return espliciti.
 
@@ -10104,11 +10126,11 @@ Interfaccia terminale Textual e relative azioni/scorciatoie.
 #### `main.KeysApp.action_hard_lock_vault`
 
 **Tipo:** funzione/metodo
-**Righe:** 1736-1743
+**Righe:** 1739-1747
 **Firma:** `def action_hard_lock_vault(self) -> None`
 **Scopo:** Implementa l'operazione `action_hard_lock_vault` in questo modulo.
 
-**Chiamate dirette osservate nel corpo:** `_`, `self._capture_expanded_folders`, `self._reset_selection`, `self._status`, `self.query_one`, `sessions.lock_all`, `update`, `value.strip`, `vault.crypto.hard_lock`.
+**Chiamate dirette osservate nel corpo:** `_`, `self._capture_expanded_folders`, `self._reset_selection`, `self._status`, `self.query_one`, `self.rebuild_tree`, `sessions.lock_all`, `update`, `value.strip`, `vault.crypto.hard_lock`.
 
 **Forma del flusso di controllo:** 1 blocchi condizionali, 0 cicli, 0 blocchi try, 0 context manager, 0 return espliciti.
 
@@ -10120,7 +10142,7 @@ Interfaccia terminale Textual e relative azioni/scorciatoie.
 #### `main.KeysApp.action_unlock_vault`
 
 **Tipo:** funzione/metodo
-**Righe:** 1745-1752
+**Righe:** 1749-1756
 **Firma:** `def action_unlock_vault(self) -> None`
 **Scopo:** Implementa l'operazione `action_unlock_vault` in questo modulo.
 
@@ -10132,6 +10154,6 @@ Interfaccia terminale Textual e relative azioni/scorciatoie.
 
 ## Garanzia di copertura
 
-Questa edizione documenta **673** simboli classe/funzione rilevati tramite attraversamento AST. `tests/test_code_review_manual_coverage.py` attraversa indipendentemente il sorgente della release e richiede un marker per ogni simbolo in entrambe le edizioni linguistiche.
+Questa edizione documenta **674** simboli classe/funzione rilevati tramite attraversamento AST. `tests/test_code_review_manual_coverage.py` attraversa indipendentemente il sorgente della release e richiede un marker per ogni simbolo in entrambe le edizioni linguistiche.
 
 I campi generati, come chiamate dirette e conteggi del flusso di controllo, sono ausili descrittivi di analisi statica; non dimostrano la sicurezza. Il revisore deve ispezionare il sorgente referenziato e il threat model/security review separati.

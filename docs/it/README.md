@@ -1,6 +1,6 @@
 # Documentazione di Keys NG
 
-*[English](../en/README.md)* · Versione 0.3.0
+*[English](../en/README.md)* · Versione 0.3.1
 
 ## Per gli utenti
 

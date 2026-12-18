@@ -33,7 +33,7 @@ jobs:
       - run: python -m pip install briefcase
       - run: briefcase create macOS -a keys_ng
       - run: briefcase build macOS -a keys_ng
-      - run: briefcase package macOS -a keys_ng -p dmg
+      - run: briefcase package macOS -a keys_ng -p dmg --adhoc-sign --no-input
 
   linux-flatpak:
     runs-on: ubuntu-latest
@@ -45,8 +45,20 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y flatpak flatpak-builder
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: flatpak/flatpak-builder-tools
+          ref: 9d86d336a39b9af38b86f114b6ce5820fe260f91
+          path: .flatpak-builder-tools
+          persist-credentials: false
+      - name: Prepare Flatpak dependencies
+        run: |
+          flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+          flatpak install --user -y flathub org.kde.Sdk//6.11 org.kde.Platform//6.11 io.qt.PySide.BaseApp//6.11
+          python3 -m venv "$RUNNER_TEMP/flatpak-tools"
+          "$RUNNER_TEMP/flatpak-tools/bin/pip" install 'requirements-parser>=0.11,<1' packaging
+          FLATPAK_PYTHON="$RUNNER_TEMP/flatpak-tools/bin/python" sh packaging/flatpak/generate-python-sources.sh
       - name: Build Flatpak
         run: |
-          flatpak-builder --force-clean build-dir packaging/flatpak/org.keysng.KeysNG.yml
-          flatpak build-export repo build-dir
+          flatpak-builder --user --repo=repo --force-clean build-dir packaging/flatpak/org.keysng.KeysNG.yml
           flatpak build-bundle repo keys-ng.flatpak org.keysng.KeysNG

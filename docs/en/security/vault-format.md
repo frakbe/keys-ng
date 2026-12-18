@@ -56,6 +56,8 @@ When a vault is opened, the pin is checked as follows:
 2. **No weakening change:** the pin follows the file. Removals and re-enabled signatures are adopted.
 3. **Weakening change** (signatures disabled, recipient added, trusted signer added, signer replaced by an untrusted key): it is accepted only with a verified statement as described above, or with explicit user approval (`keys-ng policy accept`, GUI/TUI dialog). Otherwise `VaultPolicyChanged` is raised and nothing is decrypted.
 
+Each computer now remembers the highest verified policy revision, including after a restriction or a new signature over identical policy bytes. A missed intermediate revision cannot restore an older permission after the computer has seen its removal. Explicit policy signing reports missing keys and signing errors.
+
 ## Records
 
 Canonical UTF-8 JSON (sorted keys, compact separators), encrypted to all recipients and normally signed:

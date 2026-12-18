@@ -1,6 +1,6 @@
 # Guida utente di Keys NG
 
-Keys NG è un password manager basato su OpenPGP: ogni credenziale è un file separato cifrato con GnuPG, e lo stesso vault si usa da interfaccia grafica (GUI), da interfaccia testuale nel terminale (TUI) e da riga di comando (CLI). Questa guida si riferisce alla versione 0.3.0.
+Keys NG è un password manager basato su OpenPGP: ogni credenziale è un file separato cifrato con GnuPG, e lo stesso vault si usa da interfaccia grafica (GUI), da interfaccia testuale nel terminale (TUI) e da riga di comando (CLI). Questa guida si riferisce alla versione 0.3.1.
 
 > **Stato:** alpha utilizzabile, non ancora verificata da revisori indipendenti. Tieni un backup provato e una via di recupero indipendente; non usare ancora Keys NG come unico archivio delle tue password.
 
@@ -170,9 +170,9 @@ Accetta solo se la modifica l'hai fatta tu o un amministratore di cui ti fidi. R
 
 Compatibilità:
 
-- I vault creati con versioni precedenti si aprono normalmente. Alla prima apertura su ogni computer viene registrata la policy attuale.
-- Per creare la dichiarazione firmata di un vault esistente usa `keys-ng policy sign VAULT`, oppure modifica i firmatari attendibili dalla 0.3.0.
-- Le versioni precedenti alla 0.3.0 ignorano `vault.json.sig`. Se una di esse modifica `vault.json`, i computer con la 0.3.0 chiederanno conferma una volta.
+Il vault usa lo schema 1. I computer con la 0.3.0 o la 0.2.3 possono leggere e modificare le voci insieme alla 0.3.1. Durante un aggiornamento graduale usa il computer aggiornato per cambiare i permessi e importare depositi Inbox non firmati. È il computer che importa a stabilire quali campi disattivare. Le voci già importate conservano il loro contenuto.
+
+Sul computer con la chiave di firma, esegui `keys-ng policy sign VAULT` per firmare una policy esistente. Se la firma fallisce, il comando segnala l’errore e conserva la dichiarazione precedente. Se aggiungi un firmatario attendibile dalla 0.2.3, verifica la sua impronta prima di accettare la modifica sul computer aggiornato.
 
 ## 12. Inbox: ricevere voci da altre persone
 

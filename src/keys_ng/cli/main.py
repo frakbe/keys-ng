@@ -588,7 +588,8 @@ def _run_policy(args, crypto) -> int:
     if args.policy_command == "accept":
         print(_("No pending policy change."))
         return 0
-    vault.save_config()
+    from keys_ng.storage.policy import sign_current_policy
+    sign_current_policy(vault.path, crypto, vault.policy_store)
     print(_("vault.json signed."))
     return 0
 

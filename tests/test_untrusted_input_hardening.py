@@ -70,6 +70,22 @@ def test_signed_trusted_inbox_item_is_kept_intact(tmp_path):
     assert vault.get_entry(entry.id).actions[0].ssh_options == ["-J", "bastion"]
 
 
+def test_import_checks_every_username_and_preserves_literal_names(tmp_path):
+    from keys_ng.services.references import make_entry_reference
+
+    vault = Vault.init(tmp_path / "v", Fake(), [OWNER], OWNER)
+    account = vault.save_entry(Entry.create("Sample"))
+    ref = make_entry_reference("U", account.id)
+    entry = Entry.create("Alias", usernames=[ref, "first", ref, "second"])
+    (vault.path / "inbox" / f"{entry.id}.gpg").write_bytes(Fake().encrypt(entry.to_bytes(), [OWNER]))
+    item = inspect_inbox(vault)[0]
+    assert len(item.risks) == 2
+    import_inbox_item(vault, item, accept_unsigned=True)
+    imported = vault.get_entry(entry.id)
+    assert imported.usernames == ["first", "second"]
+    assert imported.notes.count(ref) == 2
+
+
 def test_plain_inbox_item_has_no_risks():
     assert untrusted_content(Entry.create("Site", password="pw", actions=[Action(type="url", url="https://ex.org")])) == []
 

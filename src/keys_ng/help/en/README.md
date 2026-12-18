@@ -1,6 +1,6 @@
 # Keys NG User Guide
 
-Keys NG is an OpenPGP password manager: every credential is a separate file encrypted with GnuPG, and the same vault can be used from a desktop GUI, a terminal UI (TUI) and the command line (CLI). This guide covers version 0.3.0.
+Keys NG is an OpenPGP password manager: every credential is a separate file encrypted with GnuPG, and the same vault can be used from a desktop GUI, a terminal UI (TUI) and the command line (CLI). This guide covers version 0.3.1.
 
 > **Status:** usable alpha, not yet independently audited. Keep a tested backup and an independent recovery path; do not use Keys NG as your only password store yet.
 
@@ -170,9 +170,9 @@ Accept only if you, or an administrator you trust, made the change. Removing a r
 
 Compatibility:
 
-- Vaults created with earlier releases open normally. The first opening on each computer records the current policy.
-- To create the signed statement for an older vault, run `keys-ng policy sign VAULT`, or change the trusted signers from 0.3.0.
-- Releases before 0.3.0 ignore `vault.json.sig`. If one of them edits `vault.json`, computers running 0.3.0 ask for confirmation once.
+The vault uses schema 1. Computers running 0.3.0 or 0.2.3 can read and edit entries alongside 0.3.1. During a gradual upgrade, use the updated computer to change permissions and import unsigned Inbox items. The importing computer decides which fields to disable. Previously imported entries retain their contents.
+
+On a computer with the signing key, run `keys-ng policy sign VAULT` to sign an existing policy. A failed signing operation reports an error and preserves the previous statement. If 0.2.3 adds a trusted signer, check its fingerprint before accepting the change on the updated computer.
 
 ## 12. Inbox: receiving entries from other people
 

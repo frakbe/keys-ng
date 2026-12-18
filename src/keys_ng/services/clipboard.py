@@ -25,6 +25,7 @@ _WINDOWS_PRIVACY_FORMATS = (
 # PowerShell: Set-Clipboard cannot add the privacy formats, so build a
 # DataObject.  The secret arrives on stdin, never in argv.
 _POWERSHELL_PRIVATE_COPY = (
+    "$ErrorActionPreference='Stop';"
     "Add-Type -AssemblyName System.Windows.Forms;"
     "$t=[Console]::In.ReadToEnd();"
     "$d=New-Object System.Windows.Forms.DataObject;"
@@ -151,18 +152,11 @@ def set_native_clipboard(secret: str, backend: str | None = None) -> str:
     elif backend == "pbcopy":
         _run_clipboard_command(["pbcopy"], input_bytes=data)
     elif backend in {"pwsh", "powershell"}:
-        try:
-            _run_clipboard_command(
-                [backend, "-STA", "-NoProfile", "-NonInteractive", "-Command", _POWERSHELL_PRIVATE_COPY],
-                input_bytes=data,
-                timeout=6.0,
-            )
-        except ClipboardUnavailable:
-            # Older/locked-down hosts without Windows Forms: plain copy.
-            _run_clipboard_command(
-                [backend, "-NoProfile", "-NonInteractive", "-Command", "Set-Clipboard -Value ([Console]::In.ReadToEnd())"],
-                input_bytes=data,
-            )
+        _run_clipboard_command(
+            [backend, "-STA", "-NoProfile", "-NonInteractive", "-Command", _POWERSHELL_PRIVATE_COPY],
+            input_bytes=data,
+            timeout=6.0,
+        )
     else:  # pragma: no cover - defensive programmer error
         raise ClipboardUnavailable(f"Unsupported clipboard backend: {backend}")
     return backend

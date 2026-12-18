@@ -4,6 +4,7 @@
 
 | Versione | Data | Sintesi |
 | --- | --- | --- |
+| [0.3.1](docs/release-notes/0.3.1.md) | 2026-12-18 | Revisioni e firma della policy, riferimenti Inbox, blocco TUI e appunti Windows |
 | [0.3.0](docs/release-notes/0.3.0.md) | 2026-12-09 | Rafforzamento della sicurezza: policy del vault autenticata, voci Inbox non firmate disinnescate, validazione dei lanciatori URL/SSH, blocco effettivo, riservatezza degli appunti su Windows, canale di status GnuPG; *Mostra password* nella GUI; interfaccia italiana completa; CI e workflow di release unico; documentazione riorganizzata |
 | [0.2.3](docs/release-notes/0.2.3.md) | 2026-11-30 | Duplicazione delle voci (`Ctrl+D` / `D`); tre vault recenti nel menu; correzione metadati Flatpak |
 | [0.2.2](docs/release-notes/0.2.2.md) | 2026-11-17 | Colonna Tag e selettore di più tag; cartella Cestino con ripristino, eliminazione definitiva e *Svuota cestino* |

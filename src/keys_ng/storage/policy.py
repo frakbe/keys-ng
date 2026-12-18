@@ -256,20 +256,15 @@ def read_policy_statement(vault_path: Path, crypto: CryptoBackend, raw_config: b
     return PolicyStatement(revision, digest, signer), None
 
 
-def write_policy_statement(vault_path: Path, crypto: CryptoBackend, config: VaultConfig, raw_config: bytes, revision: int) -> bool:
-    """Sign the current policy. Returns False when signing is unavailable."""
-    if not config.signer:
-        (vault_path / POLICY_SIGNATURE_FILE).unlink(missing_ok=True)
-        return False
+def _signed_policy_bytes(crypto: CryptoBackend, config: VaultConfig, raw: bytes, revision: int) -> bytes | None:
     sign = getattr(crypto, "sign_message", None)
-    if sign is None:
-        return False
+    if not config.signer or sign is None:
+        return None
     try:
-        signed = sign(_statement_bytes(revision, raw_config), config.signer)
+        return sign(_statement_bytes(revision, raw), config.signer)
     except NotImplementedError:
-        return False
-    atomic_write_bytes(vault_path / POLICY_SIGNATURE_FILE, signed)
-    return True
+        return None
+
 
 
 def check_vault_policy(
@@ -292,25 +287,25 @@ def check_vault_policy(
         # First use on this computer: nothing to compare with.  The statement,
         # if any, only seeds the replay counter; it cannot vouch for itself.
         statement, error = read_policy_statement(vault_path, crypto, raw_config)
-        revision = statement.revision if statement else 0
-        store.put(vault_path, PolicyPin.from_config(config, raw_config, revision))
+        initial = PolicyPin.from_config(config, raw_config)
+        if statement and statement.signer in initial.authorized_signers:
+            initial.revision = statement.revision
+        store.put(vault_path, initial)
         return PolicyStatus(False, statement, error)
 
     digest = sha256(raw_config).hexdigest()
     changes = weakening_changes(pinned, config)
-    if not changes:
-        if digest != pinned.vault_json_sha256:
-            # Removals/strengthening are adopted: the pin always follows the
-            # strongest policy this computer has accepted.
-            store.put(vault_path, PolicyPin.from_config(config, raw_config, pinned.revision))
-        return PolicyStatus(True, None, None)
-
     statement, error = read_policy_statement(vault_path, crypto, raw_config)
-    if statement is not None:
-        if statement.signer not in pinned.authorized_signers:
-            statement, error = None, f"signed by a key that this computer does not trust: {statement.signer}"
-        elif statement.revision <= pinned.revision:
-            statement, error = None, "signed policy is not newer than the one already accepted (possible replay)"
+    if statement and statement.signer not in pinned.authorized_signers:
+        statement, error = None, f"signed by a key that this computer does not trust: {statement.signer}"
+    if not changes:
+        revision = max(pinned.revision, statement.revision if statement else 0)
+        if digest != pinned.vault_json_sha256 or revision != pinned.revision:
+            store.put(vault_path, PolicyPin.from_config(config, raw_config, revision))
+        return PolicyStatus(True, statement, error)
+
+    if statement and statement.revision <= pinned.revision:
+        statement, error = None, "signed policy is not newer than the one already accepted (possible replay)"
     if statement is not None:
         store.put(vault_path, PolicyPin.from_config(config, raw_config, statement.revision))
         return PolicyStatus(True, statement, None)
@@ -318,6 +313,23 @@ def check_vault_policy(
         store.put(vault_path, PolicyPin.from_config(config, raw_config, pinned.revision))
         return PolicyStatus(True, None, error, changes)
     raise VaultPolicyChanged(vault_path, changes)
+
+
+def sign_current_policy(vault_path: Path, crypto: CryptoBackend, store: PolicyPinStore) -> None:
+    raw = VaultConfig.read_raw(vault_path)
+    config = VaultConfig.from_bytes(raw)
+    check_vault_policy(vault_path, config, raw, crypto, store=store)
+    pin = store.get(vault_path)
+    if pin is None or pin.vault_json_sha256 != sha256(raw).hexdigest():
+        raise VaultError("Vault policy changed while preparing to sign")
+    if not config.signer:
+        raise VaultError("The vault has no configured signing key")
+    revision = pin.revision + 1
+    signed = _signed_policy_bytes(crypto, config, raw, revision)
+    if not signed:
+        raise VaultError("The crypto backend cannot sign the vault policy")
+    atomic_write_bytes(vault_path / POLICY_SIGNATURE_FILE, signed)
+    store.put(vault_path, PolicyPin.from_config(config, raw, revision))
 
 
 def save_vault_config(vault_path: Path, config: VaultConfig, crypto: CryptoBackend, *, store: PolicyPinStore | None = None) -> None:
@@ -333,13 +345,13 @@ def save_vault_config(vault_path: Path, config: VaultConfig, crypto: CryptoBacke
     if existing is not None:
         previous_revision = max(previous_revision, existing.revision)
     revision = previous_revision + 1
-    atomic_write_bytes(vault_path / "vault.json", raw)
-    signed = False
-    try:
-        signed = write_policy_statement(vault_path, crypto, config, raw, revision)
-    except KeysNGError:
-        # Signing can fail where the signer's secret key is not available
-        # (e.g. a second computer that only reads).  Do not leave a stale
-        # statement that would look like an authentic older policy.
-        (vault_path / POLICY_SIGNATURE_FILE).unlink(missing_ok=True)
+    signed = _signed_policy_bytes(crypto, config, raw, revision)
+    signature_path = vault_path / POLICY_SIGNATURE_FILE
+    if signed is None and config.signer and signature_path.exists():
+        raise VaultError("Cannot replace a signed vault policy without a new signature")
+    if signed:
+        atomic_write_bytes(signature_path, signed)
+    atomic_write_bytes(config_path, raw)
+    if not signed:
+        signature_path.unlink(missing_ok=True)
     store.put(vault_path, PolicyPin.from_config(config, raw, revision if signed else previous_revision))

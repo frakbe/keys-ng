@@ -85,7 +85,7 @@ Before import the GUI showed only title, username, status and signer.
 
 **Fix.**
 
-- Qt copies add `ExcludeClipboardContentFromMonitorProcessing`, `CanIncludeInClipboardHistory=0` and `CanUploadToCloudClipboard=0`. The PowerShell helper builds an equivalent `DataObject` and falls back to `Set-Clipboard`.
+- Qt copies add `ExcludeClipboardContentFromMonitorProcessing`, `CanIncludeInClipboardHistory=0` and `CanUploadToCloudClipboard=0`. The PowerShell helper builds an equivalent `DataObject` and the helper can retry through protected Qt clipboard formats.
 - Locking clears the clipboard only if it still holds a Keys NG secret.
 
 ### SR-030-07 (Low) — DOCTYPE filter bypass in KeePassXC XML import
@@ -191,3 +191,9 @@ Possible future work:
 | Clipboard managers on Linux/macOS | No standard privacy hint for native helpers | Short timeouts; disable history |
 | Trusted executable actions | `ProxyCommand`, command actions are features | Only trusted signers can write them; unsigned items are disarmed |
 | Flatpak host access | Needed for host GnuPG/SSH/RDP | Documented; prefer the wheel where a real sandbox is required |
+
+## 0.3.1
+
+Each computer now remembers the highest verified policy revision, including after a restriction or a new signature over identical policy bytes. A missed intermediate revision cannot restore an older permission after the computer has seen its removal. Explicit policy signing reports missing keys and signing errors.
+
+Unsigned Inbox imports move references in every username into Notes. Terminal locking clears entry and folder titles from the tree. Windows clipboard helpers require a copy method that sets the history and cloud exclusion formats.
